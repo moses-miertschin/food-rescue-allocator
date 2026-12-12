@@ -1,6 +1,6 @@
 # Presenter study guide — Moses
 
-Built from: the live app (version **2:40 PM**, read-only check at ~2:45), the code on GitHub (John `c811de6`, Alex `5c5fb9e`), and the staff interview ([STAFF-INTERVIEW.md](STAFF-INTERVIEW.md)).
+Built from: the live app (version **3:00 PM**, read-only check at ~3:05), the code on GitHub (John `c811de6`, Alex `5c5fb9e`; **nothing newer pushed yet**), and the staff interview ([STAFF-INTERVIEW.md](STAFF-INTERVIEW.md)).
 Deadlines: **record by 3:00 · submit by 3:30** (https://forms.gle/TWQzDJJZhM32Wtwo8) · finalists demo live at 4:00 (3 min show, 2 min questions).
 
 ---
@@ -16,11 +16,11 @@ Deadlines: **record by 3:00 · submit by 3:30** (https://forms.gle/TWQzDJJZhM32W
 ## 3. The app, screen by screen
 | Screen | What it does | What to say |
 |---|---|---|
-| **Top bar** | "Food saved today" and "Dumpster %" counters, Restart Demo, version | "Their goal, in their words: every food has a purpose." |
-| **Morning list** | Pallets with 0–3 days left, most urgent first, ready-made food first within a day. Color edge by days left; a row turns green when a partner says yes | "Most urgent first, and why, in plain words." |
+| **Number row (top)** | One row of boxes: **Food saved today** (lbs checked out, said yes or claimed), **Dumpster (at risk) %** with a mini pie (share of at-risk lbs with no taker yet), **Claimed / offered** with a mini pie. Restart Demo and version at top right | "Their goal, in their words: every food has a purpose. Watch this number go down." |
+| **Morning list** | Pallets with 0–3 days left, most urgent first, ready-made food first within a day. Color edge by days left (red today, orange 1, yellow 2, gray 3); a row turns green when a partner says yes. Checked-out pallets leave the list ("Show checked-out pallets" brings them back) | "Most urgent first, and why, in plain words." |
 | **Suggested partners** (per pallet) | Up to 3 partners, each with reasons: distributes today, **"hands out food 5 times this week, so it can move short-life food fast"**, said yes to same-day offers, has a cooler. **Profile** button per partner | "Their best coordinator's knowledge, written down." |
-| **Cart → Check out** | Pick partners, check out: drafts the offers and checks the pallets out to partners | "Staff approve. Nothing leaves without a person." |
-| **Draft offers** | Claude writes a short offer per partner (or a call script); every number is checked against the data; Yes/No links | "Claude writes the words. Plain rules do every number." |
+| **Cart → Draft Message** | Tick a partner per pallet; the floating cart totals pallets, cases and lbs per partner and flags one over its most food per delivery. **Draft Message** drafts the offers and scrolls to them. Nothing is checked out yet | "Staff choose. Nothing leaves without a person." |
+| **Draft offers** | Claude writes a short offer per partner (or a call script); every number is checked against the data; Yes/No links. **Partner accepted** button: staff press it when the partner says yes, and the pallets are checked out to them and counted in Food saved | "Claude writes the words. Plain rules do every number. When they say yes, one click and it's on the record." |
 | **Same Day Saver** | Prepared food (salads, sandwiches, lunch boxes) texted to every partner who can take it today; first to claim wins | "Their own flash-sale idea: text is rapid fire." |
 | **Claim page** | What a partner sees from the text: the food, and a form to claim it | "One tap, no phone tag." |
 | **Donor offers / `/donate`** | A donor posts surplus food with photos; staff move it into Same Day Saver | Only if asked. It's extra scope |
@@ -74,10 +74,10 @@ A partner drops down once it's full: storage room, or its most food per delivery
 **Faked or invented for the demo:**
 - All data is the food bank's invented sample; "today" is fixed at Fri 12/11.
 - **Same Day Saver lots and partner profiles were invented by our team**, not by the food bank.
-- **In the demo, every drafted offer counts as a partner YES** (version 2:40). Real replies would come from partners tapping the link.
+- **Partner replies are simulated:** in the demo, staff press **Partner accepted** to stand in for a partner's yes. (The old shortcut where every draft counted as a YES was removed at 2:50.)
 - Nothing is actually sent: Send only logs it; staff send from their own phone or email.
 - The 60 lb per household rule is **our placeholder**; MCFB has no such number.
-- "Food saved today" and "Dumpster %" are demo counters, not measured waste. **Ask John how Dumpster % is calculated before you show it.**
+- "Food saved today" and "Dumpster %" are demo counters, not measured waste. **Dumpster % = share of today's at-risk pounds (0–3 days left; past-date pallets left out, staff decide those) that has no taker yet.** It only moves because we click; never present it as a result.
 - Reply and claim links only work while the demo computer is online.
 
 **One-line version for the video:** "It runs on the food bank's sample data; the same-day lots, partner profiles and replies are simulated for this demo, and nothing is actually sent."
@@ -90,7 +90,7 @@ Judges: "a plain thing that works beats a polished thing that doesn't." Show one
 | 0:00–0:08 | Title or app top bar | "We're [team], Problem 1: near-date food, for the Montgomery County Food Bank." |
 | 0:08–0:25 | The input CSV for 3 seconds, then the Morning list | "Every morning the Retail Sourcing Coordinator has to place food with a day or two left, by memory and phone calls. Staff told us: 'For a ready-made deli sandwich, I have 48 hours.'" |
 | 0:25–0:45 | Top row (deli), its suggested partners and reasons | "Our tool puts the most urgent food first and suggests partners who can actually move it. Staff told us only about 10 of 95 can 'flip it quick'; this one hands out food 5 times this week and has a cooler." |
-| 0:45–1:05 | Add to cart → Check out → the Claude draft | "Staff approve. Claude writes a short offer; plain rules do every number, and nothing is sent without a person." |
+| 0:45–1:05 | Tick the partner → **Draft Message** → the Claude draft → **Partner accepted** → row leaves the list, Food saved goes up, Dumpster % goes down | "Staff choose. Claude writes a short offer; plain rules do every number, nothing is sent without a person. When the partner says yes, it's on the record." |
 | 1:05–1:15 | Same Day Saver → Text → the claim page | "Prepared food goes out by text, their own idea, 'text is rapid fire', and the first partner to claim it gets it." |
 | 1:15–1:25 | Warehouse sheet or CSV | "The warehouse gets paper, and every pound stays on the record." |
 | 1:25–1:30 | Back to the top bar | "Built for the Retail Sourcing Coordinator. Next: real partner replies and measured waste. Sample data; replies simulated." |
@@ -114,9 +114,10 @@ Same path as the video, slower: (1) problem with a staff quote, 30 s; (2) Mornin
 | How do you know it works? | "Automated tests on the rules, and we checked the quick-flip rule against their calendar: 12 partners hand out food 3+ times this week, close to the 10 staff described." |
 
 ## 11. Before you record (checklist)
-- [ ] **John pushes the 2:40 version to GitHub**, and Moses merges it to `main`. The repo link in the form must show what's in the video.
-- [ ] Ask John: how is **Dumpster %** calculated? Does the demo YES shortcut show on screen?
-- [ ] Press **Restart Demo**. Record on one computer, with notifications off.
+- [ ] **John pushes the 3:00 version to GitHub** (last push 1:47), and Moses merges it to `main`. The repo link in the form must show what's in the video.
+- [x] ~~Ask John how Dumpster % is calculated~~ (answered in the 2:15 version notes, see section 7). The demo-YES shortcut is gone.
+- [ ] **Press Restart Demo right before recording.** At ~3:05 the live app already had 10 pallets checked out, 7,352 lbs "saved" and an extra lot (NEW-1) from someone clicking. Tell teammates not to click the live app while you record: checkouts are shared, not per browser.
+- [ ] Record on one computer, with notifications off.
 - [ ] Use only the claim page's made-up details. No real names or numbers on screen.
 - [ ] The public link shows in the claim and reply links. **Turn Tailscale Funnel off after recording.**
 - [ ] Do 2 timed rehearsals; keep a backup take.
