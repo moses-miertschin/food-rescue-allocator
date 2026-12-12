@@ -83,6 +83,7 @@ A partner drops down once it's full: storage room, or its most food per delivery
 **One-line version for the video:** "It runs on the food bank's sample data; the same-day lots, partner profiles and replies are simulated for this demo, and nothing is actually sent."
 
 ## 8. The 90-second video: ONE path
+**Full word-for-word script with screen cues: [PITCH-SCRIPT.md](PITCH-SCRIPT.md). It replaces the table below.**
 Judges: "a plain thing that works beats a polished thing that doesn't." Show one path; don't tour every tab.
 
 | Time | Show | Say |
