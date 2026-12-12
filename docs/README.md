@@ -6,6 +6,7 @@ Updated Dec 12, ~12:45. Read these in order. Some older docs are partly out of d
 | # | Doc | What it is | Status |
 |---|---|---|---|
 | 1 | [STAFF-INTERVIEW.md](STAFF-INTERVIEW.md) | What MCFB staff told us at noon, each point tagged with who said it and how sure we are | ✅ Current, checked against the transcript. **Most important doc today.** |
+| 1b | [feedback/staff-conversation-2026-12-12.md](feedback/staff-conversation-2026-12-12.md) | The full staff conversation, cleaned up and grouped by topic | ✅ The record behind #1. Read it for context |
 | 2 | [feedback/near-date-app.md](feedback/near-date-app.md) | Task list for John's app (`near-date-app/` on `feat/clawclawwork-rgb`), the proposed demo | ✅ Current. Includes the staff findings |
 | 3 | [KICKOFF-NOTES.md](KICKOFF-NOTES.md) | The organizers' rules, word for word (= the judging rubric) | ✅ Current |
 | 4 | [DEMO.md](DEMO.md) | 90-second demo skeleton | ✅ Current skeleton. Use the "safe lines" from STAFF-INTERVIEW.md |

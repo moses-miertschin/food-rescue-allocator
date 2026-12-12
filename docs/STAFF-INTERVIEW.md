@@ -1,6 +1,6 @@
 # What MCFB staff told us — Dec 12, ~noon (checked against the transcript)
 
-**Source:** Moses and teammates talking with Montgomery County Food Bank staff. Otter transcript, about 16 minutes, then cut off. **Otter didn't label speakers**, and some lines are garbled, so each point below says who said it and how sure we are. The raw transcript isn't committed. Staff are named by role only.
+**Source:** Moses and teammates talking with Montgomery County Food Bank staff. Otter transcript, about 16 minutes, then cut off. **Otter didn't label speakers**, and some lines are garbled, so each point below says who said it and how sure we are. The raw Otter text isn't committed; a cleaned version, grouped by topic, is in [feedback/staff-conversation-2026-12-12.md](feedback/staff-conversation-2026-12-12.md). Staff are named by role only.
 
 **How to read the tags**
 - **Who:** Staff = a food bank staff member said it. Team = one of us said it. Unclear = can't tell from the transcript.

@@ -7,3 +7,4 @@ Review notes for teammates and their Claude agents. Each file covers one piece o
 | File | Covers | For |
 |---|---|---|
 | [near-date-app.md](near-date-app.md) | `near-date-app/` on branch `feat/clawclawwork-rgb` | John (@clawclawwork-rgb) and his agents |
+| [staff-conversation-2026-12-12.md](staff-conversation-2026-12-12.md) | The noon conversation with MCFB staff, cleaned up and grouped by topic, with each speaker labeled | Everyone. Findings are summarized in [../STAFF-INTERVIEW.md](../STAFF-INTERVIEW.md) |
