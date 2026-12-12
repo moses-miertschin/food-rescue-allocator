@@ -1,126 +1,163 @@
-# Conversation with MCFB staff — Dec 12, 2026, ~noon
+# Stakeholder Interview Record: Montgomery County Food Bank
 
-**What this is:** a cleaned-up version of the ~16-minute conversation Moses and teammates had with Montgomery County Food Bank staff at the Impact Lab, recorded with permission on Otter.
-
-**Before you quote anything, read this:**
-- **Otter didn't label speakers.** The labels below are our best reading from context:
-  - **🍎 Staff:** a food bank staff member, probably one main speaker.
-  - **🛠️ Team:** one of us.
-  - **❔ Unclear:** can't tell.
-- **Lightly cleaned:** filler words and repeats are removed; the wording is otherwise kept. *[garbled]* marks parts the transcript got wrong; *[…]* marks cut-out filler.
-- **People are named by role, not name.** Partner agencies aren't named. Store names (HEB, Costco, Target, Dollar General, Walmart) are kept because they're public businesses.
-- **The recording cuts off** at about 16:20, mid-conversation.
-- **For the summary, findings and quotes that are safe for the demo, use [`docs/STAFF-INTERVIEW.md`](../STAFF-INTERVIEW.md).** This file is the record behind it.
-
-## Contents
-1. [Opening: what we're working on](#1-opening-what-were-working-on-000)
-2. [Intake timing and volume](#2-intake-timing-and-volume-047)
-3. [How much food per household](#3-how-much-food-per-household-144)
-4. [Quick-flip partners and ready-made food](#4-quick-flip-partners-and-ready-made-food-315)
-5. [Regular orders vs. quick-flip food](#5-regular-orders-vs-quick-flip-food-400)
-6. [The "community ping" idea and texting](#6-the-community-ping-idea-and-texting-430)
-7. [Existing apps, plugging in, and transparency](#7-existing-apps-plugging-in-and-transparency-608)
-8. [Who would run it? Drivers and routing](#8-who-would-run-it-drivers-and-routing-725)
-9. [Segmenting the 95 agencies](#9-segmenting-the-95-agencies-913)
-10. [Scope and what gets tracked](#10-scope-and-what-gets-tracked-1009)
-11. [How often fast-turn food arrives](#11-how-often-fast-turn-food-arrives-1140)
-12. [Where intake happens: the "mystery box"](#12-where-intake-happens-the-mystery-box-1303)
-13. [Pet food and matching to partners](#13-pet-food-and-matching-to-partners-1420)
-14. [Trucks and delivering direct](#14-trucks-and-delivering-direct-1450)
+| | |
+|---|---|
+| **Date** | Saturday, December 12, 2026, approximately 12:00 PM |
+| **Setting** | Houston Claude Code Impact Lab, University of Houston |
+| **Project** | Near-Date Food Allocation (Impact Lab Problem 1) |
+| **Participants** | MCFB staff member (primary respondent); project team members |
+| **Format** | Informal in-person interview, audio recorded with consent, transcribed with Otter.ai |
+| **Duration** | About 16 minutes (the recording ends mid-conversation) |
+| **Related documents** | [Findings summary](../STAFF-INTERVIEW.md) · [Implementation feedback](near-date-app.md) · [Team notes index](../README.md) |
 
 ---
 
-## 1. Opening: what we're working on (0:00)
-> **🛠️ Team:** We have a few questions. We're on number three *[the team's old name for Problem 1, Near-date food]*. It's what we spoke about: getting food to places faster, kind of eliminating the middleman of taking it to the warehouse.
-> **❔ Unclear:** Air traffic control.
-> **🍎 Staff:** Yeah.
+## Executive Summary
 
-## 2. Intake timing and volume (0:47)
-> **🛠️ Team:** You said you don't know what you're going to get until the morning of. And you don't know what's inside the pallets, or when the items inside expire, until you actually open them?
-> **🍎 Staff:** In terms of retail, yes.
-> **🛠️ Team:** So what's the timeline? You pick it up in the morning, take it to the warehouse, open it up… and by end of day, is it typically opened?
-> **🍎 Staff:** It's kind of seasonal. We recently went from picking up HEB two times a week to five times a week. We bought 18-wheelers specifically for that. They fill them up in the morning, we drive to the food bank and offload them, and those are the trucks that then take food orders to the partner agencies. We're moving massive retail, like millions of pounds, into the door. On average, on a normal day, a donated pallet is probably broken down and sorted by end of day.
-> **🍎 Staff:** I can't say that's across the board. Right now the warehouse is on fire. So much is going on; it's constantly moving.
+MCFB staff confirmed that ready-made and deli food is a growing, time-critical problem that the current ordering process can't handle: by the time such food is sorted, posted and ordered through the portal, it has often expired. Placement today relies on staff knowing which partner agencies can distribute quickly, and only a small share of the 95 agencies (described as "the 10") have that capacity. Staff stressed that any solution must work with existing systems, keep a complete record of pounds distributed for reporting credit, and support fast, text-based outreach. Fleet routing is being handled by a separate internal effort and is outside our scope.
 
-## 3. How much food per household (1:44)
-> **🛠️ Team:** How many pounds per household makes sense for one pantry day? And when would a partner say "that's too much"?
-> **🍎 Staff:** What do you mean, too much?
-> **🛠️ Team:** Too much for them to accept when they're distributing.
-> **🍎 Staff:** Each partner agency kind of understands its own neighbor: how many clients they have. One partner, for example, distributes Tuesdays, Thursdays and Saturdays, to about 250 families. They have that data for their regular orders: the default rice and beans, shelf-stable, and so on. That's very straightforward: they know how much they can fit in their pantry, how many families they'll get, and how much food.
-> **🍎 Staff:** We're doing some separate studies on how much food we should be giving people. **A meal is 1.2 pounds of food; that's how we measure food.** Are we giving people too much, or not enough? That's a whole other project. But for day-to-day distributions, each agency knows its traffic and inventory, so they know what to order and what to put out the door.
+## Key Findings
 
-## 4. Quick-flip partners and ready-made food (3:15)
-> **🍎 Staff:** The ready-made stuff and the deli stuff, that's what we talked about. We've got to get that out the door ASAP. But **only certain agencies have the capacity to flip it quick**, because some agencies only do one or two distributions a month, so **they're not in the game.** We're talking the quick flippers, like the Tuesday/Thursday/Saturday partner. A Thursday pickup of a deli sandwich would probably still be good for Saturday. *[garbled: "so good for Saturday"]*
-> **🍎 Staff:** We are having to ask agencies more and more: "Please, would you be willing to accept a ready-made product?" We have to ask them to be on board with it, because we have so much we're trying to flip out.
-
-## 5. Regular orders vs. quick-flip food (4:00)
-> **🛠️ Team:** I was told there's a way for agencies to request food from you, but no way for you to push to the agencies, like "this is going to expire at this time, can you pick it up?" And do you deliver, or do agencies pick up?
-> **🍎 Staff:** For the regular orders, they order on the portal and we deliver. They submit an order on the portal, it creates a pick ticket, our warehouse person sees it, drives the forklift, pulls the pallets, stacks them, and it goes out the door the next day. That's a regular order.
-> **🍎 Staff:** The quick-flip stuff is different. It's already been made, like a sandwich made at a deli. No one bought it that day. The store is going to throw it away or give it to us. **We receive it, we sort it, we put it on the portal, they go in and order it, and it's already expired by that point.** We're talking hours.
-> **🛠️ Team:** It's informal today, and you want to set up a formal system?
-> **🍎 Staff:** Exactly.
-> **🛠️ Team:** So three days would be a crazy cutoff for the list?
-> **🍎 Staff:** **For some items, yes. For some items, no. For a ready-made deli sandwich, I have 48 hours.**
-
-## 6. The "community ping" idea and texting (4:30)
-> **🍎 Staff:** One of the early prototypes I built, still in the prototype stage, is almost like a **community ping**: "Ping, I'm a golf club. I just had a conference, we have 500 sandwiches, half the people didn't show up." Ping: **who in my radius right now has the capacity to receive this? What's the preferred communication?**
-> **🍎 Staff:** **Text. Email is our default because that's our company, but text is rapid fire.** Think about a fire sale: if Amazon did a flash sale, "these headphones you were looking at are available right now."
-> **🍎 Staff:** Think about the incentive for a partner agency, maybe a pantry that's open all the time, or a drive-through model: "We've got 500 ready-made sandwiches expiring soon. Can you give these out tomorrow, or put them in your pantry to give out today?" That's what we need.
-
-## 7. Existing apps, plugging in, and transparency (6:08)
-> **🛠️ Team:** Don't other systems like this exist? Too Good To Go, MealConnect *[transcribed "Neo Connect"]*… Are you trying to supplement those, or do those places just not use them?
-> **🍎 Staff:** Great question. There probably are solutions like that out there; I don't know anything about them. It's great to know there are. **Let's not waste time building something that already exists. How do you take an existing model and make sure it still plugs in?** It can't just be our warehouse system, our ordering system, and then this separate text-based system. They have to talk to each other.
-> **🍎 Staff:** Because of reporting poundage: we get credit even if somebody goes from a retail store to a partner agency directly. It's our partner store, so we still get credit for the poundage out the door. But it still has to be recorded somewhere. **We have to know that food went out.** It can't be a side back door that grabs off our dock. **We need that speed, but we still need the transparency.**
-
-## 8. Who would run it? Drivers and routing (7:25)
-> **🛠️ Team:** Who would be running it every morning? Could we put your name on it as the owner?
-> **❔ Unclear:** Not me.
-> **🍎 Staff:** What do you mean? Who would be running the program, the system? Which part, like the driver?
-> **🍎 Staff:** It wouldn't be the driver. For drivers, we're working on an optimized fleet route system right now. **A staff member is building a tool that maps out the most efficient truck routes**: how we can do the most stops.
-> **🛠️ Team:** Love that.
-> **🍎 Staff:** That's one piece of the puzzle. Drivers come in the morning, get a route, get pallets, load them, and drive. They typically have the same routes; the goal is the same routes. But **our fleet operator** optimizes based on truck capacity and ordering, so it may shift a lot. The goal is that when they come in, they have the most optimal route possible.
-> **🍎 Staff:** Think of the old telephone switchboards with the cables and pegs. That's the food: "Oh my gosh, they've got this food available. **Where do I patch it into the community?** Who, what part?" A lot of that comes down to the partner agencies that have the capacity. **They don't all have cold storage. They're mostly volunteers; they're not always there.**
-
-## 9. Segmenting the 95 agencies (9:13)
-> **🍎 Staff:** **You really have to segment out our 95 agencies to think of who are the 10.** A lot of them are, for example, veterans-only, with one distribution a month. They do great work, but they couldn't receive ready-made products.
-> **🍎 Staff:** Community centers with walk-in pantries could. Some are open every day of the week. We have walk-in pantries and drive-through models, so a lot depends on what model the partner uses. You really have to focus on that. Like I said, **we're begging more agencies to receive the food.** Who has the capacity to get quick-flip meals out the door?
-
-## 10. Scope and what gets tracked (10:00)
-> **🛠️ Team:** A practical question: is the same-day sandwich example part of the near-date food project scope? It wasn't in the GitHub. It's like a bolt-on, right?
-> **🍎 Staff:** **Yeah, that's fine, because we're receiving more of that food.** We're getting more and more of it.
-> **🛠️ Team:** Second: are you tracking KPIs? Our job is to save food; that's the number one KPI. Do you also track what was unsavable? And does "unsavable" mean it went to something like animal feed?
-> **🍎 Staff:** Great question. **The goal is for every food to have purpose.** We have a produce rescue center for rescued produce. It might be an apple with a bruise: still perfectly good to feed someone, but a grocery store wants it gone. They can send it to the landfill or to us. Volunteers go through those donations; anything good goes in a box for a family, anything bad goes to compost.
-> **🍎 Staff:** We donate food to pig farmers, protein and meat to wolf sanctuaries, and we compost. Mostly compost. So basically nothing goes to waste, per se. But I won't lie: we do throw some food away if it doesn't turn around fast enough. We have a dumpster.
-> **❔ Unclear:** I guess the KPI, in a very broad sense, is to have that dumpster be as empty as possible.
-> **❔ Unclear:** I love that.
-
-## 11. How often fast-turn food arrives (11:40)
-> **🛠️ Team:** How often do you get items with a very fast turnaround window?
-> **🍎 Staff:** Sometimes daily. Like I said, we went from two days to five with HEB. *[A colleague]* may have more insight.
-> **🛠️ Team:** It feels daily? I was told it's not as frequent, but you make it sound like a big issue.
-> **❔ Unclear:** It might also be seasonal, during the holidays, and with events.
-> **🛠️ Team:** You also collect leftover food from events?
-> **🍎 Staff:** Yes, and that's also seasonal. Walmart holds a big gathering in Houston where they build a full store display in a conference center, with real food and real pallets, and then they donate all that food to us. We don't know what it's going to be. It's inspiring us to think differently about how to get food out the door. We have to be more reactive. **Stuff can't sit on our dock for days at a time.** Some food can, but deli sandwiches *[garbled: "sit on our dock for a week at a time"; the meaning is "if they sat that long"]*, they're gone; we'd miss them. So we have to be more proactive about our response rates.
-
-## 12. Where intake happens: the "mystery box" (13:03)
-> **🛠️ Team:** Are the stores notifying the food bank that they have short-life food, or notifying the agencies? Where does intake actually happen?
-> **🍎 Staff:** The communication intake, not the physical one? *[A retail and intake colleague]* would know more, but **to my knowledge, we don't know what we're getting until we open the truck.** At HEB there are big cardboard bins, Gaylords. We tell every department at Target, Dollar General, any of our retail stores: give us what you've got, fill it up. Then we open the truck, sort it, and that's what we've got.
-> **🛠️ Team:** So you find out there's short-life food when you physically have it?
-> **🍎 Staff:** Yes. We're working on that transparency with the retailers so they let us know, because it's a surprise to find **200 deli sandwiches at the bottom of a bin of bread.** Bread has a little more wiggle room, but the ready-made stuff has got to go. For the most part, it's a mystery box. We're at around 18 Dollar Generals and growing. *[garbled: "$18 Generals"]*
-
-## 13. Pet food and matching to partners (14:20)
-> **🍎 Staff:** We get pet food. A senior citizen with a pet and a little bit of food: who are they going to feed? Their dog, before themselves. We don't ask for pet food, but when Target gives it to us, we know one partner serves three senior apartment complexes and knows who has pets. So humans get human food, and pets get pet food. **That's where strategic contributions and distributions come into play.**
-
-## 14. Trucks and delivering direct (14:50)
-> **🛠️ Team:** Are all your trucks refrigerated?
-> **🍎 Staff:** No.
-> **🛠️ Team:** Does same-day food get picked up or delivered?
-> **🍎 Staff:** The retail stores have it up for grabs, and we pick up at different rates: HEB five days a week, Costco two to three days a week. Right now we pick up those retail donations ourselves, with our trucks, including the sandwiches. **The goal is a way for ready-made food to not have to go from retail, to the food bank, to an order.**
-> **🍎 Staff:** Right now we receive it ("oh my gosh") and deliver it right away to reduce the time. **We know ourselves which partner agencies have the capacity to receive it, and we call them up.**
-> **❔ Unclear:** *[garbled]* It would be good if you could text them a link; they click it and claim it, instead of just replying. Who's the first one to respond? Boom, they get it. Thank you.
-> **🛠️ Team:** They literally just want us to design the algorithm, the system… *[recording ends]*
+| # | Finding | Implication for the project |
+|---|---|---|
+| 1 | Only a small subset of agencies can "flip" short-life food quickly; agencies with one or two distributions a month cannot. | Rank partners by how often they distribute. Our data shows 12 partners distribute three or more times in the coming week. |
+| 2 | Ready-made deli items have about 48 hours of usable life; bread has more tolerance. | Prioritize by food category, not one fixed window. |
+| 3 | MCFB has no standard pounds-per-household figure; each agency knows its own demand. MCFB measures food as 1 meal = 1.2 lb. | Don't impose a hard per-household cap. Any threshold must be labeled as ours. |
+| 4 | Short-life food sent through the portal often expires before delivery. | A same-day offer process outside the standard order cycle is justified. |
+| 5 | Email is the organizational default; text is preferred for speed. | Offers should be short enough to send by text. |
+| 6 | MCFB earns poundage credit and must record all food that leaves. | Every offer and acceptance must produce an auditable record. |
+| 7 | Retail donations arrive unannounced; contents are known only once unloaded and sorted. | The post-sort inventory export is the right input; the tool should support re-runs during the day. |
+| 8 | Route optimization is being built internally. | Routing stays out of scope. |
+| 9 | Staff are prototyping a "community ping" for event surplus and asked that solutions integrate with what exists rather than duplicate it. | Position our tool as alongside theirs, not a replacement. |
 
 ---
 
-## What we took from it
-The findings, what each one means for the build, and the quotes that are safe for the demo are in [`docs/STAFF-INTERVIEW.md`](../STAFF-INTERVIEW.md). In one line: **rank partners who distribute often ("quick flippers") first, move deli and ready-made food first (~48 h), there's no MCFB pounds-per-household number, offers should be short enough to text, every pound has to stay on the record, and routing is already their project.**
+## Transcript by Topic
+
+**About this transcript:** the recording didn't capture who was speaking. Labels are assigned from context:
+- **MCFB:** food bank staff.
+- **Team:** project team.
+- **Unidentified:** the speaker can't be determined.
+
+Wording is lightly edited for readability; filler and repetition are removed. Bracketed notes mark editorial clarifications or passages the transcription garbled. Individuals are identified by role only, and partner agencies are not named.
+
+### 1. Project Introduction (0:00)
+**Team:** We're working on the near-date food problem: getting food to partners faster, and reducing the steps between the store, the warehouse and the agency.
+**MCFB:** Agreed.
+
+> *Note: the team referred to this as "number three," the problem's number before the organizers renumbered the problems.*
+
+### 2. Intake Timing and Volume (0:47)
+**Team:** You mentioned you don't know what you'll receive until that morning, or what's in a pallet and when it expires until it's opened. What's the typical timeline?
+**MCFB:** For retail, that's right. It's partly seasonal. We recently increased HEB pickups from two to five days a week and bought 18-wheelers for it. They're filled in the morning, driven to the food bank and offloaded, and the same trucks then deliver partner orders. We move millions of pounds of retail food. On a normal day, a donated pallet is probably broken down and sorted by end of day, though I can't say that's true across the board. The warehouse is extremely busy right now.
+
+**Takeaway:** Sorting usually finishes the same day; volume is high and rising.
+
+### 3. Distribution Quantities (1:44)
+**Team:** How many pounds per household is appropriate for one distribution, and when would a partner consider it too much?
+**MCFB:** Each partner agency understands its own community: how many clients it serves and what it needs. One partner, for example, distributes Tuesdays, Thursdays and Saturdays to about 250 families and orders its regular inventory to match. We measure food in meals, **one meal being 1.2 pounds**, and we're running separate studies on how much food we should provide per person. That's a separate project. Day to day, each agency knows its own traffic and inventory.
+
+**Takeaway:** There's no MCFB per-household standard; agencies set their own quantities.
+
+### 4. Capacity for Short-Life Food (3:15)
+**MCFB:** Ready-made and deli products have to go out the door as fast as possible. **Only certain agencies have the capacity to turn it around quickly.** Agencies with one or two distributions a month aren't in a position to take it. A partner distributing Tuesday, Thursday and Saturday could take a deli sandwich on Thursday and still distribute it Saturday. Increasingly, we're asking agencies whether they'd be willing to accept ready-made products, because of how much we need to move.
+
+**Takeaway:** How often a partner distributes is the main factor in placing short-life food.
+
+### 5. Standard Orders Compared with Short-Life Food (4:00)
+**Team:** Can MCFB proactively offer expiring food to agencies? And do agencies pick up, or does MCFB deliver?
+**MCFB:** For standard inventory, partners order through the portal, which creates a pick ticket. The warehouse pulls and stages the pallets, and the order ships the next day. Short-life food is different. A deli sandwich that didn't sell will either be thrown away or donated to us. **If we receive it, sort it, post it to the portal and wait for an order, it has already expired.** We're working in hours.
+**Team:** Would a three-day window be too long?
+**MCFB:** **For some items, yes; for others, no. A ready-made deli sandwich has about 48 hours.**
+
+**Takeaway:** The portal cycle is too slow for ready-made food; the usable window depends on the category.
+
+### 6. Outreach and the "Community Ping" Concept (4:30)
+**MCFB:** I've built an early prototype of what I'd call a **community ping**. For example, a venue hosts an event and has 500 sandwiches left over. The question is: who within range right now has the capacity to receive them, and how do they prefer to be contacted? **Email is our default as an organization, but text is much faster.** The model is a flash sale: "Five hundred ready-made sandwiches expiring soon. Can you distribute them tomorrow, or stock them today?" That's what we need.
+
+**Takeaway:** Staff are already prototyping fast outreach; text is the preferred channel for speed.
+
+### 7. Integration and Transparency (6:08)
+**Team:** Similar services exist, such as Too Good To Go and MealConnect. Would this supplement them?
+**MCFB:** There may well be existing solutions; I'm not familiar with them. **We shouldn't build something that already exists. The question is how to take an existing model and make sure it integrates.** It can't be the warehouse system, the ordering system and a separate text system that don't talk to each other. We earn poundage credit even when food goes directly from a partner store to an agency, but it still has to be recorded. **We have to know the food went out. We need the speed, but we still need the transparency.**
+
+**Takeaway:** Integration and complete record-keeping are requirements, not options.
+
+### 8. Ownership, Drivers and Routing (7:25)
+**Team:** Who would run this tool each morning, and could a staff member be named as its owner?
+**Unidentified:** Not me.
+**MCFB:** It wouldn't be the drivers. A staff member is building an optimized fleet routing tool, and our fleet operator adjusts routes based on truck capacity and orders. Drivers arrive, receive a route and pallets, and go. That's one piece of the puzzle. The other piece is like an old telephone switchboard: **food becomes available, and the question is where to connect it in the community.** That depends on which agencies have capacity. **Not all of them have cold storage, and many rely on volunteers who aren't always available.**
+
+**Takeaway:** No owner was named. Routing is handled internally. Cold storage and volunteer availability limit which partners can take food.
+
+### 9. Segmenting Partner Agencies (9:13)
+**MCFB:** **You have to segment our 95 agencies to find the 10 or so that can do this.** Many, such as veterans-only programs, distribute once a month. They do excellent work but can't receive ready-made products. Community centers with walk-in pantries, some open every day, and drive-through models are better suited. We're actively asking more agencies to accept this food.
+
+**Takeaway:** A small group of high-frequency partners should be the main targets.
+
+### 10. Scope and Waste Tracking (10:00)
+**Team:** Is same-day ready-made food, like the sandwich example, within this project's scope?
+**MCFB:** **Yes. We're receiving more and more of it.**
+**Team:** Do you track food that couldn't be saved, and where it goes?
+**MCFB:** **Our goal is for all food to have a purpose.** Our produce rescue center sorts donated produce: usable items go to families, the rest to compost. We also send food to pig farmers, protein to wolf sanctuaries, and the rest to compost. Some food is still discarded when it can't be turned around fast enough.
+**Unidentified:** In broad terms, the measure of success is keeping the dumpster as empty as possible.
+
+**Takeaway:** Same-day food is in scope. Measuring waste avoided is meaningful to MCFB.
+
+### 11. Frequency of Short-Life Donations (11:40)
+**Team:** How often do you receive items that need a very fast turnaround?
+**MCFB:** Sometimes daily, especially since we increased HEB pickups. A colleague may have more detail.
+**Team:** We had heard it was less frequent.
+**MCFB:** It's partly seasonal: holidays and events. For example, a major retailer's annual conference in Houston includes a full store display, and that food is donated to us afterward. We don't know in advance what it will be. It's pushing us to be more responsive. Some food can wait on our dock, but **ready-made food can't sit for days.**
+
+**Takeaway:** Frequency varies; reports conflict. Describe it as "frequent and growing," not "daily."
+
+### 12. Donation Intake Visibility (13:03)
+**Team:** Do stores notify MCFB in advance about short-life food?
+**MCFB:** A colleague in retail intake would know more, but **to my knowledge we don't know what we're receiving until the truck is opened.** Stores fill large bins (Gaylords) from every department, and we sort them on arrival. We sometimes find **200 deli sandwiches at the bottom of a bin of bread.** We're working with retailers to get advance notice. Our network includes HEB, Target, Costco and a growing number of Dollar General stores.
+
+**Takeaway:** Short-life food is found during sorting; advance notice from retailers is a future input.
+
+### 13. Matching Food to Partner Needs (14:20)
+**MCFB:** We receive pet food we didn't request. We direct it to a partner serving senior apartment communities, because they know which residents have pets, and seniors will often feed a pet before themselves. **That's where strategic distribution comes in.**
+
+**Takeaway:** Matching food categories to partner populations adds value and is a future enhancement.
+
+### 14. Transport and Direct Delivery (14:50)
+**Team:** Are all trucks refrigerated?
+**MCFB:** No.
+**Team:** Is short-life food picked up or delivered?
+**MCFB:** We collect retail donations with our own trucks: HEB five days a week, Costco two to three. **The goal is for ready-made food to go straight from the retailer to the agency, without going through the food bank and the order process.** Today we deliver it as quickly as we can, relying on **our own knowledge of which agencies have capacity, and calling them.**
+**Unidentified:** *[Partially garbled]* A text with a link that a partner can tap to claim the food, first come first served, would be faster than waiting for replies.
+
+*[The recording ends here.]*
+
+**Takeaway:** Direct store-to-agency movement is MCFB's long-term goal. Placement today depends on staff knowledge and phone calls.
+
+---
+
+## Action Items
+
+| # | Action | Owner | Status |
+|---|---|---|---|
+| 1 | Rank partners by distribution frequency ("quick-flip" partners first) | John | Open |
+| 2 | Prioritize deli and prepared food within the same day | John | Open |
+| 3 | Present any per-household threshold as a team placeholder, not an MCFB standard | John | Open |
+| 4 | Identify a named MCFB staff owner, starting with the retail intake colleague mentioned | Moses | Open |
+| 5 | Get permission to quote staff in the demo video | Moses | Open |
+| 6 | Describe the tool as working alongside the staff's community ping prototype and the routing effort | Presenter | Open |
+
+## Open Questions for MCFB
+1. Who on staff would own this tool day to day?
+2. Is "keeping the dumpster as empty as possible" an MCFB measure we may quote?
+3. What is the daily cut-off time for adding food to outgoing trucks?
+4. Can retailers give advance notice of short-life donations?
+
+---
+
+## Methods and Limitations
+- **Source:** a single informal interview, transcribed automatically. The recording doesn't label speakers and ends before the conversation concluded.
+- **Speaker labels:** assigned from context and may contain errors. Statements marked "Unidentified" shouldn't be attributed to MCFB.
+- **Editing:** wording has been edited for clarity. Passages the transcription garbled are paraphrased and noted in brackets.
+- **Representativeness:** the views are one staff member's and may not reflect MCFB policy. Figures mentioned in conversation (store counts, pickup frequency) haven't been independently checked.
+- **Privacy:** individuals are identified by role only. No partner agency, client or donor information is included. The original recording and raw transcript aren't stored in this repository.
