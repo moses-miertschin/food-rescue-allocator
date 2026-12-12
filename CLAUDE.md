@@ -1,4 +1,5 @@
 # Food rescue allocator — Claude Code Impact Lab, Dec 12 — Problem #3 Retail Pickups
+Scope for today is in docs/PLAN.md. The RescueFlow brief is background research; where they differ, PLAN.md wins.
 Setup: pip install -r requirements.txt
 Run: streamlit run app.py
 Test: pytest -q
