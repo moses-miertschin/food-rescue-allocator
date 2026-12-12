@@ -33,6 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import nearfood
+import sameday
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "sample-data")
@@ -89,6 +90,7 @@ class State:
         self.sends = {}  # "day|lot_id" -> list of {how, at, partners, text}
         self.added = []  # lots staff added or moved from a donor post: saver lot fields
         self.donations = []  # donor posts from /donate: {id, day, status, photos, ...form}
+        self.closed = {}  # "day|lot_id" -> {outcome, lbs_confirmed, reason}: staff closed the lot
         self.optouts = []  # opt-out requests from the claim page: {...form, partner_id} (staff match the agency)
         self.base_url = os.environ.get("BASE_URL") or f"http://localhost:{PORT}"
         # donor photos sit next to the replies file (a throwaway folder in tests)
@@ -101,6 +103,7 @@ class State:
             self.sends = saved.get("sends", {})
             self.added, self.donations = saved.get("added", []), saved.get("donations", [])
             self.optouts = saved.get("optouts", [])
+            self.closed = saved.get("closed", {})
         self.load()
 
     @property
@@ -123,6 +126,7 @@ class State:
             # Restart Demo also frees today's Same Day Saver lots, so the claim link can be shown again
             self.claims = {k: v for k, v in self.claims.items() if not k.startswith(f"{self.day}|")}
             self.sends = {k: v for k, v in self.sends.items() if not k.startswith(f"{self.day}|")}
+            self.closed = {k: v for k, v in self.closed.items() if not k.startswith(f"{self.day}|")}
             self.added = [l for l in self.added if l["date"] != self.day]
             self.donations = [d for d in self.donations if d["day"] != self.day]
             self.optouts = []
@@ -154,7 +158,8 @@ class State:
         fd, tmp = tempfile.mkstemp(dir=folder, suffix=".tmp")
         with os.fdopen(fd, "w") as f:
             json.dump({"offers": self.offers, "answers": self.answers, "claims": self.claims, "sends": self.sends,
-                       "added": self.added, "donations": self.donations, "optouts": self.optouts}, f, indent=1)
+                       "added": self.added, "donations": self.donations, "optouts": self.optouts,
+                       "closed": self.closed}, f, indent=1)
         os.replace(tmp, self.replies_path)
 
     def register_offer(self, partner_id, pallets):
@@ -171,8 +176,18 @@ class State:
             code = claim_code(self.day, lot["lot_id"])
             lots.append({**lot, "code": code, "partners": nearfood.saver_partners(lot, self.data, self.day, out),
                          "text": nearfood.saver_text(lot, f"{self.base_url}/claim?c={code}"),
-                         "claim": self._claim_of(lot), "sends": self.sends.get(f"{self.day}|{lot['lot_id']}", [])})
+                         "claim": self._claim_of(lot), "sends": self.sends.get(f"{self.day}|{lot['lot_id']}", []),
+                         "closed": self.closed.get(f"{self.day}|{lot['lot_id']}")})
+        dup = sameday.duplicates(lots)
+        for lot in lots:
+            lot["duplicate_of"] = dup.get(lot["lot_id"], "")
         return lots
+
+    def close(self, lot_id, record):
+        """Staff closed a lot: picked up, expired or gone. Caller checked it with sameday.check_close."""
+        with self.lock:
+            self.closed[f"{self.day}|{lot_id}"] = record
+            self.save_replies()
 
     def opted_out(self):
         return {o["partner_id"] for o in self.optouts if o["partner_id"]}
@@ -207,7 +222,7 @@ class State:
             lot = next((l for l in self.saver_lots() if l["code"] == code), None)
             if not lot:
                 return None
-            if lot["claim"]:
+            if lot["claim"] or lot["closed"]:
                 return lot, False
             self.claims[f"{self.day}|{lot['lot_id']}"] = form
             self.save_replies()
@@ -236,7 +251,7 @@ def api_saver(state, body, req):
         optouts = list(state.optouts)
     return 200, {"day_label": f"{date.fromisoformat(state.day).strftime('%A')} {nearfood.us_date(state.day)}",
                  "lots": state.saver_lots(), "donations": donations, "optouts": optouts,
-                 "donate_url": f"{state.base_url}/donate",
+                 "donate_url": f"{state.base_url}/donate", "close_reasons": sameday.REASONS,
                  "pending": sum(d["status"] == "new" for d in donations),
                  "all_partners": [{"partner_id": k, "type": a["type"], "town": a["town"],
                                    "labels": ["same-day-optout"] if k in out else []}
@@ -379,6 +394,8 @@ def api_send(state, body, req):
     lot = next((l for l in state.saver_lots() if l["lot_id"] == str(body.get("lot_id", ""))), None)
     if not lot:
         return 404, {"error": "We do not know that item."}
+    if lot["closed"]:
+        return 400, {"error": "This item is closed, so it cannot be sent."}
     how = body.get("how")
     if how not in ("text", "email"):
         return 400, {"error": "Pick text or email."}
@@ -395,6 +412,25 @@ def api_send(state, body, req):
         state.sends.setdefault(f"{state.day}|{lot['lot_id']}", []).append(entry)
         state.save_replies()
     return api_saver(state, body, req)
+
+
+def api_close(state, body, req):
+    """Staff close a lot: Picked up (confirmed pounds), Expired or Gone (with a reason)."""
+    with state.lock:
+        lot = next((l for l in state.saver_lots() if l["lot_id"] == str(body.get("lot_id", ""))), None)
+        if not lot:
+            return 404, {"error": "We do not know that item."}
+        record, problem = sameday.check_close(lot, body)
+        if problem:
+            return 400, {"error": problem}
+        state.close(lot["lot_id"], record)
+    return api_saver(state, body, req)
+
+
+def page_saver_csv(state, body, req):
+    """Today's Same Day Saver lots for the records: confirmed pounds only for picked-up lots."""
+    text, _ = sameday.report(state.saver_lots(), state.day)
+    return 200, text, "text/csv; charset=utf-8"
 
 
 def api_assign(state, body, req):
@@ -539,7 +575,7 @@ def api_list(state, body, req):
     # KPIs: saved = partner said yes (morning list) + Same Day Saver claimed; dumpster % = today's at-risk pounds
     # with no taker yet. Past-date pallets are left out: staff make that food safety call.
     lots = state.saver_lots()
-    saved = lst["tally"]["yes_lbs"] + sum(int(l["lbs"]) for l in lots if l["claim"])
+    saved = lst["tally"]["yes_lbs"] + sum(sameday.saved_lbs(l) for l in lots)  # confirmed pounds once picked up
     at_risk = sum(lbs.values()) + sum(int(l["lbs"]) for l in lots)
     lst["kpi"] = {"saved_lbs": saved, "at_risk_lbs": at_risk,
                   "dumpster_pct": round(100 * (at_risk - saved) / at_risk, 1) if at_risk else 0}
@@ -684,6 +720,8 @@ ROUTES = {
     ("GET", "/claim"): page_claim,
     ("POST", "/api/claim"): api_claim,
     ("POST", "/api/assign"): api_assign,
+    ("POST", "/api/close"): api_close,
+    ("GET", "/same_day.csv"): page_saver_csv,
     ("POST", "/api/send"): api_send,
     ("POST", "/api/add_lot"): api_add_lot,
     ("GET", "/api/pending"): api_pending,

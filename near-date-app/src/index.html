@@ -147,7 +147,8 @@
 <div class="tabs"><button id="subBtnItems" class="on" onclick="sub('Items')">Food to send out</button>
 <button id="subBtnDonors" onclick="sub('Donors')">Donor offers <span class="count zero pendingCount">0</span></button>
 <button onclick="openAdd()">+ Add new food to send out</button>
-<a href="/donate" target="_blank"><button>Donor page (what donors see)</button></a></div>
+<a href="/donate" target="_blank"><button>Donor page (what donors see)</button></a>
+<a href="/same_day.csv"><button>Download today's report (CSV)</button></a></div>
 <div id="subItems"><div id="saver"></div><div id="optouts"></div></div>
 <div id="subDonors" hidden><p>Donor page: <a id="donateUrl" target="_blank"></a> <button onclick="navigator.clipboard.writeText($('donateUrl').href)">Copy</button>
 <a href="/donor-flyer.pdf" target="_blank"><button>Donor flyer (PDF with QR code)</button></a></p>
@@ -286,7 +287,7 @@ function cart() {
 document.addEventListener("change", e => { if (e.target.closest("#move")) cart(); });
 
 async function refresh() { show(await api("/api/list")); }
-setInterval(() => { if (!$("tabSaver").hidden) { if (!document.activeElement.matches("#tabSaver select")) saver(); } else if (!$("drafting").textContent) refresh(); }, 10000);
+setInterval(() => { if (!$("tabSaver").hidden) { if (!document.activeElement.matches("#tabSaver select, #tabSaver input")) saver(); } else if (!$("drafting").textContent) refresh(); }, 10000);
 
 function tab(name) {
   ["Morning", "Saver"].forEach(n => { $("tab" + n).hidden = n !== name; $("tabBtn" + n).classList.toggle("on", n === name); });
@@ -316,7 +317,7 @@ setInterval(async () => {
   try {
     const n = (await (await fetch("/api/pending")).json()).pending || 0;
     setPending(n);
-    if (n > lastPending && !$("tabSaver").hidden && !document.activeElement.matches("#tabSaver select")) saver();  // a new donor post: show it now
+    if (n > lastPending && !$("tabSaver").hidden && !document.activeElement.matches("#tabSaver select, #tabSaver input")) saver();  // a new donor post: show it now
     lastPending = n;
   } catch (e) {}
 }, 3000);
@@ -360,14 +361,25 @@ async function saver() {
   const who = (c, l) => c ? `<b>${esc(c.agency || c.partner_id)}</b><br>${esc(c.name)}<br>${esc(c.phone)}${c.email ? "<br>" + esc(c.email) : ""}<br>${esc(c.address)}` +
       (c.agency !== undefined ? `<br><small>Updates by: ${esc(updates(c) || "none")}</small>${c.comment ? `<br><small>Comment: ${esc(c.comment)}</small>` : ""}<br>${assign(l)}` : "")
     : '<span class="flag">Not claimed yet</span>';
+  // staff close every lot: picked up (pounds weighed at pickup) or expired / gone (with a reason); feeds the report
+  const OUT = {picked_up: "Picked up", expired: "Expired", gone: "Gone"};
+  const reasons = Object.entries(t.close_reasons).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  const closeCtl = l => l.closed
+    ? `<p class="claimed"><b>${OUT[l.closed.outcome]}</b>${l.closed.outcome === "picked_up" ? `: ${esc(l.closed.lbs_confirmed)} lb confirmed` : `: ${esc(t.close_reasons[l.closed.reason] || l.closed.reason)}`}</p>`
+    : `<details><summary><small>Close this item</small></summary><small>
+        ${l.claim ? `<label>Pounds weighed at pickup <input id="lbs-${esc(l.lot_id)}" type="number" min="0" style="width:6em"></label>
+        <button onclick="closeLot('${esc(l.lot_id)}', 'picked_up')">Picked up</button><br>` : ""}
+        <select id="why-${esc(l.lot_id)}"><option value="">Why not picked up?</option>${reasons}</select>
+        <button onclick="closeLot('${esc(l.lot_id)}', 'expired')">Expired</button>
+        <button onclick="closeLot('${esc(l.lot_id)}', 'gone')">Gone</button></small></details>`;
   $("saver").innerHTML = t.lots.length ? `<table><tr><th>Item</th><th>Partners</th><th>Text message</th><th>Claimed by</th></tr>` +
     t.lots.map(l => {
       saverTexts[l.lot_id] = l.text; saverLots[l.lot_id] = l;
-      return `<tr${l.claim ? ' class="urgent1"' : ""}><td><b>${esc(l.items)}</b><br><small>${esc(l.count)}, about ${esc(l.lbs)} lb. ${l.where ? esc(l.where) : "Store " + esc(l.store_id)}, ready ${esc(l.ready_at)}. ${l.cold === "no" ? "No fridge needed." : "Keep cold."}${l.donor ? "<br>Donor: " + esc(l.donor) : ""}</small></td>
+      return `<tr${l.claim ? ' class="urgent1"' : ""}><td><b>${esc(l.items)}</b><br><small>${esc(l.count)}, about ${esc(l.lbs)} lb. ${l.where ? esc(l.where) : "Store " + esc(l.store_id)}, ready ${esc(l.ready_at)}. ${l.cold === "no" ? "No fridge needed." : "Keep cold."}${l.donor ? "<br>Donor: " + esc(l.donor) : ""}</small>${l.duplicate_of ? `<br><span class="flag" title="Same place, ready within 2 hours. Check before sending; close one as Gone, reason Duplicate.">Possible duplicate of ${esc(l.duplicate_of)}</span>` : ""}</td>
         <td>${l.partners.length ? `<b>${l.partners.length}</b><br><small>${l.partners.map(m => `<span title="${esc(m.reasons.join("; "))}">${esc(m.partner_id)}</span> ${tags(m.labels)}`).join("<br>")}</small>`
           : '<span class="none">None can take it in time</span>'}</td>
-        <td><small>${esc(l.text).replace(/https?:\/\/\S+/g, u => `<a href="${u}" target="_blank">${u}</a>`)}</small>${l.claim ? "" : send(l)}${sent(l)}</td>
-        <td>${who(l.claim, l)}${l.claim ? `<br><small>Driver: pick up at ${l.where ? esc(l.where) : "store " + esc(l.store_id)} at ${esc(l.ready_at)}, drive straight there.</small>` : ""}</td></tr>`;
+        <td><small>${esc(l.text).replace(/https?:\/\/\S+/g, u => `<a href="${u}" target="_blank">${u}</a>`)}</small>${l.claim || l.closed ? "" : send(l)}${sent(l)}</td>
+        <td>${who(l.claim, l)}${l.claim ? `<br><small>Driver: pick up at ${l.where ? esc(l.where) : "store " + esc(l.store_id)} at ${esc(l.ready_at)}, drive straight there.</small>` : ""}${closeCtl(l)}</td></tr>`;
     }).join("") + "</table>" : "<p>No prepared food lots today.</p>";
   setPending(t.pending);
   $("donateUrl").href = $("donateUrl").textContent = t.donate_url;
@@ -385,6 +397,11 @@ async function saver() {
     t.optouts.map((o, i) => `<tr><td>${esc(o.agency)}</td><td>${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.email)}</td><td>${opt(o, i)} ${o.partner_id ? tags(["same-day-optout"]) : ""}</td></tr>`).join("") + "</table>" : "";
 }
 
+async function closeLot(lot_id, outcome) {
+  const lbs = $("lbs-" + lot_id), why = $("why-" + lot_id);
+  const r = await api("/api/close", {lot_id, outcome, lbs_confirmed: lbs ? lbs.value : "", reason: why ? why.value : ""});
+  if (!r.error) saver();  // api() shows any error at the top
+}
 async function assignAgency(lot_id, partner_id) { if (!(await api("/api/assign", {lot_id, partner_id})).error) saver(); }
 
 async function draft() {
