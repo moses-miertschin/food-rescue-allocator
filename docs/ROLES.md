@@ -9,6 +9,8 @@ Four jobs from the organizers. Claim yours by putting your name in the table and
 | **Connect** | Data in, data out: loading the exports, saving the files to `deliverable/` | _open_ |
 | **Test** | Break it before the judges do: edge cases, bad data, a demo dry run | _open_ |
 
-Team handles: @moses-miertschin, @abhi-patel-mece, @alexreeves17, @cheshirecat8
+Team handles (5): @moses-miertschin, @abhi-patel-mece, @alexreeves17, @cheshirecat8, @clawclawwork-rgb (John: built `near-date-app/`, the proposed demo app)
+
+Done so far: Alex wrote the corollary-industries research; John built `near-date-app/`; Moses built the `run.py` skeleton and did the staff interview.
 
 These jobs are separate from file ownership. The file owners are listed at the bottom of CLAUDE.md.

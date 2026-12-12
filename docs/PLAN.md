@@ -1,4 +1,6 @@
 # RescueFlow — plan for Dec 12
+> **Update ~12:45:** MCFB staff gave us new rules (quick-flip partners first, deli first, no pounds cap), and John's `near-date-app` is proposed as the demo. See [docs/README.md](README.md) for what's current; [STAFF-INTERVIEW.md](STAFF-INTERVIEW.md) overrides the engine rules below where they differ.
+
 Official challenge: **Problem 1, Near-date food** (problems/1-near-date-food.md in github.com/Houston-Claude-Community/impact-labs-december-2026). Updated from the kickoff brief and sample data, which override everything here.
 
 ## Who it's for

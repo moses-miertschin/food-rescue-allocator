@@ -42,12 +42,12 @@ Updated ~12:15 after talking to food bank staff. **There's no pounds-per-househo
 - [ ] In the reason, add "about N meals per expected household", where N = pounds already offered to that partner (including this pallet) ÷ 1.2 ÷ `expected_households`.
 - [ ] If N is above 10, add a warning for staff: "large for this distribution, check with the partner". **10 is our placeholder, not an MCFB number.** Label it in the code and the README. Warn only; don't block.
 
-**2c. Ready-made food goes first.** Staff: a deli sandwich has about 48 hours, and "3 days would be a crazy cutoff" for ready-made food. Bread has more wiggle room.
+**2c. Ready-made food goes first.** Asked whether 3 days is the right cutoff, staff said "for some items, yes; for some items, no. For a ready-made deli sandwich, I have 48 hours." Bread has more wiggle room.
 - [ ] Add `category` to the pallet columns read in `nearfood.py` (`FILES["pallets"]`). It exists in `p1_inventory_on_hand.csv`.
 - [ ] In `morning_list`, sort `move` by `(days_left, category != "Deli / prepared", -free_lbs, pallet_id)`, so deli and prepared food comes first within the same day.
 - [ ] Reason line for those pallets: "ready-made food: about 48 hours, move first".
 
-**2d. Drafts read like a text.** Staff: "email is our default, but text is rapid fire"; their ideal is "first to claim gets it."
+**2d. Drafts read like a text.** Staff: "email is our default, but text is rapid fire," and they framed fast offers "like a flash sale." The "claim link, first to claim" idea is ours, not a staff requirement.
 - [ ] Tell Claude in `OFFER_PROMPT` to keep the message under about 320 characters, plain words, ending "Reply YES + pallet IDs. First yes gets it." Keep the call script as is.
 
 - **Done when:** the top suggestion for each pallet is a quick-flip partner where one is eligible, deli is at the top of the list, and the tests pass.
