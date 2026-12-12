@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Near-date food: morning list</title>
+<style>
+  body { font: 17px/1.4 system-ui, sans-serif; margin: 0 24px 40px; color: #222; }
+  h1 { margin: 16px 0 4px; } h2 { margin-top: 28px; }
+  .sub { color: #555; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #f3f3f3; position: sticky; top: 0; }
+  tr.urgent0 td { background: #fde2e2; } tr.urgent1 td { background: #fff1d6; }
+  .flag { color: #b00; font-weight: bold; }
+  .error { background: #fde2e2; border: 2px solid #b00; padding: 12px; font-weight: bold; }
+  .totals { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
+  .totals div { background: #f3f3f3; padding: 8px 14px; border-radius: 6px; }
+  .totals b { display: block; font-size: 24px; }
+  button { font-size: 17px; padding: 8px 16px; margin: 4px 4px 4px 0; cursor: pointer; }
+  .badge { padding: 1px 6px; border-radius: 4px; color: #fff; font-size: 14px; }
+  .badge.Refrigerated { background: #1d6fb8; } .badge.Frozen { background: #4b3fa8; } .badge.Dry { background: #8a7a5a; }
+  .scroll { max-height: 420px; overflow: auto; border: 1px solid #ddd; }
+  ul.why { margin: 2px 0; padding-left: 18px; font-size: 15px; }
+  .match { display: block; font-size: 15px; margin: 3px 0; }
+  .none { color: #777; font-size: 15px; }
+  textarea.draft { width: 100%; font-size: 15px; }
+  td:nth-child(4) { white-space: nowrap; }
+
+  /* THEME START (warm theme, overrides the plain styles above) */
+  :root { --ivory:#FAF9F5; --paper:#FFFFFF; --slate:#141413; --clay:#D97757; --clay-d:#B85C3E; --oat:#E3DACC; --olive:#788C5D;
+    --g100:#F0EEE6; --g200:#E6E3DA; --g300:#D1CFC5; --g500:#87867F; --g700:#3D3D3A;
+    --serif:ui-serif, Georgia, "Times New Roman", serif; --sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace; --border:1.5px solid var(--g300); }
+  body { font-family: var(--sans); background: var(--ivory); color: var(--g700); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--slate); letter-spacing: -0.012em; }
+  h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.018em; }
+  a { color: var(--clay-d); text-underline-offset: 3px; } a:hover { color: var(--clay); }
+  button { font-family: inherit; background: var(--paper); color: var(--slate); border: var(--border); border-radius: 999px; transition: background .15s, border-color .15s; }
+  button:hover { background: var(--oat); border-color: var(--g500); }
+  button:disabled { opacity: .5; cursor: default; }
+  input, select, textarea { font-family: inherit; background: var(--paper); color: var(--slate); border: var(--border); border-radius: 8px; padding: 6px 10px; box-sizing: border-box; }
+  input[type=checkbox] { padding: 0; accent-color: var(--clay); }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--clay); outline-offset: 1px; }
+  table { background: var(--paper); border: var(--border); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+  th { background: var(--g100); font-family: var(--mono); font-size: .72em; letter-spacing: .06em; text-transform: uppercase; color: var(--g500); font-weight: 600; }
+  th, td { border-bottom: 1px solid var(--g200); }
+  tr:last-child td { border-bottom: none; }
+  details { background: var(--paper); border: var(--border); border-radius: 12px; padding: 8px 14px; margin: 10px 0; }
+  details summary { cursor: pointer; color: var(--slate); }
+  pre { background: var(--g100) !important; border-radius: 8px; }
+  .banner { background: var(--oat) !important; color: var(--slate); border: none !important; border-radius: 0 0 12px 12px; font-family: var(--mono); font-size: 13px !important; letter-spacing: .04em; }
+  /* THEME END */
+  /* THEME PAGE START */
+  body { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+  h1 { margin-top: 28px; } h2 { font-size: 26px; margin-top: 40px; } h3 { font-size: 19px; }
+  .sub { color: var(--g500); font-family: var(--mono); font-size: 13px; letter-spacing: .03em; }
+  button[style*="bold"] { background: var(--clay); border-color: var(--clay); color: #fff; }
+  button[style*="bold"]:hover { background: var(--clay-d); }
+  .totals div { background: var(--paper); border: var(--border); border-radius: 12px; padding: 10px 16px; }
+  .totals b { font-family: var(--serif); font-weight: 500; color: var(--slate); }
+  .scroll { border: var(--border); border-radius: 10px; background: var(--paper); }
+  .scroll table { border: none; border-radius: 0; }
+  tr.urgent0 td { background: #F6DED4; } tr.urgent1 td { background: #F5EDDF; }
+  .flag { color: var(--clay-d); }
+  .error { background: #F6DED4; border: none; border-left: 4px solid var(--clay); border-radius: 0 10px 10px 0; color: var(--slate); }
+  #watch li { margin: 4px 0; }
+  /* THEME PAGE END */
+</style>
+</head>
+<body>
+<h1>Near-date food: morning list</h1>
+<div class="sub">Sample data from the food bank (all invented). Primarius pallet export from 6:30 AM, <span id="day"></span>. Nothing here is sent to partners or written into Primarius.</div>
+<div id="error"></div>
+<div class="totals" id="totals"></div>
+<p><a href="/sheet" target="_blank"><button>Warehouse sheet (print)</button></a>
+<a href="/list.csv"><button>Download list (CSV)</button></a>
+<button onclick="resetAll()">Start over</button></p>
+
+<details><summary><b>Staff check first: <span id="checkCount"></span> pallets past their date</b> (not offered to anyone; a staff member makes the food safety call)</summary>
+<table id="check"></table></details>
+
+<h2>Must move in the next 3 days, soonest first</h2>
+<p class="sub">Tick one partner per pallet, or leave it on "Not yet". You decide where it goes.</p>
+<table id="move"></table>
+<p><button onclick="draft()" style="font-weight:bold">Draft offers for ticked partners</button> <span id="drafting"></span></p>
+<div id="warnings"></div>
+<div id="drafts"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lb = n => Number(n).toLocaleString() + " lb";
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  $("error").innerHTML = j.error ? `<div class="error">${esc(j.error)}</div>` : "";
+  return j;
+}
+
+const why = p => `<ul class="why">${p.reasons.concat(p.traps).map(r => `<li>${esc(r)}</li>`).join("")}</ul>`;
+const badge = s => `<span class="badge ${esc(s)}">${esc(s)}</span>`;
+
+function show(t) {
+  if (t.error) { ["check", "move", "totals"].forEach(id => $(id).innerHTML = ""); return; }
+  $("day").textContent = t.day_label;
+  const traps = t.move.concat(t.staff_check).filter(p => p.traps.length).length;
+  $("totals").innerHTML = `<div>Pallets to move<b>${t.move.length}</b>${lb(t.move.reduce((a, p) => a + p.free_lbs, 0))} free</div>
+    <div>Staff check first<b>${t.staff_check.length}</b>past their date</div><div>Date warnings<b>${traps}</b>sorted boxes, oldest first</div>`;
+  $("checkCount").textContent = t.staff_check.length;
+  $("check").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why</th></tr>" +
+    t.staff_check.map(p => `<tr><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}</td><td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td></tr>`).join("");
+  $("move").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why it must move</th><th>Who could take it</th></tr>" +
+    t.move.map(p => `<tr class="${p.days_left <= 1 ? "urgent" + p.days_left : ""}"><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}<br><small>${p.free_cases} cases, ${lb(p.free_lbs)} free</small></td>
+      <td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td><td>
+      <label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="" checked> Not yet</label>` +
+      (p.matches.length ? p.matches.map(m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> <b>${esc(m.partner_id)}</b> ${esc(m.type)}: ${esc(m.reasons.join("; "))}</label>`).join("")
+        : `<span class="none">${esc(p.no_match || "No partner found.")}</span>`) + "</td></tr>").join("");
+}
+
+async function draft() {
+  const approvals = [...document.querySelectorAll("#move input[type=radio]:checked")].filter(r => r.value).map(r => ({pallet_id: r.name, partner_id: r.value}));
+  if (!approvals.length) { $("drafts").innerHTML = '<p class="flag">Tick a partner on at least one pallet first.</p>'; return; }
+  $("drafting").textContent = "Claude is writing the offers (a few seconds per partner)...";
+  $("drafts").innerHTML = ""; $("warnings").innerHTML = "";
+  const r = await api("/api/drafts", {approvals});
+  $("drafting").textContent = "";
+  if (r.error) return;
+  $("warnings").innerHTML = r.warnings.map(w => `<p class="flag">${esc(w)}</p>`).join("");
+  $("drafts").innerHTML = "<h2>Offer drafts: read, edit, then send from your own email or phone</h2>" + r.drafts.map((d, i) => `<details open><summary><b>${esc(d.partner_id)}</b>, ${esc(d.kind)}, ${d.pallets.length} pallet(s)
+      <small>${d.source === "claude" ? "Written by Claude from the list" : "Standard wording" + (d.note ? " (" + esc(d.note) + ")" : "")}</small></summary>
+      <textarea class="draft" id="d${i}" rows="${Math.min(16, d.text.split("\n").length + 2)}">${esc(d.text)}</textarea>
+      <button onclick="navigator.clipboard.writeText($('d${i}').value)">Copy</button></details>`).join("") +
+    '<p><a href="/sheet" target="_blank"><button style="font-weight:bold">Warehouse sheet for these pallets (print)</button></a></p>';
+}
+
+async function resetAll() { show(await api("/api/reset", {})); ["drafts", "warnings"].forEach(id => $(id).innerHTML = ""); }
+api("/api/list").then(show);
+</script>
+</body>
+</html>
