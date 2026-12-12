@@ -1,6 +1,8 @@
 # Food rescue allocator — Claude Code Impact Lab, Dec 12 — Problem #3 Retail Pickups
-Run: streamlit run app.py --server.address localhost
+Setup: pip install -r requirements.txt
+Run: streamlit run app.py
 Test: pytest -q
+Sync: run /sync instead of committing by hand.
 Stack: Python, pandas, Streamlit. Ask before adding dependencies.
 Data: data/*.csv from kickoff. Read the headers before writing code; never invent columns.
 Allocation logic lives in allocate.py as pure functions.
