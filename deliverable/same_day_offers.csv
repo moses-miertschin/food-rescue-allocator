@@ -1,0 +1,5 @@
+lot_id,status,location,category,storage,lbs_est,hours_left,pickup_by,top_partner,backup_partner,reason,draft,staff_approved
+SD-20261212-002,claimed,Store S-04 (ZIP 77306),Bakery,Dry,250,30.0,2026-12-12 17:00,,,Claimed by P-001: waiting for pickup.,,
+SD-20261212-005,posted,Store S-07 (ZIP 77381),Dairy,Refrigerated,60,34.0,2026-12-12 19:00,P-032,P-024,"P-032 is in the store's ZIP 77381, said yes to same-day offers, has cooler space, and hands out food today at 5:30 PM (about 50 households), before this lot's use-by.","Hi P-032, MCFB here with a same-day offer: about 60 lbs of dairy (refrigerated, Yogurt cups (bot read date from photo)). Pick up at Store S-07 (ZIP 77381) between 2 PM and 7 PM. It's good until Sun 11:59 PM. Can you take it? Please reply YES or NO by 3 PM. Lot SD-20261212-005.",
+SD-20261212-003,offered,Store S-12 (ZIP 77301),Produce,Refrigerated,120,46.0,2026-12-12 18:00,,,Already offered to P-021: one open offer per lot.,,
+SD-20261212-004,posted,Store S-12 (ZIP 77301),Produce,Refrigerated,100,46.0,2026-12-12 18:00,,,Possible duplicate of SD-20261212-003: staff merge before offering.,,
