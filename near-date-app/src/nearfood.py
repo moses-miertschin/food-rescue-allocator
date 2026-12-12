@@ -6,6 +6,7 @@ from datetime import date, timedelta
 
 HORIZON = 3  # pallets with this many days left or fewer make the morning list
 HANDOUT_DAYS = 2  # a partner counts if it hands out food today or in the next 2 days
+LBS_PER_HOUSEHOLD_CAP = 60  # PLACEHOLDER: not a food bank number; Moses is asking MCFB staff
 TOP = 3  # partners suggested per pallet
 SAME_DAY = {"yes": (0, "said yes to same-day offers"), "call first": (1, "asks for a call first"),
             "": (2, "same-day answer not known yet")}
@@ -114,11 +115,14 @@ def _when(day, today):
     return "tomorrow" if day == add_days(today, 1) else us_date(day)
 
 
-def match_partners(p, data, today, load=None):
+def match_partners(p, data, today, load=None, given=None):
     """Partners who can store the pallet, have not said no to same-day offers, and hand out food before it runs
     out (within HANDOUT_DAYS). A truck already going there today ranks first. `load` counts pallets this partner
-    is already the top pick for; once that reaches its listed room it drops below partners with room. Best TOP first."""
+    is already the top pick for; once that reaches its listed room it drops below partners with room. `given` counts
+    free pounds already given to a partner as top pick; past LBS_PER_HOUSEHOLD_CAP a household it drops the same way.
+    Best TOP first."""
     load = {} if load is None else load
+    given = {} if given is None else given
     last_day = add_days(today, min(HANDOUT_DAYS, p["days_left"]))
     trucks = {s["who"]: s for s in data["sheets"] if s["date"] == today and s["stop_type"] == "Delivery"}
     handouts = {}
@@ -152,7 +156,13 @@ def match_partners(p, data, today, load=None):
             reasons.append(f"dry room for {room_text}")
         else:
             reasons.append(f"has a {'cooler' if p['storage'] == 'Refrigerated' else 'freezer'}, cold room for {room_text}")
-        full = load.get(pid, 0) >= room
+        households = int(c["expected_households"] or 0)
+        so_far = given.get(pid, 0)
+        too_much = so_far + p["free_lbs"] > LBS_PER_HOUSEHOLD_CAP * households
+        if too_much:
+            reasons.append(f"already offered about {so_far:,} lb for about {households} households today" if so_far
+                           else f"this pallet (about {p['free_lbs']:,} lb) is a lot for about {households} households")
+        full = load.get(pid, 0) >= room or too_much
         found.append(((full, not truck, rank, c["date"], -int(c["expected_households"] or 0), pid),
                       {"partner_id": pid, "type": a["type"], "same_day": answer or "not known",
                        "truck": f"{truck['driver']}, {truck['window_given']}" if truck else "",
@@ -168,15 +178,16 @@ def morning_list(data, day, horizon=HORIZON):
     staff_check = sorted((p for p in food if p["days_left"] < 0), key=lambda p: (p["days_left"], p["pallet_id"]))
     move = sorted((p for p in food if 0 <= p["days_left"] <= horizon),
                   key=lambda p: (p["days_left"], -p["free_lbs"], p["pallet_id"]))
-    load = {}
+    load, given = {}, {}
     for p in move:
         if not p["free_cases"]:
             p["no_match"] = "All cases are already promised on orders. Nothing left to offer."
             continue
-        p["matches"] = match_partners(p, data, day, load)
+        p["matches"] = match_partners(p, data, day, load, given)
         if p["matches"]:
             top = p["matches"][0]["partner_id"]
             load[top] = load.get(top, 0) + 1
+            given[top] = given.get(top, 0) + p["free_lbs"]
         if not p["matches"]:
             p["no_match"] = ("No partner found who can store it, has not said no to same-day offers, and hands out "
                              "food before it runs out. Try a mobile market or another food bank.")
@@ -238,6 +249,7 @@ def _line(p):
 def offer_facts(g, day):
     """Everything Claude may use. Every number in a draft must appear here."""
     return (f"Today is {us_date(day)}. Partner {g['partner_id']} ({g['type']}). How it reaches them: {_how(g)}.\n"
+            f"Offer: {_plural(len(g['pallets']), 'pallet')}.\n"
             + "\n".join(_line(p) for p in g["pallets"])
             + "\nTo say yes: reply YES with the pallet IDs they want, or NO. First yes gets it.")
 

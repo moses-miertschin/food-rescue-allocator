@@ -1,20 +1,25 @@
-# Demo script (about 90 seconds): Near-date food, the morning list
+# Demo script (90 seconds): Near-date food, the morning list
 
-All data is the food bank's invented sample. Start state: app running (`python3 src/app.py`), http://localhost:8703 open, press **Start over** first. "Today" is Friday 12/11/2026, the morning of the Primarius export.
+All data is the food bank's invented sample. Start state: app running (`python3 src/app.py`), http://localhost:8703 open, press **Start over** first, and delete `local-data/replies.json` so the tally starts at zero. Have the input CSV open in a spreadsheet in another window. "Today" is Friday 12/11/2026, the morning of the Primarius export. Record on a computer nobody else is using.
 
 | Time | Part | Say and show |
 |---|---|---|
-| 0:00-0:10 | Who we are | "We're [team], problem 1: near-date food." |
-| 0:10-0:30 | The problem | "Every morning the Retail Sourcing Coordinator has to find the bread, fruit and deli food that will go bad in days, and find a partner who can hand it out in time. Today that's memory and phone calls. And sorted boxes keep their old donation date, so oldest first pulls the wrong pallet." |
-| 0:30-0:45 | Show it: the list | Point at the totals: 35 pallets must move, 13 past their date set aside for a staff check, 15 date warnings. Scroll to the first row: deli meals, use today, 36 of 38 cases free. Point at the suggested partners and their reasons: "truck already going there today, Driver A", "pantry day today", "has a cooler". |
-| 0:45-1:05 | Show it: approve and draft | Tick P-071 on the deli meals (PID487706) and the mixed produce box (PID487185), and P-033 on the bread (PID487623). Press **Draft offers for ticked partners** (about 6 seconds). Show the message for P-033 with the reply-YES line, and the call script for P-071, who asked for a call first. "Written by Claude from the list." |
-| 1:05-1:15 | Show it: the printout | Press **Warehouse sheet (print)**: pulls by rack with partner and truck, then "Do not ship" and the oldest-first warnings. "The warehouse lead has no Claude, so they get paper." |
-| 1:15-1:25 | How it works | "Plain rules do every number and match, so the list is the same every time. Claude only writes the message, and we check every number it writes against the list. Nothing is sent and nothing goes into Primarius. Staff decide." |
-| 1:25-1:30 | What's next | "Next: let partners say yes with one tap, so the next partner gets what the first one turned down. That's food on a table instead of in the dumpster." |
+| 0:00-0:06 | Who we are | "We're [team], problem 1: near-date food." |
+| 0:06-0:09 | The input | Show `p1_inventory_on_hand.csv` in a spreadsheet, 3 seconds. "This is the morning Primarius export." |
+| 0:09-0:21 | The problem | "Every morning the Retail Sourcing Coordinator has to find the bread, fruit and deli food that will go bad in days, and a partner who can hand it out in time. Today that's memory and phone calls. And sorted boxes keep their old date, so oldest first pulls the wrong pallet." |
+| 0:21-0:33 | The list | Point at the totals: 35 must move, 13 past their date set aside for a staff check, 15 date warnings. First row: deli meals, use today. Point at the suggested partners and reasons ("truck already going there today", "has a cooler"). |
+| 0:33-0:50 | Approve and draft | Tick P-071 on deli meals (PID487706) and P-033 on the bread (PID487623). Press **Draft offers for ticked partners** (about 6 seconds). Show P-033's message with its Yes and No links. "Written by Claude from the list. Staff read it first." |
+| 0:50-1:05 | Partner reply | Open P-033's No link in a new tab, then back to the list: "Said no: P-033. Offer to next: ..." Open the next partner's Yes link. Point at the pounds tally. "No phone calls, and the bread goes to the next partner." |
+| 1:05-1:12 | The printout | Press **Warehouse sheet (print)**. "The warehouse lead has no Claude, so they get paper." |
+| 1:12-1:22 | How it works | "Plain rules do every number and match. Claude only writes the message and we check its numbers. Nothing goes into Primarius. Staff decide." |
+| 1:22-1:30 | The coordinator | "For the coordinator, one page instead of a morning of calls, and the bread that would have been thrown out is on a table. Next: partners reach the link from their own phones, and we count pounds picked up." |
 
 Notes:
-- Rehearse twice. Keep notifications off. Save a backup recording.
-- If Claude is slow or down, the page uses standard wording and says why; keep going. To rehearse that: `CLAUDE_BIN=/nonexistent python3 src/app.py`.
-- The suggested partners above were checked on 12/12/2026 against the sample data: PID487706 and PID487185 list P-071 first, PID487623 lists P-033 first.
+- Rehearse twice with a stopwatch. Keep notifications off. Save a backup recording.
+- The 90 seconds counts one take. If Claude is slow or down, the page uses standard wording and says so; keep going. To rehearse that: `CLAUDE_BIN=/nonexistent python3 src/app.py`.
+- Timed 12/12/2026 11:58 AM on the Mac mini's connection: Draft for P-071 and P-033 took about 5 seconds, both written by Claude. If it takes over 15 seconds on the recording machine, draft once before recording, or show the template and say so.
+- The reply links point to this computer, so say "on the demo computer" if asked. Real partners cannot open them yet.
+- Likely question, "why no store pickup log?": the pallets in the warehouse already show what is near its date.
+- The suggested partners above were checked on 12/12/2026 against the sample data: PID487706 lists P-071 first, PID487623 lists P-033 first. The "next partner" after P-033's No was not checked here; read it off the screen.
 
-Generated by claude-opus-5-5 · effort medium · 2026-12-12 10:10 AM (CST)
+Generated by claude-sonnet-5-5 · effort default · 2026-12-12 12:30 PM (CST)

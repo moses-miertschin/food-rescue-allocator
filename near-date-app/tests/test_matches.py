@@ -67,3 +67,20 @@ class Matches(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PoundsCap(unittest.TestCase):
+    def test_second_pallet_goes_to_the_bigger_distribution(self):
+        # 6 households x 60 lb = 360 lb; 40 households = 2,400 lb. Small pantry ranks first (known yes).
+        d = data([pallet("PID1", lbs="300"), pallet("PID2", lbs="300")],
+                 [partner("P-001", same_day="yes"), partner("P-002", same_day="call first")],
+                 [dist("P-001", households="6"), dist("P-002", households="40")])
+        self.assertEqual(ids(d, 0)[0], "P-001")
+        m = nearfood.morning_list(d, DAY)["move"][1]["matches"]
+        self.assertEqual([x["partner_id"] for x in m], ["P-002", "P-001"])
+        self.assertIn("already offered about 300 lb for about 6 households today", m[1]["reasons"])
+
+    def test_one_pallet_too_big_for_the_households_drops_below(self):
+        d = data([pallet(lbs="2000")], [partner("P-001", same_day="yes"), partner("P-002", same_day="call first")],
+                 [dist("P-001", households="6"), dist("P-002", households="40")])
+        self.assertEqual(ids(d), ["P-002", "P-001"])

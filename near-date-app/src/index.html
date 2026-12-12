@@ -70,11 +70,13 @@
 <body>
 <h1>Near-date food: morning list</h1>
 <div class="sub">Sample data from the food bank (all invented). Primarius pallet export from 6:30 AM, <span id="day"></span>. Nothing here is sent to partners or written into Primarius.</div>
+<div class="banner" id="banner" style="padding:8px 16px"></div>
 <div id="error"></div>
 <div class="totals" id="totals"></div>
 <p><a href="/sheet" target="_blank"><button>Warehouse sheet (print)</button></a>
 <a href="/list.csv"><button>Download list (CSV)</button></a>
-<button onclick="resetAll()">Start over</button></p>
+<button onclick="resetAll()">Start over</button>
+<button onclick="refresh()">Refresh partner answers</button></p>
 
 <details><summary><b>Staff check first: <span id="checkCount"></span> pallets past their date</b> (not offered to anyone; a staff member makes the food safety call)</summary>
 <table id="check"></table></details>
@@ -102,11 +104,15 @@ const why = p => `<ul class="why">${p.reasons.concat(p.traps).map(r => `<li>${es
 const badge = s => `<span class="badge ${esc(s)}">${esc(s)}</span>`;
 
 function show(t) {
+  const sel = {};
+  document.querySelectorAll("#move input[type=radio]:checked").forEach(r => { if (r.value) sel[r.name] = r.value; });
   if (t.error) { ["check", "move", "totals"].forEach(id => $(id).innerHTML = ""); return; }
   $("day").textContent = t.day_label;
+  $("banner").textContent = `Today in this app: ${t.day_label} (set with --today, never read from the clock). Past-date pallets are never offered.`;
   const traps = t.move.concat(t.staff_check).filter(p => p.traps.length).length;
   $("totals").innerHTML = `<div>Pallets to move<b>${t.move.length}</b>${lb(t.move.reduce((a, p) => a + p.free_lbs, 0))} free</div>
-    <div>Staff check first<b>${t.staff_check.length}</b>past their date</div><div>Date warnings<b>${traps}</b>sorted boxes, oldest first</div>`;
+    <div>Staff check first<b>${t.staff_check.length}</b>past their date</div><div>Date warnings<b>${traps}</b>sorted boxes, oldest first</div>
+    <div>Offered / said yes<b>${t.tally.offered_lbs.toLocaleString()} / ${t.tally.yes_lbs.toLocaleString()}</b>pounds, from partner replies</div>`;
   $("checkCount").textContent = t.staff_check.length;
   $("check").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why</th></tr>" +
     t.staff_check.map(p => `<tr><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}</td><td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td></tr>`).join("");
@@ -114,9 +120,18 @@ function show(t) {
     t.move.map(p => `<tr class="${p.days_left <= 1 ? "urgent" + p.days_left : ""}"><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}<br><small>${p.free_cases} cases, ${lb(p.free_lbs)} free</small></td>
       <td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td><td>
       <label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="" checked> Not yet</label>` +
+      (p.said_yes ? `<span class="match"><b>${esc(p.said_yes)} said YES</b></span>` : "") +
+      (p.said_no.length ? `<span class="match flag">Said no: ${esc(p.said_no.join(", "))}. ${p.offer_next ? "Offer to next: " + esc(p.offer_next) : "No other suggested partner left."}</span>` : "") +
       (p.matches.length ? p.matches.map(m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> <b>${esc(m.partner_id)}</b> ${esc(m.type)}: ${esc(m.reasons.join("; "))}</label>`).join("")
         : `<span class="none">${esc(p.no_match || "No partner found.")}</span>`) + "</td></tr>").join("");
+  // keep what is ticked: the server's saved ticks (survive a reload), then anything ticked on screen
+  Object.entries({...t.approved, ...sel}).forEach(([pid, partner]) => {
+    const r = [...document.querySelectorAll("#move input[type=radio]")].find(x => x.name === pid && x.value === partner);
+    if (r) r.checked = true;
+  });
 }
+async function refresh() { show(await api("/api/list")); }
+setInterval(() => { if (!$("drafting").textContent) refresh(); }, 10000);
 
 async function draft() {
   const approvals = [...document.querySelectorAll("#move input[type=radio]:checked")].filter(r => r.value).map(r => ({pallet_id: r.name, partner_id: r.value}));

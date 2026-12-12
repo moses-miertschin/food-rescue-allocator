@@ -45,6 +45,8 @@ class Grouping(unittest.TestCase):
         self.assertNotIn("—", msg + script)
         facts = nearfood.offer_facts(groups[0], DAY)
         self.assertTrue(nearfood.numbers_ok(msg, facts))
+        # a call script may say "we have 1 pallet"; the count is in the facts so it passes the check
+        self.assertTrue(nearfood.numbers_ok("We have 1 pallet", nearfood.offer_facts(groups[1], DAY)))
 
     def test_numbers_check(self):
         self.assertTrue(nearfood.numbers_ok("PID1 has 10 cases", "PID1: 10 cases, 500 lb"))
