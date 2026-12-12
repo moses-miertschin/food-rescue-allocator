@@ -1,6 +1,11 @@
 # food-rescue-allocator
 Claude Code Impact Lab, Dec 12 — Problem 1: Near-date food (Montgomery County Food Bank). Called "Problem #3: Retail Pickups" before the organizers renumbered the problems on Dec 10.
 
+## ▶ Demo video (90 seconds)
+**[Watch on YouTube: https://youtu.be/qmBZSAY_XPs](https://youtu.be/qmBZSAY_XPs)**
+
+Team **All Food Savers**. The app in the video is in [near-date-app/](near-date-app/). Sample data only; partner replies are simulated and nothing is sent.
+
 **Team: start with [docs/README.md](docs/README.md)**. It lists every note in reading order and says which are current. The staff interview is in [docs/STAFF-INTERVIEW.md](docs/STAFF-INTERVIEW.md).
 
 Problem Statement: Food rescued from grocery partners comes in every day, and what arrives changes constantly. Help decide where each day's pickups should go while the food is still fresh.
