@@ -20,7 +20,7 @@ Optional Same Day Saver segment (if time allows, about 30 seconds, use made-up d
 - On a claim link, **Stop sending us these offers** asks to opt out; staff match it to a partner, who gets the same-day-optout label and drops off the lists.
 
 Notes:
-- Start the app with the public link so claim and reply links work on phones: `BASE_URL=https://clawclaws-mac-mini-1.tail86ee5f.ts.net:8443 python3 src/app.py` (needs Tailscale Funnel on 8443). Without `BASE_URL` the links say localhost.
+- Start the app with the public link so claim and reply links work on phones: `BASE_URL=https://<your-public-address> python3 src/app.py` (needs Tailscale Funnel on 8443). Without `BASE_URL` the links say localhost.
 - Rehearse twice with a stopwatch. Keep notifications off. Save a backup recording.
 - The 90 seconds counts one take. If Claude is slow or down, the page uses standard wording and says so; keep going. To rehearse that: `CLAUDE_BIN=/nonexistent python3 src/app.py`.
 - Timed 12/12/2026 11:58 AM on the Mac mini's connection (with the earlier picks P-071 and P-033): Draft took about 5 seconds, both written by Claude. If it takes over 15 seconds on the recording machine, draft once before recording, or show the template and say so.
