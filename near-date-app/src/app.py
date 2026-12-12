@@ -495,8 +495,9 @@ def api_claim(state, body, req):
     _, won = state.claim(lot["code"], form)
     if not won:
         return 409, {"error": "Another partner claimed it first. Thank you, we will text you next time."}
-    return 200, {"message": f"It's yours. Our driver picks it up at {lot['ready_at']} and brings it to "
-                            f"{form['address']}. Please have someone there to receive it and keep it cold."}
+    # a person approves what goes out: the claim holds the food, but staff confirm before the driver goes
+    return 200, {"message": f"Thank you. We have your claim and are holding this food for you. A staff member will "
+                            f"confirm with you and set up delivery to {form['address']}. Nothing is final until they do."}
 
 
 def page_claim(state, body, req):
