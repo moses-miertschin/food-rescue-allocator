@@ -136,22 +136,10 @@ Wording is lightly edited for readability; filler and repetition are removed. Br
 
 ---
 
-## Action Items
-
-| # | Action | Owner | Status |
-|---|---|---|---|
-| 1 | Rank partners by distribution frequency ("quick-flip" partners first) | John | Open |
-| 2 | Prioritize deli and prepared food within the same day | John | Open |
-| 3 | Present any per-household threshold as a team placeholder, not an MCFB standard | John | Open |
-| 4 | Identify a named MCFB staff owner, starting with the retail intake colleague mentioned | Moses | Open |
-| 5 | Get permission to quote staff in the demo video | Moses | Open |
-| 6 | Describe the tool as working alongside the staff's community ping prototype and the routing effort | Presenter | Open |
-
-## Open Questions for MCFB
-1. Who on staff would own this tool day to day?
-2. Is "keeping the dumpster as empty as possible" an MCFB measure we may quote?
-3. What is the daily cut-off time for adding food to outgoing trucks?
-4. Can retailers give advance notice of short-life donations?
+## Follow-Up
+This record doesn't track tasks; each one lives in a single place:
+- **Engineering changes** from this interview: [`near-date-app.md`](near-date-app.md).
+- **Findings, open questions for MCFB, and quotes cleared for the demo:** [`../STAFF-INTERVIEW.md`](../STAFF-INTERVIEW.md).
 
 ---
 

@@ -75,6 +75,10 @@
 - [ ] **Owner name.** Required by the rubric. Ask the retail and intake colleague who calls partners about deli food.
 - [ ] Permission to quote staff in the demo, and which lines.
 - [ ] Is "the dumpster as empty as possible" their KPI in their words?
+- [ ] Daily cut-off time for adding food to outgoing trucks (low priority).
+- [ ] Can retailers give advance notice of short-life donations? (for "what's next")
+
+Engineering changes from these findings are tracked only in [feedback/near-date-app.md](feedback/near-date-app.md).
 
 ## Safe lines for the demo (attribute to "food bank staff")
 - ✅ "We need that speed, but we still need the transparency."
