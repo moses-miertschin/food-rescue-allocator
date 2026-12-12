@@ -32,7 +32,7 @@ Primary: pounds of 1–3-day food matched to a partner whose next distribution c
 Also: zero storage mismatches (cold food only to partners with a cooler or freezer); every flagged pallet has a reason; comparison against the oldest-first baseline.
 
 ## Scope
-P1 (end to end by 12:00): load the exports → match or flag every pallet with 3 days or less → reason for each → Streamlit table.
+P1 (end to end by 12:00): load the exports → match or flag every pallet with 3 days or less → reason for each → Streamlit table with an approve checkbox per match → download the approved list as CSV. The slides say a demo-only dashboard doesn't count.
 P2 (by 2:00): oldest-first comparison; a late pickup arrives → re-run, with approved matches staying put; message drafts.
 Stretch: printout; scipy linprog behind the same allocate() contract.
 Out of scope: degradation models, weather, routing and distances (no location data), writing to Primarius, sending anything.

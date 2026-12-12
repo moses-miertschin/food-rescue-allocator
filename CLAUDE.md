@@ -12,10 +12,13 @@ The 90-second demo is the deliverable. If it won't be on screen, it's low priori
 Before starting work: git pull. After anything works: commit and push with a short message.
 Only edit the files your owner role lists below; ask before touching anyone else's.
 
-## Food bank rules (from the kickoff brief)
-Nothing writes into Primarius or sends anything: output lists and drafts that staff approve.
+## Food bank rules (kickoff brief + slides; judged on these, see docs/KICKOFF-NOTES.md)
+Start from an export: no live feed, no API to Primarius. Nothing writes into Primarius or sends anything.
+Hand back something usable: every output downloads as a CSV, an email draft, or a printable sheet, not just an on-screen table.
+A person approves what goes out: the UI has an explicit staff approval step before any offer or draft is final.
 Use IDs and totals, not names. Food-safety calls and the final "where does it go" stay with staff.
-Warehouse staff don't have Claude, so their part is a printout.
+Named owner: the Retail Sourcing Coordinator. Say whose job it helps.
+Warehouse staff and drivers don't have Claude, so their part is a printout or email.
 
 ## Team contract — don't change without telling the team
 allocate(lots_df, agencies_df) -> (assignments_df, unplaced_df)
