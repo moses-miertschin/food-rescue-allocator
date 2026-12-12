@@ -8,7 +8,7 @@ HORIZON = 3  # pallets with this many days left or fewer make the morning list
 HANDOUT_DAYS = 2  # a partner counts if it hands out food today or in the next 2 days
 LBS_PER_HOUSEHOLD_CAP = 60  # PLACEHOLDER: not a food bank number; Moses is asking MCFB staff
 WEEK = 6  # "hands out food N times this week" counts today through today + 6
-TOP = 3  # partners suggested per pallet
+TOP = 3  # partners suggested per pallet; the rest who qualify go in "more" (Show all)
 READY_MADE = "Deli / prepared"  # staff: a ready-made sandwich has about 48 hours, so it goes before bread on the same day
 SAME_DAY = {"yes": (0, "said yes to same-day offers"), "call first": (1, "asks for a call first"),
             "": (2, "same-day answer not known yet")}
@@ -168,7 +168,7 @@ def _enrich(row):
         reasons.append("ready-made food, about 48 hours: move first")
     if p["location"] == "DOCK":
         reasons.append("still on the dock, not put away")
-    p["reasons"], p["traps"], p["matches"] = reasons, [], []
+    p["reasons"], p["traps"], p["matches"], p["more"] = reasons, [], [], []
     return p
 
 
@@ -205,7 +205,7 @@ def match_partners(p, data, today, load=None, given=None):
     there today. `load` counts pallets this partner is already the top pick for; once that reaches its listed room it
     drops below partners with room. `given` counts free pounds already given to a partner as top pick; past
     LBS_PER_HOUSEHOLD_CAP a household, or past the most pounds per delivery in its profile, it drops the same way.
-    Best TOP first."""
+    All who qualify, best first."""
     load = {} if load is None else load
     given = {} if given is None else given
     last_day = add_days(today, min(HANDOUT_DAYS, p["days_left"]))
@@ -261,7 +261,7 @@ def match_partners(p, data, today, load=None, given=None):
                        "truck": f"{truck['driver']}, {truck['window_given']}" if truck else "",
                        "dock": a["gets_food_by"].startswith("Pickup"),
                        "reasons": reasons}))
-    return [m for _, m in sorted(found, key=lambda x: x[0])[:TOP]]
+    return [m for _, m in sorted(found, key=lambda x: x[0])]
 
 
 def morning_list(data, day, horizon=HORIZON):
@@ -276,7 +276,8 @@ def morning_list(data, day, horizon=HORIZON):
         if not p["free_cases"]:
             p["no_match"] = "All cases are already promised on orders. Nothing left to offer."
             continue
-        p["matches"] = match_partners(p, data, day, load, given)
+        every = match_partners(p, data, day, load, given)
+        p["matches"], p["more"] = every[:TOP], every[TOP:]
         if p["matches"]:
             top = p["matches"][0]["partner_id"]
             load[top] = load.get(top, 0) + 1
@@ -302,7 +303,7 @@ def group_offers(listing, data, approvals):
         p = on_list.get(pid)
         if not p:
             raise DataError(f"{pid} is not on the morning list, so it cannot be offered.")
-        if partner_id not in [m["partner_id"] for m in p["matches"]]:
+        if partner_id not in [m["partner_id"] for m in p["matches"] + p["more"]]:
             raise DataError(f"{partner_id} is not a suggested partner for {pid}.")
         if pid in chosen:
             raise DataError(f"{pid} is ticked for more than one partner. Pick one.")
@@ -311,7 +312,7 @@ def group_offers(listing, data, approvals):
     for p in listing["move"]:
         if p["pallet_id"] in chosen:
             partner_id = chosen[p["pallet_id"]]
-            match = next(m for m in p["matches"] if m["partner_id"] == partner_id)
+            match = next(m for m in p["matches"] + p["more"] if m["partner_id"] == partner_id)
             g = groups.setdefault(partner_id, {"partner_id": partner_id, "type": match["type"], "truck": match["truck"],
                                                "dock": match["dock"],
                                                "kind": "call script" if match["same_day"] == "call first" else "message",

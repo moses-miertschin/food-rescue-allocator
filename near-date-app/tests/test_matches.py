@@ -58,6 +58,16 @@ class Matches(unittest.TestCase):
         d = data([pallet()], ps, [dist(p["partner_id"]) for p in ps])
         self.assertEqual(len(ids(d)), 3)
 
+    def test_top3_shown_rest_in_more_and_tickable(self):
+        d = nearfood.load_data(DATA)
+        lst = nearfood.morning_list(d, DAY)
+        p = next(p for p in lst["move"] if p["more"])
+        self.assertEqual(len(p["matches"]), nearfood.TOP)
+        self.assertFalse({m["partner_id"] for m in p["matches"]} & {m["partner_id"] for m in p["more"]})
+        last = p["more"][-1]["partner_id"]  # a partner only in Show all can still be ticked and offered
+        out = nearfood.group_offers(lst, d, [{"pallet_id": p["pallet_id"], "partner_id": last}])
+        self.assertIn(last, str(out))
+
     def test_real_bread_pallet_has_matches(self):
         out = nearfood.morning_list(nearfood.load_data(DATA), DAY)
         bread = next(p for p in out["move"] if p["pallet_id"] == "PID487623")

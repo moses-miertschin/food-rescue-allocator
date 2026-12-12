@@ -1,96 +1,96 @@
-partner_id,facility,receiving_days,receiving_hours,max_lbs_per_delivery,contact_by
-P-001,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,2400,text
-P-002,Walk-in pantry in a church hall,"Mon,Wed,Thu",09:00-12:00,1200,text
-P-003,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,4200,email
-P-004,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",13:00-16:00,1800,phone call
-P-005,Walk-in pantry in a church hall,"Tue,Wed",07:30-10:30,2400,text
-P-006,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",08:00-11:00,1800,text
-P-007,Walk-in pantry in a church hall,"Fri,Sat",09:00-12:00,2400,email
-P-008,Walk-in pantry in a church hall,"Fri,Sat",10:00-14:00,4200,phone call
-P-009,Walk-in pantry in a church hall,"Fri,Sat",13:00-16:00,2100,text
-P-010,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,900,text
-P-011,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,1800,email
-P-012,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,4200,phone call
-P-013,Walk-in pantry in a church hall,"Tue,Wed",10:00-14:00,4800,text
-P-014,Walk-in pantry in a church hall,"Wed,Thu",13:00-16:00,2100,text
-P-015,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,1800,email
-P-016,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",08:00-11:00,1800,phone call
-P-017,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,3600,text
-P-018,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,1800,text
-P-019,Walk-in pantry in a church hall,"Mon,Wed,Thu",13:00-16:00,3000,email
-P-020,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",07:30-10:30,7800,phone call
-P-021,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,900,text
-P-022,Walk-in pantry in a church hall,"Mon,Tue",09:00-12:00,4200,text
-P-023,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",10:00-14:00,3600,email
-P-024,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",13:00-16:00,4200,phone call
-P-025,Walk-in pantry in a church hall,"Mon,Tue",07:30-10:30,3600,text
-P-026,Walk-in pantry in a church hall,"Mon,Tue",08:00-11:00,3000,text
-P-027,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,2400,email
-P-028,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,4200,phone call
-P-029,Walk-in pantry in a church hall,"Mon,Tue",13:00-16:00,2100,text
-P-030,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,3000,text
-P-031,Walk-in pantry in a church hall,"Wed,Thu",08:00-11:00,2400,email
-P-032,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",09:00-12:00,2700,phone call
-P-033,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",10:00-14:00,2400,text
-P-034,Walk-in pantry in a church hall,"Mon,Wed,Thu",13:00-16:00,4200,text
-P-035,Walk-in pantry in a church hall,"Mon,Wed,Thu",07:30-10:30,3600,email
-P-036,Walk-in pantry in a church hall,"Fri,Sat",08:00-11:00,2100,phone call
-P-037,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,2400,text
-P-038,Walk-in pantry in a church hall,"Mon,Wed,Thu",10:00-14:00,4500,text
-P-039,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,3000,email
-P-040,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",07:30-10:30,3000,phone call
-P-041,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",08:00-11:00,2700,text
-P-042,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",09:00-12:00,600,text
-P-043,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",10:00-14:00,1200,email
-P-044,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,1800,phone call
-P-045,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",07:30-10:30,3000,text
-P-046,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,2400,text
-P-047,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",09:00-12:00,2400,email
-P-048,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",10:00-14:00,2400,phone call
-P-049,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,3000,text
-P-050,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",07:30-10:30,4200,text
-P-051,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,2100,email
-P-052,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",09:00-12:00,3000,phone call
-P-053,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,1200,text
-P-054,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,600,text
-P-055,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,900,email
-P-056,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,2400,phone call
-P-057,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,3600,text
-P-058,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,3000,text
-P-059,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,1200,email
-P-060,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,1500,phone call
-P-061,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,1800,text
-P-062,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,1200,text
-P-063,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,1800,email
-P-064,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,1800,phone call
-P-065,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,1800,text
-P-066,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,1800,text
-P-067,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,3000,email
-P-068,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,3000,phone call
-P-069,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,2400,text
-P-070,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,2400,text
-P-071,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,3000,email
-P-072,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,4800,phone call
-P-073,"Community room, residents only","Mon,Tue",10:00-14:00,2400,text
-P-074,"Community room, residents only","Tue,Wed",13:00-16:00,3000,text
-P-075,"Community room, residents only","Wed,Thu",07:30-10:30,3600,email
-P-076,"Community room, residents only","Wed,Thu",08:00-11:00,1200,phone call
-P-077,"Community room, residents only","Wed,Thu",09:00-12:00,3600,text
-P-078,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",10:00-14:00,1800,text
-P-079,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",13:00-16:00,4200,email
-P-080,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",07:30-10:30,1800,phone call
-P-081,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,6000,text
-P-082,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",09:00-12:00,2400,text
-P-083,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",10:00-14:00,1200,email
-P-084,Kitchen that serves hot meals,"Mon,Tue,Wed,Thu,Fri",13:00-16:00,1800,phone call
-P-085,Kitchen that serves hot meals,"Fri,Sat",07:30-10:30,1200,text
-P-086,Kitchen that serves hot meals,"Fri,Sat",08:00-11:00,4800,text
-P-087,Kitchen that serves hot meals,"Mon,Tue,Wed,Thu,Fri",09:00-12:00,1800,email
-P-088,Kitchen that serves hot meals,"Fri,Sat",10:00-14:00,1500,phone call
-P-089,Drive-through in a parking lot,"Tue,Wed",13:00-16:00,300,text
-P-090,Drive-through in a parking lot,"Tue,Wed",07:30-10:30,300,text
-P-091,Drive-through in a parking lot,"Tue,Wed",08:00-11:00,300,email
-P-092,Drive-through in a parking lot,"Tue,Wed",09:00-12:00,300,phone call
-P-093,Drive-through in a parking lot,"Tue,Wed",10:00-14:00,300,text
-P-094,Drive-through in a parking lot,"Tue,Wed",13:00-16:00,300,text
-P-095,Drive-through in a parking lot,"Tue,Wed",07:30-10:30,300,email
+partner_id,facility,receiving_days,receiving_hours,max_lbs_per_delivery,contact_by,phone,address,email,website
+P-001,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,2400,text,(936) 555-0101,"111 Example Ave, Conroe, TX 77306",partner001@example.org,https://partner001.example.org
+P-002,Walk-in pantry in a church hall,"Mon,Wed,Thu",09:00-12:00,1200,text,(936) 555-0102,"122 Demo Rd, Spring, TX 77386",partner002@example.org,https://partner002.example.org
+P-003,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,4200,email,(936) 555-0103,"133 Placeholder Ln, Spring, TX 77386",partner003@example.org,https://partner003.example.org
+P-004,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",13:00-16:00,1800,phone call,(936) 555-0104,"144 Test Dr, Conroe, TX 77302",partner004@example.org,https://partner004.example.org
+P-005,Walk-in pantry in a church hall,"Tue,Wed",07:30-10:30,2400,text,(936) 555-0105,"155 Sample St, Magnolia, TX 77355",partner005@example.org,https://partner005.example.org
+P-006,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",08:00-11:00,1800,text,(936) 555-0106,"166 Example Ave, Conroe, TX 77304",partner006@example.org,https://partner006.example.org
+P-007,Walk-in pantry in a church hall,"Fri,Sat",09:00-12:00,2400,email,(936) 555-0107,"177 Demo Rd, Conroe, TX 77301",partner007@example.org,https://partner007.example.org
+P-008,Walk-in pantry in a church hall,"Fri,Sat",10:00-14:00,4200,phone call,(936) 555-0108,"188 Placeholder Ln, The Woodlands, TX 77380",partner008@example.org,https://partner008.example.org
+P-009,Walk-in pantry in a church hall,"Fri,Sat",13:00-16:00,2100,text,(936) 555-0109,"199 Test Dr, Conroe, TX 77384",partner009@example.org,https://partner009.example.org
+P-010,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,900,text,(936) 555-0110,"210 Sample St, Conroe, TX 77304",partner010@example.org,https://partner010.example.org
+P-011,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,1800,email,(936) 555-0111,"221 Example Ave, Conroe, TX 77385",partner011@example.org,https://partner011.example.org
+P-012,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,4200,phone call,(936) 555-0112,"232 Demo Rd, The Woodlands, TX 77380",partner012@example.org,https://partner012.example.org
+P-013,Walk-in pantry in a church hall,"Tue,Wed",10:00-14:00,4800,text,(936) 555-0113,"243 Placeholder Ln, Conroe, TX 77385",partner013@example.org,https://partner013.example.org
+P-014,Walk-in pantry in a church hall,"Wed,Thu",13:00-16:00,2100,text,(936) 555-0114,"254 Test Dr, Magnolia, TX 77354",partner014@example.org,https://partner014.example.org
+P-015,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,1800,email,(936) 555-0115,"265 Sample St, The Woodlands, TX 77380",partner015@example.org,https://partner015.example.org
+P-016,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",08:00-11:00,1800,phone call,(936) 555-0116,"276 Example Ave, Conroe, TX 77301",partner016@example.org,https://partner016.example.org
+P-017,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,3600,text,(936) 555-0117,"287 Demo Rd, Montgomery, TX 77356",partner017@example.org,https://partner017.example.org
+P-018,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,1800,text,(936) 555-0118,"298 Placeholder Ln, Magnolia, TX 77354",partner018@example.org,https://partner018.example.org
+P-019,Walk-in pantry in a church hall,"Mon,Wed,Thu",13:00-16:00,3000,email,(936) 555-0119,"309 Test Dr, The Woodlands, TX 77382",partner019@example.org,https://partner019.example.org
+P-020,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",07:30-10:30,7800,phone call,(936) 555-0120,"320 Sample St, Willis, TX 77318",partner020@example.org,https://partner020.example.org
+P-021,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,900,text,(936) 555-0121,"331 Example Ave, Conroe, TX 77301",partner021@example.org,https://partner021.example.org
+P-022,Walk-in pantry in a church hall,"Mon,Tue",09:00-12:00,4200,text,(936) 555-0122,"342 Demo Rd, Conroe, TX 77306",partner022@example.org,https://partner022.example.org
+P-023,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",10:00-14:00,3600,email,(936) 555-0123,"353 Placeholder Ln, Conroe, TX 77301",partner023@example.org,https://partner023.example.org
+P-024,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",13:00-16:00,4200,phone call,(936) 555-0124,"364 Test Dr, Pinehurst, TX 77362",partner024@example.org,https://partner024.example.org
+P-025,Walk-in pantry in a church hall,"Mon,Tue",07:30-10:30,3600,text,(936) 555-0125,"375 Sample St, Conroe, TX 77301",partner025@example.org,https://partner025.example.org
+P-026,Walk-in pantry in a church hall,"Mon,Tue",08:00-11:00,3000,text,(936) 555-0126,"386 Example Ave, Conroe, TX 77385",partner026@example.org,https://partner026.example.org
+P-027,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,2400,email,(936) 555-0127,"397 Demo Rd, Porter, TX 77365",partner027@example.org,https://partner027.example.org
+P-028,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,4200,phone call,(936) 555-0128,"408 Placeholder Ln, Conroe, TX 77384",partner028@example.org,https://partner028.example.org
+P-029,Walk-in pantry in a church hall,"Mon,Tue",13:00-16:00,2100,text,(936) 555-0129,"419 Test Dr, Conroe, TX 77385",partner029@example.org,https://partner029.example.org
+P-030,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,3000,text,(936) 555-0130,"430 Sample St, Conroe, TX 77301",partner030@example.org,https://partner030.example.org
+P-031,Walk-in pantry in a church hall,"Wed,Thu",08:00-11:00,2400,email,(936) 555-0131,"441 Example Ave, Conroe, TX 77302",partner031@example.org,https://partner031.example.org
+P-032,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",09:00-12:00,2700,phone call,(936) 555-0132,"452 Demo Rd, The Woodlands, TX 77381",partner032@example.org,https://partner032.example.org
+P-033,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",10:00-14:00,2400,text,(936) 555-0133,"463 Placeholder Ln, The Woodlands, TX 77381",partner033@example.org,https://partner033.example.org
+P-034,Walk-in pantry in a church hall,"Mon,Wed,Thu",13:00-16:00,4200,text,(936) 555-0134,"474 Test Dr, Conroe, TX 77301",partner034@example.org,https://partner034.example.org
+P-035,Walk-in pantry in a church hall,"Mon,Wed,Thu",07:30-10:30,3600,email,(936) 555-0135,"485 Sample St, Conroe, TX 77302",partner035@example.org,https://partner035.example.org
+P-036,Walk-in pantry in a church hall,"Fri,Sat",08:00-11:00,2100,phone call,(936) 555-0136,"496 Example Ave, Conroe, TX 77304",partner036@example.org,https://partner036.example.org
+P-037,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,2400,text,(936) 555-0137,"507 Demo Rd, The Woodlands, TX 77381",partner037@example.org,https://partner037.example.org
+P-038,Walk-in pantry in a church hall,"Mon,Wed,Thu",10:00-14:00,4500,text,(936) 555-0138,"518 Placeholder Ln, Conroe, TX 77301",partner038@example.org,https://partner038.example.org
+P-039,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,3000,email,(936) 555-0139,"529 Test Dr, Magnolia, TX 77354",partner039@example.org,https://partner039.example.org
+P-040,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",07:30-10:30,3000,phone call,(936) 555-0140,"540 Sample St, Conroe, TX 77301",partner040@example.org,https://partner040.example.org
+P-041,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",08:00-11:00,2700,text,(936) 555-0141,"551 Example Ave, Magnolia, TX 77354",partner041@example.org,https://partner041.example.org
+P-042,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",09:00-12:00,600,text,(936) 555-0142,"562 Demo Rd, Montgomery, TX 77316",partner042@example.org,https://partner042.example.org
+P-043,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",10:00-14:00,1200,email,(936) 555-0143,"573 Placeholder Ln, The Woodlands, TX 77382",partner043@example.org,https://partner043.example.org
+P-044,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,1800,phone call,(936) 555-0144,"584 Test Dr, Montgomery, TX 77356",partner044@example.org,https://partner044.example.org
+P-045,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",07:30-10:30,3000,text,(936) 555-0145,"595 Sample St, Conroe, TX 77301",partner045@example.org,https://partner045.example.org
+P-046,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,2400,text,(936) 555-0146,"606 Example Ave, The Woodlands, TX 77381",partner046@example.org,https://partner046.example.org
+P-047,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",09:00-12:00,2400,email,(936) 555-0147,"617 Demo Rd, Conroe, TX 77303",partner047@example.org,https://partner047.example.org
+P-048,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",10:00-14:00,2400,phone call,(936) 555-0148,"628 Placeholder Ln, Willis, TX 77378",partner048@example.org,https://partner048.example.org
+P-049,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,3000,text,(936) 555-0149,"639 Test Dr, Conroe, TX 77302",partner049@example.org,https://partner049.example.org
+P-050,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",07:30-10:30,4200,text,(936) 555-0150,"650 Sample St, Conroe, TX 77302",partner050@example.org,https://partner050.example.org
+P-051,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,2100,email,(936) 555-0151,"661 Example Ave, Magnolia, TX 77354",partner051@example.org,https://partner051.example.org
+P-052,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",09:00-12:00,3000,phone call,(936) 555-0152,"672 Demo Rd, Spring, TX 77386",partner052@example.org,https://partner052.example.org
+P-053,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,1200,text,(936) 555-0153,"683 Placeholder Ln, Magnolia, TX 77355",partner053@example.org,https://partner053.example.org
+P-054,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,600,text,(936) 555-0154,"694 Test Dr, Conroe, TX 77301",partner054@example.org,https://partner054.example.org
+P-055,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,900,email,(936) 555-0155,"705 Sample St, The Woodlands, TX 77380",partner055@example.org,https://partner055.example.org
+P-056,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,2400,phone call,(936) 555-0156,"716 Example Ave, The Woodlands, TX 77380",partner056@example.org,https://partner056.example.org
+P-057,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,3600,text,(936) 555-0157,"727 Demo Rd, Conroe, TX 77385",partner057@example.org,https://partner057.example.org
+P-058,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,3000,text,(936) 555-0158,"738 Placeholder Ln, The Woodlands, TX 77380",partner058@example.org,https://partner058.example.org
+P-059,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,1200,email,(936) 555-0159,"749 Test Dr, Conroe, TX 77301",partner059@example.org,https://partner059.example.org
+P-060,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,1500,phone call,(936) 555-0160,"760 Sample St, Magnolia, TX 77354",partner060@example.org,https://partner060.example.org
+P-061,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,1800,text,(936) 555-0161,"771 Example Ave, Porter, TX 77365",partner061@example.org,https://partner061.example.org
+P-062,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,1200,text,(936) 555-0162,"782 Demo Rd, Conroe, TX 77385",partner062@example.org,https://partner062.example.org
+P-063,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,1800,email,(936) 555-0163,"793 Placeholder Ln, Porter, TX 77365",partner063@example.org,https://partner063.example.org
+P-064,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,1800,phone call,(936) 555-0164,"804 Test Dr, Spring, TX 77386",partner064@example.org,https://partner064.example.org
+P-065,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,1800,text,(936) 555-0165,"815 Sample St, The Woodlands, TX 77381",partner065@example.org,https://partner065.example.org
+P-066,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,1800,text,(936) 555-0166,"826 Example Ave, Spring, TX 77386",partner066@example.org,https://partner066.example.org
+P-067,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,3000,email,(936) 555-0167,"837 Demo Rd, The Woodlands, TX 77380",partner067@example.org,https://partner067.example.org
+P-068,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,3000,phone call,(936) 555-0168,"848 Placeholder Ln, Porter, TX 77365",partner068@example.org,https://partner068.example.org
+P-069,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,2400,text,(936) 555-0169,"859 Test Dr, The Woodlands, TX 77380",partner069@example.org,https://partner069.example.org
+P-070,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,2400,text,(936) 555-0170,"870 Sample St, Spring, TX 77386",partner070@example.org,https://partner070.example.org
+P-071,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,3000,email,(936) 555-0171,"881 Example Ave, Porter, TX 77365",partner071@example.org,https://partner071.example.org
+P-072,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,4800,phone call,(936) 555-0172,"892 Demo Rd, The Woodlands, TX 77381",partner072@example.org,https://partner072.example.org
+P-073,"Community room, residents only","Mon,Tue",10:00-14:00,2400,text,(936) 555-0173,"903 Placeholder Ln, Spring, TX 77386",partner073@example.org,https://partner073.example.org
+P-074,"Community room, residents only","Tue,Wed",13:00-16:00,3000,text,(936) 555-0174,"914 Test Dr, Willis, TX 77318",partner074@example.org,https://partner074.example.org
+P-075,"Community room, residents only","Wed,Thu",07:30-10:30,3600,email,(936) 555-0175,"925 Sample St, Willis, TX 77378",partner075@example.org,https://partner075.example.org
+P-076,"Community room, residents only","Wed,Thu",08:00-11:00,1200,phone call,(936) 555-0176,"936 Example Ave, Magnolia, TX 77355",partner076@example.org,https://partner076.example.org
+P-077,"Community room, residents only","Wed,Thu",09:00-12:00,3600,text,(936) 555-0177,"947 Demo Rd, The Woodlands, TX 77380",partner077@example.org,https://partner077.example.org
+P-078,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",10:00-14:00,1800,text,(936) 555-0178,"958 Placeholder Ln, Willis, TX 77378",partner078@example.org,https://partner078.example.org
+P-079,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",13:00-16:00,4200,email,(936) 555-0179,"969 Test Dr, Magnolia, TX 77355",partner079@example.org,https://partner079.example.org
+P-080,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",07:30-10:30,1800,phone call,(936) 555-0180,"980 Sample St, Pinehurst, TX 77362",partner080@example.org,https://partner080.example.org
+P-081,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,6000,text,(936) 555-0181,"991 Example Ave, Conroe, TX 77301",partner081@example.org,https://partner081.example.org
+P-082,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",09:00-12:00,2400,text,(936) 555-0182,"1002 Demo Rd, Conroe, TX 77301",partner082@example.org,https://partner082.example.org
+P-083,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",10:00-14:00,1200,email,(936) 555-0183,"1013 Placeholder Ln, Magnolia, TX 77354",partner083@example.org,https://partner083.example.org
+P-084,Kitchen that serves hot meals,"Mon,Tue,Wed,Thu,Fri",13:00-16:00,1800,phone call,(936) 555-0184,"1024 Test Dr, Conroe, TX 77384",partner084@example.org,https://partner084.example.org
+P-085,Kitchen that serves hot meals,"Fri,Sat",07:30-10:30,1200,text,(936) 555-0185,"1035 Sample St, Richards, TX 77873",partner085@example.org,https://partner085.example.org
+P-086,Kitchen that serves hot meals,"Fri,Sat",08:00-11:00,4800,text,(936) 555-0186,"1046 Example Ave, Montgomery, TX 77356",partner086@example.org,https://partner086.example.org
+P-087,Kitchen that serves hot meals,"Mon,Tue,Wed,Thu,Fri",09:00-12:00,1800,email,(936) 555-0187,"1057 Demo Rd, Conroe, TX 77302",partner087@example.org,https://partner087.example.org
+P-088,Kitchen that serves hot meals,"Fri,Sat",10:00-14:00,1500,phone call,(936) 555-0188,"1068 Placeholder Ln, Conroe, TX 77385",partner088@example.org,https://partner088.example.org
+P-089,Drive-through in a parking lot,"Tue,Wed",13:00-16:00,300,text,(936) 555-0189,"1079 Test Dr, The Woodlands, TX 77380",partner089@example.org,https://partner089.example.org
+P-090,Drive-through in a parking lot,"Tue,Wed",07:30-10:30,300,text,(936) 555-0190,"1090 Sample St, Conroe, TX 77303",partner090@example.org,https://partner090.example.org
+P-091,Drive-through in a parking lot,"Tue,Wed",08:00-11:00,300,email,(936) 555-0191,"1101 Example Ave, Conroe, TX 77302",partner091@example.org,https://partner091.example.org
+P-092,Drive-through in a parking lot,"Tue,Wed",09:00-12:00,300,phone call,(936) 555-0192,"1112 Demo Rd, Pinehurst, TX 77362",partner092@example.org,https://partner092.example.org
+P-093,Drive-through in a parking lot,"Tue,Wed",10:00-14:00,300,text,(936) 555-0193,"1123 Placeholder Ln, Conroe, TX 77306",partner093@example.org,https://partner093.example.org
+P-094,Drive-through in a parking lot,"Tue,Wed",13:00-16:00,300,text,(936) 555-0194,"1134 Test Dr, Conroe, TX 77301",partner094@example.org,https://partner094.example.org
+P-095,Drive-through in a parking lot,"Tue,Wed",07:30-10:30,300,email,(936) 555-0195,"1145 Sample St, Porter, TX 77365",partner095@example.org,https://partner095.example.org

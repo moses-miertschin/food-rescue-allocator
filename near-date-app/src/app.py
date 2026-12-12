@@ -254,7 +254,7 @@ def api_pending(state, body, req):
 
 
 LOT_FIELDS = {"items": "What food", "count": "How much (for example 40 sandwiches)", "lbs": "About how many pounds",
-              "where": "Pickup address", "zip": "Pickup ZIP code", "ready_at": "Ready for pickup at",
+              "where": "Pickup address", "zip": "Pickup ZIP code", "ready_at": "Ready for pickup by",
               "use_by": "Best by"}
 
 
@@ -501,12 +501,14 @@ DONATE_PAGE = ("<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='vie
     + "".join(f"<label>{html.escape(label)}<br><input name='{k}' type='{t}' required maxlength='200' style='width:100%;font:inherit'>"
               "</label><br><br>" for k, label, t in (
                   ("items", "What food (for example: turkey sandwiches)", "text"), ("count", "How much (for example: 40 sandwiches)", "text"),
-                  ("lbs", "About how many pounds", "number"), ("ready_at", "Ready for pickup at", "time"),
+                  ("lbs", "About how many pounds", "number"), ("ready_at", "Ready for pickup by", "time"),
                   ("use_by", "Best by", "date"), ("where", "Pickup address", "text"), ("zip", "Pickup ZIP code", "text"),
                   ("name", "Your name", "text"), ("phone", "Phone", "tel"), ("email", "Email", "email")))
     + "<label>Photos (up to 4)<br><input id='ph' type='file' accept='image/*' multiple></label><br><br>"
     "<button style='padding:14px 28px;background:#c96442;color:#fff;border:0;border-radius:8px;font:inherit'>Post my food</button>"
     "<p id='m'></p></form><script>"
+    # start with the time now (the donor's clock) and today's date; the donor can change both
+    "f.ready_at.value=new Date().toTimeString().slice(0,5);f.use_by.value='__DAY__';"
     # shrink each photo to 1200 px JPEG in the browser, so phone photos upload fast
     "const shrink=file=>new Promise((ok,bad)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),"
     "c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);"
@@ -538,7 +540,7 @@ def api_list(state, body, req):
         p["said_no"], p["said_yes"] = sorted(no.get(pid, [])), yes.get(pid, "")
         p["checked_out"] = out.get(pid, "")
         # Staff still approve: this only names who to offer next, nothing is sent.
-        p["offer_next"] = next((m["partner_id"] for m in p["matches"] if m["partner_id"] not in no.get(pid, [])), "") \
+        p["offer_next"] = next((m["partner_id"] for m in p["matches"] + p["more"] if m["partner_id"] not in no.get(pid, [])), "") \
             if pid in no and pid not in yes else ""
     lbs = {p["pallet_id"]: p["free_lbs"] for p in lst["move"]}
     lst["tally"] = {"offered_lbs": sum(lbs.get(i, 0) for i in offered), "yes_lbs": sum(lbs.get(i, 0) for i in yes),
@@ -638,6 +640,22 @@ def api_accept(state, body, req):
     return 200, {"ok": True}
 
 
+def api_put_back(state, body, req):
+    """Staff undo a check-out or a YES for one pallet: it goes back on the list as not offered. Other pallets in the
+    same offer keep their answer, so the pallet is taken out of today's offers instead of clearing the answer."""
+    pid = str(body.get("pallet_id", ""))
+    with state.lock:
+        found = state.checked_out.pop(f"{state.day}|{pid}", None) is not None
+        for o in state.offers.values():
+            if o["day"] == state.day and pid in o["pallets"]:
+                o["pallets"] = [x for x in o["pallets"] if x != pid]
+                found = True
+        if not found:
+            return 404, {"error": f"{pid} is not checked out or offered today."}
+        state.save_replies()
+    return api_list(state, body, req)
+
+
 def page_sheet(state, body, req):
     """One printed page for the warehouse lead (no Claude, no screen): what to pull, what not to ship, oldest-first traps."""
     lst, esc = state.listing(), html.escape
@@ -645,7 +663,7 @@ def page_sheet(state, body, req):
     rows = []
     for a in state.approvals_of(req.vid):
         p = by_id.get(a["pallet_id"])
-        m = next((m for m in (p or {}).get("matches", []) if m["partner_id"] == a["partner_id"]), None)
+        m = next((m for m in (p or {}).get("matches", []) + (p or {}).get("more", []) if m["partner_id"] == a["partner_id"]), None)
         if p and m:
             how = f"on today's truck ({m['truck']})" if m["truck"] else (
                 "partner picks up at dock" if m["dock"] else "delivery to set up")
@@ -692,11 +710,18 @@ def api_reset(state, body, req):
     return api_list(state, body, req) if not state.error else (500, {"error": state.error})
 
 
+def api_clear_cart(state, body, req):
+    state.set_approvals(req.vid, [])  # only this visitor's ticks; checked-out pallets and answers stay
+    return api_list(state, body, req)
+
+
 ROUTES = {
     ("GET", "/api/list"): api_list,
+    ("POST", "/api/clear_cart"): api_clear_cart,
     ("POST", "/api/reset"): api_reset,
     ("POST", "/api/drafts"): api_drafts,
     ("POST", "/api/accept"): api_accept,
+    ("POST", "/api/put_back"): api_put_back,
     ("GET", "/sheet"): page_sheet,
     ("GET", "/list.csv"): page_csv,
     ("GET", "/reply"): page_reply,
@@ -707,7 +732,7 @@ ROUTES = {
     ("POST", "/api/send"): api_send,
     ("POST", "/api/add_lot"): api_add_lot,
     ("GET", "/api/pending"): api_pending,
-    ("GET", "/donate"): lambda s, b, r: (200, DONATE_PAGE),
+    ("GET", "/donate"): lambda s, b, r: (200, DONATE_PAGE.replace("__DAY__", s.day)),
     ("POST", "/api/donate"): api_donate,
     ("POST", "/api/move"): api_move,
     ("GET", "/photo"): page_photo,

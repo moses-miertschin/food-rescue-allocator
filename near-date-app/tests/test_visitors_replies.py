@@ -31,6 +31,21 @@ class Visitors(unittest.TestCase):
         self.assertIn("No pallets approved yet", app.handle(self.state, "GET", "/sheet", {}, vid="a")[1])
         self.assertNotIn("No pallets approved yet", app.handle(self.state, "GET", "/sheet", {}, vid="b")[1])
 
+    def test_clear_cart_clears_only_my_ticks(self):
+        drafts(self.state, "a"); drafts(self.state, "b")
+        self.assertEqual(app.handle(self.state, "POST", "/api/clear_cart", {}, vid="a")[1]["approved"], {})
+        self.assertEqual(app.handle(self.state, "GET", "/api/list", {}, vid="b")[1]["approved"], {"PID487623": "P-041"})
+
+    def test_put_back_undoes_check_out_for_one_pallet(self):
+        body = {"approvals": [{"pallet_id": "PID487623", "partner_id": "P-041"}]}
+        oid = drafts(self.state, "a", body)[1]["drafts"][0]["offer_id"]
+        app.handle(self.state, "POST", "/api/accept", {"offer_id": oid}, vid="a")
+        p = lambda t: next(p for p in t["move"] if p["pallet_id"] == "PID487623")
+        self.assertEqual(p(app.handle(self.state, "GET", "/api/list", {})[1])["checked_out"], "P-041")
+        status, t = app.handle(self.state, "POST", "/api/put_back", {"pallet_id": "PID487623"})
+        self.assertEqual((status, p(t)["checked_out"], p(t)["said_yes"]), (200, "", ""))
+        self.assertEqual(app.handle(self.state, "POST", "/api/put_back", {"pallet_id": "PID487623"})[0], 404)
+
     def test_list_returns_my_ticks_so_reload_can_show_them(self):
         drafts(self.state, "a")
         self.assertEqual(app.handle(self.state, "GET", "/api/list", {}, vid="a")[1]["approved"], {"PID487623": "P-041"})
