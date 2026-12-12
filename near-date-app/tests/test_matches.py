@@ -84,3 +84,26 @@ class PoundsCap(unittest.TestCase):
         d = data([pallet(lbs="2000")], [partner("P-001", same_day="yes"), partner("P-002", same_day="call first")],
                  [dist("P-001", households="6"), dist("P-002", households="40")])
         self.assertEqual(ids(d), ["P-002", "P-001"])
+
+    def test_partner_who_hands_out_more_this_week_ranks_first(self):
+        week = [dist("P-002", day=f"2026-12-{n}") for n in (13, 15, 17)]  # 3 more this week; the 18th is past the week
+        d = data([pallet()], [partner("P-001"), partner("P-002")],
+                 [dist("P-001"), dist("P-002"), dist("P-001", day="2026-12-18"), dist("P-001", day="2026-12-13", cancelled="yes")] + week)
+        m = nearfood.morning_list(d, DAY)["move"][0]["matches"]
+        self.assertEqual([x["partner_id"] for x in m], ["P-002", "P-001"])
+        self.assertIn("hands out food 4 times this week, so it can move short-life food fast", m[0]["reasons"])
+        self.assertIn("hands out food 1 time this week", m[1]["reasons"])
+
+    def test_profile_most_pounds_drops_partner_below(self):
+        d = data([pallet(lbs="500")], [partner("P-001"), partner("P-002", same_day="call first")],
+                 [dist("P-001"), dist("P-002")])
+        d["profiles"] = {"P-001": {"partner_id": "P-001", "max_lbs_per_delivery": 300}}
+        m = nearfood.morning_list(d, DAY)["move"][0]["matches"]
+        self.assertEqual([x["partner_id"] for x in m], ["P-002", "P-001"])
+        self.assertIn("its profile says it takes up to about 300 lb per delivery", m[1]["reasons"])
+
+    def test_profiles_load_from_sample_data_and_are_optional(self):
+        profiles = nearfood.load_profiles(DATA)
+        self.assertEqual(len(profiles), 95)
+        self.assertIsInstance(profiles["P-041"]["max_lbs_per_delivery"], int)
+        self.assertEqual(nearfood.load_profiles("/nonexistent-folder"), {})

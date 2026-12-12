@@ -65,15 +65,58 @@
   .error { background: #F6DED4; border: none; border-left: 4px solid var(--clay); border-radius: 0 10px 10px 0; color: var(--slate); }
   #watch li { margin: 4px 0; }
   /* THEME PAGE END */
-  .version { position: absolute; top: 10px; right: 16px; color: #666; font-size: 12px; text-align: right; }
+  .restart { position: absolute; top: 8px; right: 16px; font-size: 14px; padding: 4px 12px; }
+  .version { position: absolute; top: 48px; right: 16px; color: #666; font-size: 12px; text-align: right; }
   .version summary { cursor: pointer; }
   .version .log { text-align: left; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 8px 12px; margin-top: 4px; width: 320px; max-width: 80vw; max-height: 70vh; overflow: auto; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
   .version ul { margin: 4px 0 8px; padding-left: 18px; }
+  .tabs { margin: 12px 0; } .tabs button.on { background: var(--clay); border-color: var(--clay); color: #fff; }
+  .lot { border: 1px solid #ccc; border-radius: 10px; padding: 8px 16px; margin: 12px 0; background: #fff; }
+  dialog { border: var(--border); border-radius: 12px; width: min(560px, 90vw); }
+  dialog::backdrop { background: rgba(0,0,0,.3); }
+  #sendList label { display: block; margin: 3px 0; font-size: 15px; }
+  .claimed { background: #E3EEDC; padding: 8px 12px; border-radius: 8px; }
+  .tag { display: inline-block; background: var(--oat); color: var(--slate); border-radius: 999px; padding: 0 8px; font-size: 12px; margin: 0 2px; white-space: nowrap; }
+  .tag.out { background: #F6DED4; }
+  .count { display: inline-block; min-width: 1.4em; background: var(--clay-d); color: #fff; border-radius: 999px; font-size: 13px; padding: 0 6px; margin-left: 4px; }
+  .count.zero { background: var(--g300); }
+  #cart { position: fixed; right: 16px; bottom: 16px; width: 300px; max-height: 60vh; overflow: auto; background: var(--paper);
+    border: var(--border); border-radius: 12px; padding: 10px 14px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font-size: 15px; z-index: 5; }
+  #cart h3 { margin: 0 0 6px; font-size: 17px; } #cart ul { margin: 2px 0 6px; padding-left: 18px; font-size: 13px; }
+  .donor img { height: 90px; border-radius: 6px; margin: 4px 4px 0 0; }
 </style>
 </head>
 <body>
-<details class="version"><summary>Version 12/12/2026 12:10 PM</summary>
+<button class="restart" onclick="resetAll()">Restart Demo</button>
+<details class="version"><summary>Version 12/12/2026 2:30 PM</summary>
   <div class="log">
+    <b>12/12/2026 2:30 PM</b>
+    <ul><li>Claim page: filled in with made-up demo details (Burgers R US, Moses) and a Comments box (optional, starts empty). Staff see the comment under the claim.</li></ul>
+    <b>12/12/2026 2:25 PM</b>
+    <ul><li>Add new food: pickup time starts at the current time and best by at today's date, and a Needs refrigeration box (ticked to start). Unticked, partners without a cooler can take it and the text says no fridge needed.</li></ul>
+    <b>12/12/2026 2:20 PM</b>
+    <ul><li>Donor offers tab shows the donor page address with Copy, and a Donor flyer PDF: QR code to the donor page plus Text it and Email it buttons so people can pass it on.</li></ul>
+    <b>12/12/2026 2:15 PM</b>
+    <ul><li>Top of the page: Food saved today (pounds a partner said yes to or claimed in Same Day Saver) and Dumpster % (share of today's at-risk pounds with no taker yet; past-date pallets left out, staff decide those).</li></ul>
+    <b>12/12/2026 2:10 PM</b>
+    <ul><li>Morning list: a floating cart shows, by partner, the pallets, cases and pounds ticked so far, flags a partner over its most food per delivery, and has Check out to draft the offers.</li></ul>
+    <b>12/12/2026 2:05 PM</b>
+    <ul><li>Same Day Saver: the send window says staff choose who gets it. Partners show labels (Hands out today, Near the store, Says yes to same-day), most labels first, then by ID.</li>
+      <li>Claim page: "Stop sending us these offers". Staff match it to a partner, who gets the same-day-optout label and is left out of the lists.</li>
+      <li>Add new food to send out: staff type in new food and text it to partners.</li>
+      <li>Donor page (/donate): donors post food with photos and contact details. It shows on the Donor offers tab with a live count, and staff move it to Same Day Saver to text partners.</li></ul>
+    <b>12/12/2026 1:35 PM</b>
+    <ul><li>Partners who hand out food most often this week are suggested first, with the count in the reason.</li><li>Each suggested partner has a Profile button: facility, delivery days and hours, most food per delivery, how to reach them (invented sample).</li></ul>
+    <b>12/12/2026 12:53 PM</b>
+    <ul><li>Same Day Saver: Text and Email open a window with every partner ticked (Check all is on), the message ready to edit, and Send. Each send is noted under the message with text or email and the time; open it to see who it went to. Restart Demo clears today's sends.</li></ul>
+    <b>12/12/2026 12:52 PM</b>
+    <ul><li>Claim page: the partner types their agency name (no list of our partners is shown), and gives phone and email for follow-up, with boxes for updates by phone and by email (both ticked to start).</li><li>Same Day Saver: staff match the typed agency to a partner from our list in the Claimed by column.</li></ul>
+    <b>12/12/2026 12:43 PM</b>
+    <ul><li>Start over is now Restart Demo, at the top right. It also clears today's Same Day Saver claims.</li><li>The claim link in each text message can be clicked.</li></ul>
+    <b>12/12/2026 12:55 PM</b>
+    <ul><li>Same Day Saver is one line per item: item, partners, text message (copy, text or email it) and who claimed it.</li><li>The claim link asks for the agency, a name, a phone or email, and the delivery address.</li></ul>
+    <b>12/12/2026 12:40 PM</b>
+    <ul><li>New Same Day Saver tab: prepared food (salads, sandwiches, lunch boxes) texted to every partner who can take it today, with a claim link. First to claim gets it, and the driver takes it straight from the store to them.</li></ul>
     <b>12/12/2026 12:10 PM</b>
     <ul><li>This version log.</li></ul>
     <b>12/12/2026 12:06 PM</b>
@@ -95,10 +138,56 @@
 <div class="sub">Sample data from the food bank (all invented). Primarius pallet export from 6:30 AM, <span id="day"></span>. Nothing here is sent to partners or written into Primarius.</div>
 <div class="banner" id="banner" style="padding:8px 16px"></div>
 <div id="error"></div>
+<div class="totals" id="kpi"></div>
+<div class="tabs"><button id="tabBtnMorning" class="on" onclick="tab('Morning')">Morning list</button>
+<button id="tabBtnSaver" onclick="tab('Saver')">Same Day Saver <span class="count zero pendingCount" title="Donor offers waiting">0</span></button></div>
+<div id="tabSaver" hidden>
+<h2>Same Day Saver: prepared food that goes out today</h2>
+<p class="sub">Salads, sandwiches and lunch boxes from stores. They skip the warehouse: our driver picks them up at the store and drives them straight to the partner who claims them. Send each item's text to the partners listed (hover an ID to see why). The first partner to claim gets it and tells us where to deliver.</p>
+<div class="tabs"><button id="subBtnItems" class="on" onclick="sub('Items')">Food to send out</button>
+<button id="subBtnDonors" onclick="sub('Donors')">Donor offers <span class="count zero pendingCount">0</span></button>
+<button onclick="openAdd()">+ Add new food to send out</button>
+<a href="/donate" target="_blank"><button>Donor page (what donors see)</button></a></div>
+<div id="subItems"><div id="saver"></div><div id="optouts"></div></div>
+<div id="subDonors" hidden><p>Donor page: <a id="donateUrl" target="_blank"></a> <button onclick="navigator.clipboard.writeText($('donateUrl').href)">Copy</button>
+<a href="/donor-flyer.pdf" target="_blank"><button>Donor flyer (PDF with QR code)</button></a></p>
+<p class="sub">Food that donors posted on the donor page. Check it, call the donor if needed, then move it to Same Day Saver to text it to partners.</p><div id="donors"></div></div>
+<dialog id="addDlg">
+  <h3>Add new food to send out today</h3>
+  <form id="addForm" onsubmit="event.preventDefault(); doAdd()">
+    <label>What food<br><input name="items" required style="width:100%"></label><br>
+    <label>How much<br><input name="count" required placeholder="40 sandwiches" style="width:100%"></label><br>
+    <label>About how many pounds<br><input name="lbs" type="number" min="1" required></label><br>
+    <label>Pickup address<br><input name="where" required style="width:100%"></label><br>
+    <label>Pickup ZIP code<br><input name="zip" required pattern="[0-9]{5}"></label><br>
+    <label>Ready for pickup at<br><input name="ready_at" type="time" required></label><br>
+    <label>Best by<br><input name="use_by" type="date" required></label><br>
+    <label><input type="checkbox" id="addCold" checked> Needs refrigeration (only partners with a cooler are listed)</label>
+    <p id="addErr" class="flag"></p>
+    <p><button style="font-weight:bold">Add</button> <button type="button" onclick="$('addDlg').close()">Cancel</button></p>
+  </form>
+</dialog>
+<dialog id="sendDlg">
+  <h3 id="sendTitle"></h3>
+  <p class="sub" style="font-size:14px">Every partner who can take it is ticked to start. You choose who gets it: untick anyone you want to leave out. Partners who opted out are not listed.</p>
+  <label><input type="checkbox" id="sendAll" checked onchange="$('sendErr').textContent = ''; document.querySelectorAll('#sendList input').forEach(b => b.checked = this.checked)"> <b>Check all</b></label>
+  <div id="sendList" class="scroll" style="max-height:220px;padding:6px 10px;margin:6px 0"></div>
+  <label>Message<br><textarea id="sendText" class="draft" rows="6"></textarea></label>
+  <p id="sendErr" class="flag"></p>
+  <p><button id="sendGo" onclick="doSend()" style="font-weight:bold">Send</button> <button onclick="$('sendDlg').close()">Cancel</button></p>
+  <p class="sub">Sample data: the send is logged on this page. No real text or email goes out.</p>
+</dialog>
+</div>
+<dialog id="profDlg">
+  <h3 id="profTitle"></h3>
+  <table id="profBody"></table>
+  <p class="sub">Sample data. Facility, delivery days and hours, most pounds per delivery and how to reach them are invented by the team, not from the food bank.</p>
+  <p><button onclick="$('profDlg').close()">Close</button></p>
+</dialog>
+<div id="tabMorning">
 <div class="totals" id="totals"></div>
 <p><a href="/sheet" target="_blank"><button>Warehouse sheet (print)</button></a>
 <a href="/list.csv"><button>Download list (CSV)</button></a>
-<button onclick="resetAll()">Start over</button>
 <button onclick="refresh()">Refresh partner answers</button></p>
 
 <details><summary><b>Staff check first: <span id="checkCount"></span> pallets past their date</b> (not offered to anyone; a staff member makes the food safety call)</summary>
@@ -110,6 +199,8 @@
 <p><button onclick="draft()" style="font-weight:bold">Draft offers for ticked partners</button> <span id="drafting"></span></p>
 <div id="warnings"></div>
 <div id="drafts"></div>
+<div id="cart" hidden></div>
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -126,16 +217,34 @@ async function api(path, body) {
 const why = p => `<ul class="why">${p.reasons.concat(p.traps).map(r => `<li>${esc(r)}</li>`).join("")}</ul>`;
 const badge = s => `<span class="badge ${esc(s)}">${esc(s)}</span>`;
 
+let profiles = {}, appDay = "";
+function profile(pid) {
+  const a = profiles[pid];
+  if (!a) return;
+  const rows = [["Type", a.type], ["Town", `${a.town} ${a.zip}`], ["Facility", a.facility], ["Hands out food", a.distribution_days],
+    ["Times this week", a.this_week], ["Families a week", a.families_per_week], ["Gets food by", a.gets_food_by],
+    ["Takes deliveries", a.receiving_days ? `${a.receiving_days}, ${a.receiving_hours}` : ""],
+    ["Most food per delivery", a.max_lbs_per_delivery ? lb(a.max_lbs_per_delivery) : ""],
+    ["Cooler / freezer", `${a.has_cooler} / ${a.has_freezer}`], ["Room (pallets)", `cold ${a.cold_storage_pallets}, dry ${a.dry_storage_pallets}`],
+    ["Same-day offers", a.can_take_same_day_offer || "not known yet"], ["Reach them by", a.contact_by]];
+  $("profTitle").textContent = `Partner profile: ${pid}`;
+  $("profBody").innerHTML = rows.filter(r => r[1] !== undefined && r[1] !== "").map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  $("profDlg").showModal();
+}
+
 function show(t) {
   const sel = {};
   document.querySelectorAll("#move input[type=radio]:checked").forEach(r => { if (r.value) sel[r.name] = r.value; });
   if (t.error) { ["check", "move", "totals"].forEach(id => $(id).innerHTML = ""); return; }
+  profiles = t.profiles || {}; appDay = t.day;
   $("day").textContent = t.day_label;
   $("banner").textContent = `Today in this app: ${t.day_label} (set with --today, never read from the clock). Past-date pallets are never offered.`;
   const traps = t.move.concat(t.staff_check).filter(p => p.traps.length).length;
   $("totals").innerHTML = `<div>Pallets to move<b>${t.move.length}</b>${lb(t.move.reduce((a, p) => a + p.free_lbs, 0))} free</div>
     <div>Staff check first<b>${t.staff_check.length}</b>past their date</div><div>Date warnings<b>${traps}</b>sorted boxes, oldest first</div>
     <div>Offered / said yes<b>${t.tally.offered_lbs.toLocaleString()} / ${t.tally.yes_lbs.toLocaleString()}</b>pounds, from partner replies</div>`;
+  $("kpi").innerHTML = `<div>Food saved today<b>${lb(t.kpi.saved_lbs)}</b>partner said yes or claimed it</div>
+    <div>Dumpster %<b>${t.kpi.dumpster_pct}%</b>of ${lb(t.kpi.at_risk_lbs)} at risk has no taker yet</div>`;
   $("checkCount").textContent = t.staff_check.length;
   $("check").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why</th></tr>" +
     t.staff_check.map(p => `<tr><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}</td><td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td></tr>`).join("");
@@ -145,16 +254,138 @@ function show(t) {
       <label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="" checked> Not yet</label>` +
       (p.said_yes ? `<span class="match"><b>${esc(p.said_yes)} said YES</b></span>` : "") +
       (p.said_no.length ? `<span class="match flag">Said no: ${esc(p.said_no.join(", "))}. ${p.offer_next ? "Offer to next: " + esc(p.offer_next) : "No other suggested partner left."}</span>` : "") +
-      (p.matches.length ? p.matches.map(m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> <b>${esc(m.partner_id)}</b> ${esc(m.type)}: ${esc(m.reasons.join("; "))}</label>`).join("")
+      (p.matches.length ? p.matches.map(m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> <b>${esc(m.partner_id)}</b> ${esc(m.type)} <button type="button" onclick="event.preventDefault(); profile('${esc(m.partner_id)}')">Profile</button>: ${esc(m.reasons.join("; "))}</label>`).join("")
         : `<span class="none">${esc(p.no_match || "No partner found.")}</span>`) + "</td></tr>").join("");
   // keep what is ticked: the server's saved ticks (survive a reload), then anything ticked on screen
   Object.entries({...t.approved, ...sel}).forEach(([pid, partner]) => {
     const r = [...document.querySelectorAll("#move input[type=radio]")].find(x => x.name === pid && x.value === partner);
     if (r) r.checked = true;
   });
+  pallets = Object.fromEntries(t.move.map(p => [p.pallet_id, p]));
+  cart();
 }
+// Floating cart: what is ticked so far, by partner. Reads the radios on screen, nothing is saved or sent.
+let pallets = {};
+function cart() {
+  const by = {};
+  document.querySelectorAll("#move input[type=radio]:checked").forEach(r => {
+    const p = pallets[r.name];
+    if (r.value && p) (by[r.value] ||= []).push(p);
+  });
+  const ids = Object.keys(by).sort();
+  $("cart").hidden = !ids.length;
+  const sum = (ps, k) => ps.reduce((a, p) => a + p[k], 0);
+  $("cart").innerHTML = `<h3>Cart: ${ids.length} partner${ids.length === 1 ? "" : "s"}, ${lb(ids.reduce((a, i) => a + sum(by[i], "free_lbs"), 0))}</h3>` +
+    ids.map(i => {
+      const lbs = sum(by[i], "free_lbs"), max = Number((profiles[i] || {}).max_lbs_per_delivery || 0);
+      return `<div><b>${esc(i)}</b>: ${by[i].length} pallet${by[i].length === 1 ? "" : "s"}, ${sum(by[i], "free_cases")} cases, ${lb(lbs)}` +
+        (max && lbs > max ? `<br><span class="flag">More than its most per delivery (${lb(max)})</span>` : "") +
+        `<ul>${by[i].map(p => `<li>${esc(p.pallet_id)} ${esc(p.item_description)}</li>`).join("")}</ul></div>`;
+    }).join("") + '<button onclick="draft()" style="font-weight:bold">Check out: draft offers</button>';
+}
+document.addEventListener("change", e => { if (e.target.closest("#move")) cart(); });
+
 async function refresh() { show(await api("/api/list")); }
-setInterval(() => { if (!$("drafting").textContent) refresh(); }, 10000);
+setInterval(() => { if (!$("tabSaver").hidden) { if (!document.activeElement.matches("#tabSaver select")) saver(); } else if (!$("drafting").textContent) refresh(); }, 10000);
+
+function tab(name) {
+  ["Morning", "Saver"].forEach(n => { $("tab" + n).hidden = n !== name; $("tabBtn" + n).classList.toggle("on", n === name); });
+  if (name === "Saver") saver();
+}
+let saverTexts = {}, saverLots = {}, sending = null;
+const tags = ls => (ls || []).map(t => `<span class="tag${t === "same-day-optout" ? " out" : ""}">${esc(t)}</span>`).join("");
+function sub(name) { ["Items", "Donors"].forEach(n => { $("sub" + n).hidden = n !== name; $("subBtn" + n).classList.toggle("on", n === name); }); }
+function openAdd() {
+  $("addForm").reset(); $("addErr").textContent = "";
+  const now = new Date(), two = n => String(n).padStart(2, "0");
+  $("addForm").ready_at.value = `${two(now.getHours())}:${two(now.getMinutes())}`;  // local clock time
+  $("addForm").use_by.value = appDay;  // the app's today (set with --today), not the clock
+  $("addDlg").showModal();
+}
+async function doAdd() {
+  const r = await api("/api/add_lot", {...Object.fromEntries(new FormData($("addForm"))), cold: $("addCold").checked ? "yes" : "no"});
+  if (r.error) { $("addErr").textContent = r.error; return; }
+  $("addDlg").close(); sub("Items"); saver();
+}
+async function moveDonor(id) { if (!(await api("/api/move", {id})).error) { sub("Items"); saver(); } }
+async function matchOptout(i, partner_id) { if (!(await api("/api/optout_match", {i, partner_id})).error) saver(); }
+function setPending(n) { document.querySelectorAll(".pendingCount").forEach(e => { e.textContent = n; e.classList.toggle("zero", !n); }); }
+// the donor offers count updates every 3 seconds on every tab
+let lastPending = 0;
+setInterval(async () => {
+  try {
+    const n = (await (await fetch("/api/pending")).json()).pending || 0;
+    setPending(n);
+    if (n > lastPending && !$("tabSaver").hidden && !document.activeElement.matches("#tabSaver select")) saver();  // a new donor post: show it now
+    lastPending = n;
+  } catch (e) {}
+}, 3000);
+function openSend(lot_id, how) {
+  const l = saverLots[lot_id];
+  sending = {lot_id, how};
+  $("sendTitle").textContent = `${how === "text" ? "Text" : "Email"}: ${l.items}`;
+  $("sendAll").checked = true;
+  $("sendList").innerHTML = l.partners.map(m => `<label><input type="checkbox" value="${esc(m.partner_id)}" checked
+      onchange="$('sendErr').textContent = ''; $('sendAll').checked = [...document.querySelectorAll('#sendList input')].every(b => b.checked)">
+      <b>${esc(m.partner_id)}</b> ${tags(m.labels)} ${esc(m.type)}: <small>${esc(m.reasons.join("; "))}</small></label>`).join("");
+  $("sendText").value = l.text;
+  $("sendErr").textContent = "";
+  $("sendDlg").showModal();
+}
+async function doSend() {
+  const partners = [...document.querySelectorAll("#sendList input:checked")].map(b => b.value);
+  if (!partners.length) { $("sendErr").textContent = "Tick at least one partner."; return; }
+  $("sendGo").disabled = true;
+  const r = await api("/api/send", {...sending, partners, text: $("sendText").value});
+  $("sendGo").disabled = false;
+  if (r.error) { $("sendErr").textContent = r.error; return; }
+  $("sendDlg").close(); saver();
+}
+async function saver() {
+  const t = await api("/api/saver");
+  if (t.error) return;
+  saverTexts = {};
+  const send = l => `<p><button onclick="navigator.clipboard.writeText(saverTexts['${esc(l.lot_id)}'])">Copy</button>
+      <button onclick="openSend('${esc(l.lot_id)}', 'text')">Text</button>
+      <button onclick="openSend('${esc(l.lot_id)}', 'email')">Email</button></p>`;
+  const sent = l => l.sends.map(x => `<details><summary><small><b>Sent by ${esc(x.how)}</b> at ${esc(x.at)} to ${x.partners.length} partner${x.partners.length === 1 ? "" : "s"}</small></summary>
+      <small>${esc(x.partners.join(", "))}</small></details>`).join("");
+  // the claim page has a typed agency name; staff match it to a partner from our list here
+  const eligible = l => new Set(l.partners.map(m => m.partner_id));
+  const assign = l => `<label>Our partner: <select onchange="assignAgency('${esc(l.lot_id)}', this.value)">
+      <option value="">Not matched yet</option>` +
+    [["Texted today", true], ["Other partners", false]].map(([g, on]) => `<optgroup label="${g}">` +
+      t.all_partners.filter(a => eligible(l).has(a.partner_id) === on).map(a => `<option value="${esc(a.partner_id)}"${l.claim.partner_id === a.partner_id ? " selected" : ""}>${esc(a.partner_id)} ${esc(a.type)}, ${esc(a.town)}</option>`).join("") + "</optgroup>").join("") + "</select></label>";
+  const updates = c => [c.by_phone && "phone", c.by_email && "email"].filter(Boolean).join(" and ");
+  const who = (c, l) => c ? `<b>${esc(c.agency || c.partner_id)}</b><br>${esc(c.name)}<br>${esc(c.phone)}${c.email ? "<br>" + esc(c.email) : ""}<br>${esc(c.address)}` +
+      (c.agency !== undefined ? `<br><small>Updates by: ${esc(updates(c) || "none")}</small>${c.comment ? `<br><small>Comment: ${esc(c.comment)}</small>` : ""}<br>${assign(l)}` : "")
+    : '<span class="flag">Not claimed yet</span>';
+  $("saver").innerHTML = t.lots.length ? `<table><tr><th>Item</th><th>Partners</th><th>Text message</th><th>Claimed by</th></tr>` +
+    t.lots.map(l => {
+      saverTexts[l.lot_id] = l.text; saverLots[l.lot_id] = l;
+      return `<tr${l.claim ? ' class="urgent1"' : ""}><td><b>${esc(l.items)}</b><br><small>${esc(l.count)}, about ${esc(l.lbs)} lb. ${l.where ? esc(l.where) : "Store " + esc(l.store_id)}, ready ${esc(l.ready_at)}. ${l.cold === "no" ? "No fridge needed." : "Keep cold."}${l.donor ? "<br>Donor: " + esc(l.donor) : ""}</small></td>
+        <td>${l.partners.length ? `<b>${l.partners.length}</b><br><small>${l.partners.map(m => `<span title="${esc(m.reasons.join("; "))}">${esc(m.partner_id)}</span> ${tags(m.labels)}`).join("<br>")}</small>`
+          : '<span class="none">None can take it in time</span>'}</td>
+        <td><small>${esc(l.text).replace(/https?:\/\/\S+/g, u => `<a href="${u}" target="_blank">${u}</a>`)}</small>${l.claim ? "" : send(l)}${sent(l)}</td>
+        <td>${who(l.claim, l)}${l.claim ? `<br><small>Driver: pick up at ${l.where ? esc(l.where) : "store " + esc(l.store_id)} at ${esc(l.ready_at)}, drive straight there.</small>` : ""}</td></tr>`;
+    }).join("") + "</table>" : "<p>No prepared food lots today.</p>";
+  setPending(t.pending);
+  $("donateUrl").href = $("donateUrl").textContent = t.donate_url;
+  refresh();  // the KPIs at the top count Same Day Saver claims too
+  $("donors").innerHTML = t.donations.length ? t.donations.slice().reverse().map(d => `<div class="lot donor"><b>${esc(d.items)}</b>, ${esc(d.count)}, about ${esc(d.lbs)} lb.
+      Ready ${esc(d.ready_at)} at ${esc(d.where)} (${esc(d.store_zip)}), best by ${esc(d.use_by)}.<br>
+      <small>Posted ${esc(d.at)} by ${esc(d.name)}, ${esc(d.phone)}, ${esc(d.email)}</small><br>
+      ${Array.from({length: d.photos}, (_, n) => `<a href="/photo?id=${esc(d.id)}&n=${n}" target="_blank"><img src="/photo?id=${esc(d.id)}&n=${n}" alt="Photo of the food"></a>`).join("")}
+      <p>${d.status === "new" ? `<button style="font-weight:bold" onclick="moveDonor('${esc(d.id)}')">Move to Same Day Saver</button>`
+        : `<span class="claimed">Moved to Same Day Saver as ${esc(d.lot_id)}</span>`}</p></div>`).join("")
+    : "<p>No donor offers yet today.</p>";
+  const opt = (o, i) => `<select onchange="matchOptout(${i}, this.value)"><option value="">Not matched yet</option>` +
+    t.all_partners.map(a => `<option value="${esc(a.partner_id)}"${o.partner_id === a.partner_id ? " selected" : ""}>${esc(a.partner_id)} ${esc(a.type)}, ${esc(a.town)}</option>`).join("") + "</select>";
+  $("optouts").innerHTML = t.optouts.length ? "<h3>Asked to stop getting Same Day Saver offers</h3><p class=\"sub\">Match each one to our partner. Matched partners get the same-day-optout label and are left out of every list above.</p><table><tr><th>Agency they typed</th><th>Contact</th><th>Our partner</th></tr>" +
+    t.optouts.map((o, i) => `<tr><td>${esc(o.agency)}</td><td>${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.email)}</td><td>${opt(o, i)} ${o.partner_id ? tags(["same-day-optout"]) : ""}</td></tr>`).join("") + "</table>" : "";
+}
+
+async function assignAgency(lot_id, partner_id) { if (!(await api("/api/assign", {lot_id, partner_id})).error) saver(); }
 
 async function draft() {
   const approvals = [...document.querySelectorAll("#move input[type=radio]:checked")].filter(r => r.value).map(r => ({pallet_id: r.name, partner_id: r.value}));
@@ -172,7 +403,7 @@ async function draft() {
     '<p><a href="/sheet" target="_blank"><button style="font-weight:bold">Warehouse sheet for these pallets (print)</button></a></p>';
 }
 
-async function resetAll() { show(await api("/api/reset", {})); ["drafts", "warnings"].forEach(id => $(id).innerHTML = ""); }
+async function resetAll() { show(await api("/api/reset", {})); ["drafts", "warnings"].forEach(id => $(id).innerHTML = ""); if (!$("tabSaver").hidden) saver(); }
 api("/api/list").then(show);
 </script>
 </body>

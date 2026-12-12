@@ -17,9 +17,9 @@ class Outputs(unittest.TestCase):
 
     def test_sheet_after_approval_lists_pull_with_rack_partner_and_truck(self):
         with mock.patch.object(app, "ask_claude", return_value=(None, "off")):
-            app.handle(self.state, "POST", "/api/drafts", {"approvals": [{"pallet_id": "PID487623", "partner_id": "P-033"}]})
+            app.handle(self.state, "POST", "/api/drafts", {"approvals": [{"pallet_id": "PID487614", "partner_id": "P-033"}]})
         page = app.handle(self.state, "GET", "/sheet", {})[1]
-        for bit in ["PID487623", "D-01-2", "P-033", "Driver D"]:
+        for bit in ["PID487614", "D-18-4", "P-033", "Driver D"]:
             self.assertIn(bit, page)
         self.assertNotIn("No pallets approved yet", page)
 
@@ -35,7 +35,7 @@ class Outputs(unittest.TestCase):
         self.assertEqual(len(rows), 48)
         bread = next(r for r in rows if r["pallet_id"] == "PID487623")
         self.assertEqual(bread["list"], "must move")
-        self.assertTrue(bread["suggested_partners"].startswith("P-033"))
+        self.assertTrue(bread["suggested_partners"].startswith("P-041"))  # hands out food 5 times this week
         self.assertEqual(next(r for r in rows if r["pallet_id"] == "PID487148")["list"], "staff check first")
 
 

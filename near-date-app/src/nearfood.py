@@ -7,6 +7,7 @@ from datetime import date, timedelta
 HORIZON = 3  # pallets with this many days left or fewer make the morning list
 HANDOUT_DAYS = 2  # a partner counts if it hands out food today or in the next 2 days
 LBS_PER_HOUSEHOLD_CAP = 60  # PLACEHOLDER: not a food bank number; Moses is asking MCFB staff
+WEEK = 6  # "hands out food N times this week" counts today through today + 6
 TOP = 3  # partners suggested per pallet
 SAME_DAY = {"yes": (0, "said yes to same-day offers"), "call first": (1, "asks for a call first"),
             "": (2, "same-day answer not known yet")}
@@ -40,12 +41,92 @@ def _read(folder, name, columns):
 
 
 def load_data(folder):
-    return build(*(_read(folder, name, cols) for name, cols in FILES.values()))
+    data = build(*(_read(folder, name, cols) for name, cols in FILES.values()))
+    data["profiles"] = load_profiles(folder)
+    return data
+
+
+PROFILES = ("partner_profiles.csv", ["partner_id", "facility", "receiving_days", "receiving_hours",
+                                     "max_lbs_per_delivery", "contact_by"])
+
+
+def load_profiles(folder):
+    """Invented partner profiles (facility, when they take deliveries, most pounds per delivery, how to reach them).
+    No file means no profiles, not an error."""
+    if not os.path.exists(os.path.join(folder, PROFILES[0])):
+        return {}
+    rows = _read(folder, *PROFILES)
+    for r in rows:
+        try:
+            r["max_lbs_per_delivery"] = int(r["max_lbs_per_delivery"]) if r["max_lbs_per_delivery"].strip() else None
+        except ValueError:
+            raise DataError(f"{PROFILES[0]}: partner {r['partner_id']} has a most-pounds value that is not a number.")
+    return {r["partner_id"]: r for r in rows}
+
+
+def flips(data, today):
+    """Distributions per partner from today through today + WEEK, not cancelled. Partners who hand out often
+    can move short-life food fast (staff, 12/12/2026: only "the 10 or so" of 95 can)."""
+    end, count = add_days(today, WEEK), {}
+    for c in data["calendar"]:
+        if today <= c["date"] <= end and c["cancelled"] != "yes":
+            count[c["partner_id"]] = count.get(c["partner_id"], 0) + 1
+    return count
 
 
 def build(pallets, partners, calendar, sheets):
     return {"pallets": pallets, "partners": {p["partner_id"]: p for p in partners},
             "calendar": calendar, "sheets": sheets}
+
+
+SAVER = ("same_day_saver.csv", ["lot_id", "date", "store_id", "store_zip", "items", "count", "lbs", "ready_at", "use_by"])
+
+
+def load_saver(folder):
+    """Today's prepared food lots (invented sample). No file means no lots, not an error."""
+    return _read(folder, *SAVER) if os.path.exists(os.path.join(folder, SAVER[0])) else []
+
+
+def saver_partners(lot, data, today, optout=()):
+    """Partners who can take prepared food today, straight from the store: a cooler, not a no to same-day offers,
+    and a distribution from today to the use-by date (today's must start after the food is ready).
+    Partners who opted out are left out. Labels: hands out today, near the store, says yes. Ranked by how many
+    labels, then partner ID. All of them, for a text blast."""
+    found = []
+    for c in data["calendar"]:
+        a = data["partners"].get(c["partner_id"])
+        if not a or a["partner_id"] in optout or c["cancelled"] == "yes" or not (today <= c["date"] <= lot["use_by"]):
+            continue
+        if c["date"] == today and c["start_time"] < lot["ready_at"]:
+            continue
+        answer = a["can_take_same_day_offer"].strip().lower()
+        cold = lot.get("cold", "yes") == "yes"  # lots from the CSV are prepared food: always cold
+        if (cold and a["has_cooler"] != "yes") or answer not in SAME_DAY:
+            continue
+        found.append((c, a, answer))
+    best = {}
+    for c, a, answer in sorted(found, key=lambda x: (x[0]["date"], x[0]["start_time"])):
+        best.setdefault(a["partner_id"], (c, a, answer))  # each partner once, at its first distribution
+    out = []
+    for c, a, answer in best.values():
+        near = a["zip"] == lot["store_zip"]
+        reasons = [f"{c['distribution_type']} {_when(c['date'], today)} at {c['start_time']}, "
+                   f"about {c['expected_households']} households"] + (["has a cooler"] if cold else []) + [SAME_DAY[answer][1]]
+        if near:
+            reasons.insert(1, f"same ZIP code as the store ({a['zip']})")
+        labels = [t for t, on in (("Hands out today", c["date"] == today), ("Near the store", near),
+                                  ("Says yes to same-day", answer == "yes")) if on]
+        # staff asked: partners with the most labels first, then by partner ID
+        key = (-len(labels), a["partner_id"])
+        out.append((key, {"partner_id": a["partner_id"], "type": a["type"], "reasons": reasons, "labels": labels}))
+    return [m for _, m in sorted(out, key=lambda x: x[0])]
+
+
+def saver_text(lot, link):
+    """The text message for one partner. Same words for everyone; only the claim link differs."""
+    return (f"Montgomery County Food Bank, Same Day Saver: {lot['items']} ({lot['count']}, about {lot['lbs']} lb), "
+            f"{'keep cold' if lot.get('cold', 'yes') == 'yes' else 'no fridge needed'}, best by {us_date(lot['use_by'])}. We pick it up at {lot.get('where') or 'the store'} at {lot['ready_at']} and drive "
+            f"it straight to you today. First to claim gets it: {link}")
 
 
 def us_date(iso):
@@ -117,14 +198,16 @@ def _when(day, today):
 
 def match_partners(p, data, today, load=None, given=None):
     """Partners who can store the pallet, have not said no to same-day offers, and hand out food before it runs
-    out (within HANDOUT_DAYS). A truck already going there today ranks first. `load` counts pallets this partner
-    is already the top pick for; once that reaches its listed room it drops below partners with room. `given` counts
-    free pounds already given to a partner as top pick; past LBS_PER_HOUSEHOLD_CAP a household it drops the same way.
+    out (within HANDOUT_DAYS). Partners who hand out food most often this week rank first, then a truck already going
+    there today. `load` counts pallets this partner is already the top pick for; once that reaches its listed room it
+    drops below partners with room. `given` counts free pounds already given to a partner as top pick; past
+    LBS_PER_HOUSEHOLD_CAP a household, or past the most pounds per delivery in its profile, it drops the same way.
     Best TOP first."""
     load = {} if load is None else load
     given = {} if given is None else given
     last_day = add_days(today, min(HANDOUT_DAYS, p["days_left"]))
     trucks = {s["who"]: s for s in data["sheets"] if s["date"] == today and s["stop_type"] == "Delivery"}
+    week, profiles = flips(data, today), data.get("profiles", {})
     handouts = {}
     for c in sorted(data["calendar"], key=lambda c: (c["date"], c["start_time"])):
         if today <= c["date"] <= last_day and c["cancelled"] != "yes":
@@ -148,6 +231,9 @@ def match_partners(p, data, today, load=None, given=None):
             reasons.append("picks up at the MCFB dock")
         reasons.append(f"{c['distribution_type']} {_when(c['date'], today)} at {c['start_time']}, "
                        f"about {c['expected_households']} households")
+        n = week.get(pid, 0)
+        reasons.append(f"hands out food {_plural(n, 'time')} this week, so it can move short-life food fast"
+                       if n >= 3 else f"hands out food {_plural(n, 'time')} this week")
         rank, said = SAME_DAY[answer]
         reasons.append(said)
         room = float(a["dry_storage_pallets" if p["storage"] == "Dry" else "cold_storage_pallets"] or 0)
@@ -162,8 +248,12 @@ def match_partners(p, data, today, load=None, given=None):
         if too_much:
             reasons.append(f"already offered about {so_far:,} lb for about {households} households today" if so_far
                            else f"this pallet (about {p['free_lbs']:,} lb) is a lot for about {households} households")
-        full = load.get(pid, 0) >= room or too_much
-        found.append(((full, not truck, rank, c["date"], -int(c["expected_households"] or 0), pid),
+        cap = (profiles.get(pid) or {}).get("max_lbs_per_delivery")
+        over_cap = cap is not None and so_far + p["free_lbs"] > cap
+        if over_cap:
+            reasons.append(f"its profile says it takes up to about {cap:,} lb per delivery")
+        full = load.get(pid, 0) >= room or too_much or over_cap
+        found.append(((full, -n, not truck, rank, c["date"], -int(c["expected_households"] or 0), pid),
                       {"partner_id": pid, "type": a["type"], "same_day": answer or "not known",
                        "truck": f"{truck['driver']}, {truck['window_given']}" if truck else "",
                        "dock": a["gets_food_by"].startswith("Pickup"),
