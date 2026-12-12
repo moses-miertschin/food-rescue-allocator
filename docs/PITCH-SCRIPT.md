@@ -19,7 +19,7 @@ For the live app's 3:00 PM version. About 230 spoken words, which fits 90 second
 ### 0:12–0:27 · The morning list
 **Screen:** scroll slowly down the Morning list. Point at the red edge on the top row, then the **Ready-made** tag and its reasons.
 
-> We're [TEAM NAME]. This is the morning list for the Retail Sourcing Coordinator.
+> We're All Food Savers. This is the morning list for the Retail Sourcing Coordinator.
 > It reads the warehouse export they already pull, writes nothing back, and puts the most urgent food first, with the reason.
 > Deli goes first, because staff told us: "For a ready-made deli sandwich, I have 48 hours."
 
@@ -66,3 +66,34 @@ For the live app's 3:00 PM version. About 230 spoken words, which fits 90 second
 - **Never call the Dumpster % or Food saved numbers results.** In this script they show only that something changed after a click.
 - **If you're over 90 seconds,** first cut the "(cut if long)" line, then shorten the Same Day Saver part to one sentence: "Store-made food goes out by text; first to claim it gets it."
 - **For the 3-minute live final,** use the same beats, then add 30 seconds before the close on "what it takes to use Monday": the morning export in a folder, a computer with Claude, and real replies from partners.
+
+---
+
+## Read-aloud version (voice recording)
+Read straight through. **[pause]** = stay silent for 2 full seconds; the editor uses those gaps to sync with the screen.
+
+1. Right now, at the Montgomery County Food Bank, there's deli food that has until tonight. Not this week. Tonight. And finding it a home happens from memory and phone calls. That red pie is the food at risk that has no home yet.
+
+**[pause]**
+
+2. We're All Food Savers. This is the morning list for the Retail Sourcing Coordinator. It reads the warehouse export they already pull, writes nothing back, and puts the most urgent food first, with the reason. Deli goes first, because staff told us: "For a ready-made deli sandwich, I have 48 hours."
+
+**[pause]**
+
+3. Then the hard part: who can actually take it? Staff said only some agencies "have the capacity to flip it quick." So we wrote that knowledge down. This pantry hands out food five times this week, opens today at 5:30, and has a cooler.
+
+**[pause]**
+
+4. Staff pick. Claude drafts the offer, plain rules check every number, and nothing goes out without a person. The partner says yes. One click, and it's on the record. Watch that pie shrink.
+
+**[pause]**
+
+5. Prepared food from stores can't even wait for the warehouse. Staff told us, "text is rapid fire." So Same Day Saver texts every partner who can take it today. First to claim it gets it.
+
+**[pause]**
+
+6. The warehouse crew doesn't have Claude, so they get a printout. And every pound lands in a CSV: speed, with the transparency they asked for.
+
+**[pause]**
+
+7. This is sample data, the partner replies are simulated, and a person decides every time. Every food deserves a purpose. All Food Savers helps it find one before tonight.

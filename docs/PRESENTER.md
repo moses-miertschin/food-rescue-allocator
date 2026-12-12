@@ -88,7 +88,7 @@ Judges: "a plain thing that works beats a polished thing that doesn't." Show one
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00–0:08 | Title or app top bar | "We're [team], Problem 1: near-date food, for the Montgomery County Food Bank." |
+| 0:00–0:08 | Title or app top bar | "We're All Food Savers, Problem 1: near-date food, for the Montgomery County Food Bank." |
 | 0:08–0:25 | The input CSV for 3 seconds, then the Morning list | "Every morning the Retail Sourcing Coordinator has to place food with a day or two left, by memory and phone calls. Staff told us: 'For a ready-made deli sandwich, I have 48 hours.'" |
 | 0:25–0:45 | Top row (deli), its suggested partners and reasons | "Our tool puts the most urgent food first and suggests partners who can actually move it. Staff told us only about 10 of 95 can 'flip it quick'; this one hands out food 5 times this week and has a cooler." |
 | 0:45–1:05 | Tick the partner → **Draft Message** → the Claude draft → **Partner accepted** → row leaves the list, Food saved goes up, Dumpster % goes down | "Staff choose. Claude writes a short offer; plain rules do every number, nothing is sent without a person. When the partner says yes, it's on the record." |
@@ -102,7 +102,7 @@ Same path as the video, slower: (1) problem with a staff quote, 30 s; (2) Mornin
 ## 10. Likely questions: short answers
 | Question | Answer |
 |---|---|
-| Who owns this at the food bank? | "The Retail Sourcing Coordinator. [Name, if confirmed.] They run it each morning from the export they already pull." |
+| Who owns this at the food bank? | "The Retail Sourcing Coordinator. They run it each morning from the export they already pull." |
 | Why not optimize routes? | "Staff told us they're already building route optimization. We do the step before: which partner gets the food." |
 | Why not just use Too Good To Go or MealConnect? | "Staff said: don't rebuild what exists, plug in. Ours works from their own warehouse export and keeps every pound on their record." |
 | How do you pick the partner? | "Storage fits, hands out food before it spoils, hasn't said no; then who hands out food most often this week. Their staff's own rule." |
