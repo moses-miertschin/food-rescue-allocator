@@ -1,0 +1,181 @@
+# MCFB field notes, research and delivery coordination roadmap
+
+**Collected:** December 12, 2026 — Claude Code Impact Lab.  
+**Project:** RescueFlow / food-rescue-allocator, Problem 1: Near-date food.  
+**Status:** Background research and proposed extensions. The team's `docs/PLAN.md`, `CLAUDE.md`, official kickoff constraints and actual export headers take precedence. No scope changes or new dependencies without team agreement.
+
+## 1. Presentation notes and follow-up ideas
+
+- Pre-prepared meals, canned goods and produce have very different handling windows; shelf life matters.
+- Approximately 70 grocery stores in the challenge. Donations vary daily.
+- “ATC system so we know what's coming from where” — acronym and system functionality need clarification.
+- Can a picture read a printed expiration date and streamline inspection? Can barcodes contain expiration dates?
+- Does food go to the food bank or directly to partners? Time is the biggest factor.
+- Customized data: use MCFB-specific exports, fields and workflows.
+- Delivery updates would provide a useful initial system and baseline.
+- Use retailer SKU to identify the product; use original retailer delivery/receiving dates when available.
+- Website impact reports and agency information are useful inputs.
+- Preferred communications: text first, then email (presentation note; verify per partner).
+- Major pain point: using AI on sensitive records and responsibilities, especially mailed checks, without exposing sensitive information.
+- Microsoft tools are used at MCFB.
+- Start from an export; hand back something usable; acknowledge constraints; a person approves what goes out.
+- Prompting: define the goal (including file/picture), inputs and field meanings, limits, and checks. Generate application, adjust for device types, add guardrails against scope creep.
+- Maintain CLAUDE.md; test against spec, verify independently, fix defects, clear context between tasks after documenting decisions, retest with independent Claude subagent.
+
+## 2. Organization and food security context
+
+MCFB distributes food through partner pantries, schools, senior programs, mobile markets and other agencies. Retail and produce rescue connect variable surplus to communities. Food security means consistent access to sufficient, safe, nutritious food. USDA distinguishes low food security (reduced diet quality/variety) from very low food security (disrupted eating and reduced intake). Availability, access, utilization and stability matter. Food rescue supports all four but does not alone solve affordability or transportation barriers.
+
+Prior research identified roughly 100,000 food-insecure residents, over 30,000 children and one in ten seniors locally; the 2024 national household food insecurity rate was 13.7%. Verify local figures against original report pages before presenting. Visits are not unique people. December 10, 2026 reporting identified 104 retail stores, ~1,000 monthly stops, 14 vehicles, 110,000+ October assistance visits, 55% fresh produce share and an 86% year-over-year diesel cost increase. Challenge data describes 70 stores and 95 fictional agencies; these are different scopes. Prior research also encountered differing 10M+/12M meals totals: verify reporting period and definitions. These are context, not project results.
+
+Anthropic's case study reports AI-assisted reductions in biweekly overtime (99 to 11 hours), spreadsheet preparation time and an agency's food purchasing costs. Vendor-reported, not independently audited or attributable to our tool. Focus on a specific operational handoff rather than a general AI dashboard.
+
+### Public research links
+
+Links collected during prior research; verify availability, exact figures and report periods before external publication.
+
+- [MCFB homepage](https://mcfoodbank.org/)
+- [Impact reports and financials](https://mcfoodbank.org/mission-purpose-community-conroe-tx/our-impact/)
+- [2025 impact report PDF](https://mcfoodbank.org/wp-content/uploads/2026/03/2025-MCFB-Impact-Report-Web-Version-Final.pdf)
+- [2024 impact report PDF](https://mcfoodbank.org/wp-content/uploads/2025/04/PRINT-VERSION-2024-Impact-Report-Compressed-1.pdf)
+- [Sustainability / retail rescue](https://mcfoodbank.org/sustainability/)
+- [Food distribution programs](https://mcfoodbank.org/montgomery-county-food-bank-programs-conroe-tx/)
+- [Find Food Map / agencies](https://mcfoodbank.org/find-food-map/)
+- [Partner portal (restricted)](https://mcfoodbank.org/partner-portal-conroe-tx/)
+- [Find Food Map launch announcement](https://mcfoodbank.org/montgomery-county-food-bank-launches-new-find-food-map/)
+- [Nutrition resources](https://mcfoodbank.org/nutrition-services/nutrition-resources/)
+- [Anthropic case study](https://claude.com/customers/montgomery-county-food-bank)
+- [Dec 10, 2026 operational reporting](https://hellowoodlands.com/montgomery-county-food-bank-sees-year-over-year-demand-growth-diesel-jumps-86/)
+- [USDA food security statistics](https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/key-statistics-graphics)
+- [Feeding America Map the Meal Gap](https://map.feedingamerica.org/)
+- [Map the Meal Gap report](https://www.feedingamerica.org/research/map-the-meal-gap/overall-executive-summary)
+- [County data request](https://www.feedingamerica.org/publications/map-meal-gap-data)
+- [Methodology](https://www.feedingamerica.org/research/map-the-meal-gap/how-we-got-the-map-data)
+
+## 3. Existing workflow and systems
+
+Retail donation → handwritten pickup sheet → warehouse weigh/Primarius entry → sorting/tagging → partner offer → staff approval → delivery/pickup → distribution. Some agencies collect directly from stores. Normal portal orders can be placed two weeks ahead and processed 48 hours before delivery. Short-life food cannot always wait. Sorted items retain donation dates, so FIFO can misrank urgency. Staff use their knowledge of agencies and manually offer surplus.
+
+Systems: Primarius (warehouse), MealConnect (retail reporting; MCFB already has a separate project), Raiser's Edge (donors), Link2Feed (client intake/reporting), Airtable (partner reports/calendar), Microsoft Excel and Outlook, Claude (office). MCFB reportedly launched a Vivery-powered public agency map in May 2026; avoid duplicating the directory. Do not assume access to APIs, live capacity, contact permissions or private exports.
+
+- [Official hackathon repo](https://github.com/Houston-Claude-Community/impact-labs-december-2026)
+- [Problem 1: Near-date food](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/1-near-date-food.md)
+- [Official data dictionary](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/data/README.md)
+- [Vivery for food banks](https://www.vivery.org/food-banks/)
+- [Vivery admin guide](https://support.vivery.org/food-bank-admin-guide)
+- [Vivery agency guide](https://vivery.helpjuice.com/en_US/agency-engagement-content/agency-guide-english)
+- [MealConnect](https://www.mealconnect.org/)
+
+## 4. SKU, barcode and camera scanning
+
+Retailer SKU is internal; use (retailer ID, SKU) as composite key. UPC/EAN/GTIN identifies the commercial product, not normally a lot or date. Primarius item_code is an inventory item/category; pallet_id identifies a physical pallet, potentially mixed. Do not equate these IDs.
+
+Future workflow: retailer manifest → retailer SKU catalog (primary) or UPC lookup (secondary) → product name/category/storage → label date and lot confirmation → staff-reviewed handling window → recommendation. Cache reviewed mappings; unknown products require review.
+
+UPC-A/EAN-13 usually do not contain expiry. GS1-128, GS1 DataMatrix and GS1 Digital Link QR can contain dates when encoded. Application identifiers: (01) GTIN; (10) lot; (11) production date; (13) packing date; (15) best-before; (17) expiry. Example (17)261215 = 2026-12-15. Sunrise 2027 is a transition to retail acceptance of 2D codes, not a guarantee dates are encoded.
+
+Camera feature: barcode reader + local OCR + staff confirmation. Preserve raw text, date type, normalized date, source, confidence and review status. Scan representative items only for verified homogeneous lots; mixed pallets need separate review. A photo cannot certify safety or detect a broken cold chain.
+
+Track distinct dates: production, retailer receiving, printed date/type, pickup, warehouse receipt, sorting, scheduled and actual partner delivery, distribution. Retailer receiving dates help estimate age but do not establish expiry or safe handling. Temperature history and condition are separate inputs. Current sample exports lack SKU-level retailer catalog, receiving dates and lot-level temperature history. Do not invent them.
+
+- [Open Food Facts API](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/)
+- [Barcode lookup](https://openfoodfacts.github.io/documentation/docs/Product-Opener/v2/products/get-product-by-code/)
+- [Verified by GS1](https://www.gs1.org/services/verified-by-gs1/)
+- [GTIN](https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-gtin)
+- [GS1 application identifiers](https://ref.gs1.org/ai/)
+- [GS1 2D barcodes](https://www.gs1us.org/upcs-barcodes-prefixes/2d-barcodes)
+
+## 5. Food safety and grace periods
+
+User-supplied [Food-SafetyExpiration-Date-Grace-Periods-with-NDSFunding-1.pdf](https://share.google/ErBccatsTNJOYKZuY). Share link was not directly accessible in earlier research; an official equivalent was located: [MCFB Food Safety/Expiration Date Grace Periods (English)](https://mcfoodbank.org/wp-content/uploads/2023/12/Food-Safety-Expiration-Date-Grace-Periods-English.pdf).
+
+Earlier research summarized the flyer as follows. **Consumer education guidance only, NOT approved internal warehouse rules or a safety certification. Verify against original flyer and obtain MCFB food-safety staff approval before implementing. Do not automatically extend any date or apply these periods to prepared meals.**
+
+| Category | Reported flyer period |
+|---|---|
+| Non-perishable canned food | 5 years |
+| Dried beans/rice/pasta; peanut butter; ramen/soup/broth; bottled water | 2 years |
+| Baking soda; cereals; condiments; frozen products; crackers/nuts/granola bars | 1 year |
+| Other beverages; chips/popcorn/snacks | 6 months |
+| Bread/baked goods; milk | 3 months if frozen |
+| Processed refrigerated food | 1 month; not a blanket prepared-meal rule |
+| Refrigerated dairy | 2 weeks; 3 months if frozen |
+| Medical and baby products | No grace period |
+
+Most U.S. date labels refer to quality, with important exceptions. Best-by, sell-by, use-by, packed-on and discard dates differ. Temperature, condition, recalls and approved handling also matter. Staff retain final food-safety decisions. For today's allocator, use existing est_days_left and est_basis as specified in PLAN; under one day is a staff flag, not automatic allocation. No new shelf-life table in today's engine.
+
+- [USDA food product dating](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating)
+- [FoodKeeper](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app)
+- [Cold storage charts](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
+- [FDA reducing food waste and maintaining food safety](https://www.fda.gov/media/101389/download)
+- [FDA retail donation steps](https://www.fda.gov/food/retail-food-industryregulatory-assistance-training/key-steps-donating-food-retail-food-establishments)
+- [FDA prepared-food date marking](https://www.fda.gov/media/127796/download)
+
+## 6. Delivery updates: proposed baseline and extension
+
+Today's agreed MVP remains ranked near-date offers, flagged exceptions, human approval, usable export and message drafts. Delivery updates are an extension, not a replacement or duplication of Problem 3 ordering or MealConnect.
+
+Proposed event states: donation recorded → pickup completed → inventory/condition reviewed → offer drafted → staff approved → partner accepted/declined/partially accepted → scheduled → in transit → received → distribution confirmed. Include delayed/cancelled/escalated statuses. Timestamp, actor role, record ID, quantity and reason per event. Staff approval, message delivery receipt and partner acceptance are distinct. No response is not acceptance. Driver/warehouse updates can be paper or a screen already used; do not require Claude.
+
+Proposed fields (not asserted to exist in current exports): delivery_id, linked pallet/lot IDs, store_id, partner_id, order_no, pickup/receiving dates, requested and confirmed window, actual arrival, storage category, pounds offered/accepted/received, status, exception reason, source timestamp, approval/audit reference. Unknown fields stay blank. Keep immutable status history, handle partial acceptance, reserve inventory once, and prevent double allocation.
+
+Eligibility: correct storage, capacity, timely non-cancelled distribution, category acceptance, verified handling window, transport, partner availability and staff review. Rank by existing PLAN (earliest distribution, existing orders, same-day acceptance, families served). No invented distances or GPS. Actual capacity must be confirmed. Direct routing and live ETA require approved procedures/data; not in current scope.
+
+### Communications
+
+SMS first, email fallback, per authorized partner preferences. Draft only today; staff send. Include offer ID, food/quantity, storage, proposed window, response deadline and acceptance instructions. Example (synthetic): “MCFB: Offer DL-001, 420 lb fresh produce, proposed delivery 11:30 AM–12:30 PM today. Refrigeration required. Please confirm capacity by 10:30 AM or decline. Staff confirmation required.” Later: confirmation, delays, cancellations and receipt confirmation. No auto-send. Newsletter subscription does not authorize operational messaging.
+
+- [Azure SMS connector](https://learn.microsoft.com/en-us/connectors/azurecommunicationservicessms/)
+- [Azure SMS events](https://learn.microsoft.com/en-us/connectors/acssmsevents/)
+- [Office 365 Outlook connector](https://learn.microsoft.com/en-us/connectors/office365/)
+- [Power Automate approvals](https://learn.microsoft.com/en-us/connectors/approvals/)
+- [Power Platform data loss prevention](https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention)
+
+## 7. Existing data and initial baseline
+
+All challenge datasets are fabricated. Read data/COLUMNS.md and actual CSV headers.
+
+| File | Use |
+|---|---|
+| [p1_inventory_on_hand.csv](../data/p1_inventory_on_hand.csv) | 309 pallets; estimated days left, storage, pounds |
+| [p1_store_pickups_week.csv](../data/p1_store_pickups_week.csv) | 1,242 store/category rows; 70 stores; pickup_date, collected_by, entered_in_primarius_on, days_late |
+| [p1_category_map_ILLUSTRATIVE.csv](../data/p1_category_map_ILLUSTRATIVE.csv) | Illustrative category mapping |
+| [shared_partners.csv](../data/shared_partners.csv) | 95 agencies; storage, same-day availability |
+| [shared_distribution_calendar.csv](../data/shared_distribution_calendar.csv) | 437 distribution events, cancellations |
+| [p3_orders.csv](../data/p3_orders.csv) | 325 orders, requested date, delivery/pickup |
+| [p3_delivery_sheets.csv](../data/p3_delivery_sheets.csv) | 141 historical stops, actual driver working windows, not GPS/arrival telemetry |
+| [p3_partner_calls_ILLUSTRATIVE.csv](../data/p3_partner_calls_ILLUSTRATIVE.csv) | 132 fictional interactions, not actual measured calls |
+
+Initial measurable baseline: logging delay = entry date − pickup date (days_late). Compare median, p90, same-day share, and pounds-weighted delay by collection method/category/store. Exclude zero-pound skipped pickups from main metric, report missing values, and distinguish category rows from unique stops. Compare FEFO vs oldest-first within equivalent items, urgent pounds matched/available, storage mismatches and unresolved pallets. PLAN reports ~21,000 uncommitted pounds on 33 pallets with 1–3 days left at the sample snapshot; verify on the CSVs before demo.
+
+Future metrics require new events: pickup-to-receipt, warehouse dwell, partner response time, actual arrival vs confirmed window, allocation-to-distribution time, discarded pounds/received pounds, utilized pounds/received pounds, successful SKU identification/scans, staff overrides. No measured savings claim until tested. County-level food insecurity estimates could inform staff-approved equity weighting after feasibility/safety gates.
+
+## 8. Sensitive records (separate challenge; research only)
+
+Mailed check processing is a separate Problem 4 concern. Use only fabricated scan fields; no real check images, bank/card details, donor names/contact info, signatures or neighbor records in Claude or public repo. Potential restricted local processing: OCR (Tesseract/PaddleOCR), deterministic ID matching then reviewed fuzzy matching, allowlisted de-identified outputs, manual exception review and Excel export. Random IDs alone do not guarantee anonymity. No automatic Raiser's Edge writes. Microsoft cloud OCR needs separate authorization and privacy review. Never send sensitive inputs to generative AI.
+
+- [Problem 4 sensitive records](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/4-sensitive-records.md)
+- [Microsoft bank check extraction](https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/bank-check?view=doc-intel-3.0.0)
+
+## 9. Roadmap and tests
+
+1. Today: complete existing allocation contract and exports, with reasons, flags, human approval and message drafts. Optional printout. If team approves, basic delivery/offer status and baseline using existing exports or simulated events. Python/pandas/Streamlit only, no new dependencies unless agreed.
+2. Later: approved retailer SKU catalogs, barcode/OCR intake, verified date handling, richer partner matching, approved communications, receipt confirmation, forecasting and transport optimization.
+3. Tests: missing/malformed exports, cancelled distributions, missing dates, at/past estimated date, cold/freezer mismatch, capacity, unknown/no same-day availability, existing open orders, duplicate IDs, partial acceptance, conservation of quantity, approval gates, escalation, usable export, mobile/desktop layout, no personal data or API keys. Use export snapshot date, not arbitrary wall clock. Independent reviewer/subagent checks spec; fix and rerun. Document real vs simulated and preserve decisions before /clear.
+
+## 10. Questions for MCFB staff
+
+- What is ATC and what traceability information can be exported?
+- Can grocery partners provide SKU-level manifests, retailer receipt dates, lot/label dates and expected quantities?
+- Who makes food safety decisions? Is the public grace-period flyer approved for internal use, including prepared meals?
+- How are temperature and packaging condition recorded? Which categories drive waste, and how much?
+- When can food bypass the warehouse, and under what handling/transport procedures?
+- Can partners accept unscheduled or partial loads? How current are capacity and calendar data?
+- Which texting/email tools are approved? Is SMS-first a universal or per-agency preference?
+- Can MCFB export Vivery schedules, route sheets, confirmed arrival and receipt/distribution status?
+- Can drivers use existing devices or paper? Who is the named staff owner (still TODO in README)?
+- How do partners report direct pickups, and how long does logging take?
+
+## 11. Limitations
+
+Prior research could not directly open the Google share link or fully render the 2025 impact report; an official equivalent food-safety flyer was located. Exact local statistics and links should be verified before external publication. Internal applicability of grace periods, SKU catalogs, retailer feeds, private agency data and messaging authorization remain unverified. No measured time savings, tested scanner, actual messaging, software changes or operational approval are claimed by this document. Follow the existing team plan rather than treating this research as an approved scope change.
