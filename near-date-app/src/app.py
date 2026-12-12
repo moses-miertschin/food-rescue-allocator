@@ -89,6 +89,7 @@ class State:
         self.sends = {}  # "day|lot_id" -> list of {how, at, partners, text}
         self.added = []  # lots staff added or moved from a donor post: saver lot fields
         self.donations = []  # donor posts from /donate: {id, day, status, photos, ...form}
+        self.checked_out = {}  # "day|pallet_id" -> partner_id, from Partner accepted on a draft: counts as food saved
         self.optouts = []  # opt-out requests from the claim page: {...form, partner_id} (staff match the agency)
         self.base_url = os.environ.get("BASE_URL") or f"http://localhost:{PORT}"
         # donor photos sit next to the replies file (a throwaway folder in tests)
@@ -101,6 +102,7 @@ class State:
             self.sends = saved.get("sends", {})
             self.added, self.donations = saved.get("added", []), saved.get("donations", [])
             self.optouts = saved.get("optouts", [])
+            self.checked_out = saved.get("checked_out", {})
         self.load()
 
     @property
@@ -124,6 +126,7 @@ class State:
             self.claims = {k: v for k, v in self.claims.items() if not k.startswith(f"{self.day}|")}
             self.sends = {k: v for k, v in self.sends.items() if not k.startswith(f"{self.day}|")}
             self.added = [l for l in self.added if l["date"] != self.day]
+            self.checked_out = {k: v for k, v in self.checked_out.items() if not k.startswith(f"{self.day}|")}
             self.donations = [d for d in self.donations if d["day"] != self.day]
             self.optouts = []
             self.save_replies()
@@ -154,7 +157,8 @@ class State:
         fd, tmp = tempfile.mkstemp(dir=folder, suffix=".tmp")
         with os.fdopen(fd, "w") as f:
             json.dump({"offers": self.offers, "answers": self.answers, "claims": self.claims, "sends": self.sends,
-                       "added": self.added, "donations": self.donations, "optouts": self.optouts}, f, indent=1)
+                       "added": self.added, "donations": self.donations, "optouts": self.optouts,
+                       "checked_out": self.checked_out}, f, indent=1)
         os.replace(tmp, self.replies_path)
 
     def register_offer(self, partner_id, pallets):
@@ -518,6 +522,7 @@ def api_list(state, body, req):
     lst = state.listing()
     with state.lock:
         offers, answers = dict(state.offers), dict(state.answers)
+        out = {k.split("|", 1)[1]: v for k, v in state.checked_out.items() if k.startswith(f"{state.day}|")}
     no, yes, offered = {}, {}, set()
     for oid, o in offers.items():
         if o["day"] != state.day:
@@ -531,15 +536,17 @@ def api_list(state, body, req):
     for p in lst["move"]:
         pid = p["pallet_id"]
         p["said_no"], p["said_yes"] = sorted(no.get(pid, [])), yes.get(pid, "")
+        p["checked_out"] = out.get(pid, "")
         # Staff still approve: this only names who to offer next, nothing is sent.
         p["offer_next"] = next((m["partner_id"] for m in p["matches"] if m["partner_id"] not in no.get(pid, [])), "") \
             if pid in no and pid not in yes else ""
     lbs = {p["pallet_id"]: p["free_lbs"] for p in lst["move"]}
-    lst["tally"] = {"offered_lbs": sum(lbs.get(i, 0) for i in offered), "yes_lbs": sum(lbs.get(i, 0) for i in yes)}
-    # KPIs: saved = partner said yes (morning list) + Same Day Saver claimed; dumpster % = today's at-risk pounds
+    lst["tally"] = {"offered_lbs": sum(lbs.get(i, 0) for i in offered), "yes_lbs": sum(lbs.get(i, 0) for i in yes),
+                    "claimed_lbs": sum(lbs.get(i, 0) for i in set(yes) | set(out))}  # said yes or Partner accepted
+    # KPIs: saved = pallets a partner said yes to or staff checked out (each pallet once) + Same Day Saver claimed; dumpster % = today's at-risk pounds
     # with no taker yet. Past-date pallets are left out: staff make that food safety call.
     lots = state.saver_lots()
-    saved = lst["tally"]["yes_lbs"] + sum(int(l["lbs"]) for l in lots if l["claim"])
+    saved = sum(lbs.get(i, 0) for i in set(yes) | set(out)) + sum(int(l["lbs"]) for l in lots if l["claim"])
     at_risk = sum(lbs.values()) + sum(int(l["lbs"]) for l in lots)
     lst["kpi"] = {"saved_lbs": saved, "at_risk_lbs": at_risk,
                   "dumpster_pct": round(100 * (at_risk - saved) / at_risk, 1) if at_risk else 0}
@@ -619,6 +626,18 @@ def api_drafts(state, body, req):
     return 200, {"drafts": drafts, "warnings": warnings}
 
 
+def api_accept(state, body, req):
+    """Staff press Partner accepted on a draft: its pallets are checked out to that partner (Restart Demo undoes it)."""
+    oid = str(body.get("offer_id", ""))
+    with state.lock:
+        o = state.offers.get(oid)
+        if not o or o["day"] != state.day:
+            return 404, {"error": "Sorry, we do not know that offer. Draft it again."}
+        state.checked_out.update({f"{state.day}|{pid}": o["partner_id"] for pid in o["pallets"]})
+        state.save_replies()
+    return 200, {"ok": True}
+
+
 def page_sheet(state, body, req):
     """One printed page for the warehouse lead (no Claude, no screen): what to pull, what not to ship, oldest-first traps."""
     lst, esc = state.listing(), html.escape
@@ -677,6 +696,7 @@ ROUTES = {
     ("GET", "/api/list"): api_list,
     ("POST", "/api/reset"): api_reset,
     ("POST", "/api/drafts"): api_drafts,
+    ("POST", "/api/accept"): api_accept,
     ("GET", "/sheet"): page_sheet,
     ("GET", "/list.csv"): page_csv,
     ("GET", "/reply"): page_reply,

@@ -10,6 +10,14 @@ class MorningList(unittest.TestCase):
         out = nearfood.morning_list(d, DAY)
         self.assertEqual([p["pallet_id"] for p in out["move"]], ["C", "B", "A"])
 
+    def test_ready_made_goes_first_within_the_same_day(self):
+        d = data([pallet("BREAD", days="1", lbs="900"), pallet("SAND", days="1", lbs="100", category="Deli / prepared"),
+                  pallet("TODAY", days="0", lbs="50")])
+        out = nearfood.morning_list(d, DAY)["move"]
+        self.assertEqual([p["pallet_id"] for p in out], ["TODAY", "SAND", "BREAD"])
+        self.assertIn("ready-made food, about 48 hours: move first", out[1]["reasons"])
+        self.assertNotIn("ready-made food, about 48 hours: move first", out[2]["reasons"])
+
     def test_past_date_goes_to_staff_check_and_non_food_is_skipped(self):
         d = data([pallet("OLD", days="-2"), pallet("NF", days="", basis="n/a"), pallet("OK", days="0")])
         out = nearfood.morning_list(d, DAY)

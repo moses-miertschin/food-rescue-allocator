@@ -9,11 +9,12 @@ HANDOUT_DAYS = 2  # a partner counts if it hands out food today or in the next 2
 LBS_PER_HOUSEHOLD_CAP = 60  # PLACEHOLDER: not a food bank number; Moses is asking MCFB staff
 WEEK = 6  # "hands out food N times this week" counts today through today + 6
 TOP = 3  # partners suggested per pallet
+READY_MADE = "Deli / prepared"  # staff: a ready-made sandwich has about 48 hours, so it goes before bread on the same day
 SAME_DAY = {"yes": (0, "said yes to same-day offers"), "call first": (1, "asks for a call first"),
             "": (2, "same-day answer not known yet")}
 
 FILES = {
-    "pallets": ("p1_inventory_on_hand.csv", ["pallet_id", "item_code", "item_description", "storage", "received_date",
+    "pallets": ("p1_inventory_on_hand.csv", ["pallet_id", "item_code", "item_description", "category", "storage", "received_date",
                 "donation_date_on_record", "sorted_on", "date_on_label", "est_days_left", "est_basis",
                 "cases_on_hand", "lbs", "location", "posted_to_portal", "cases_on_open_orders"]),
     "partners": ("shared_partners.csv", ["partner_id", "type", "gets_food_by", "has_cooler", "has_freezer",
@@ -163,6 +164,8 @@ def _enrich(row):
                if p["free_cases"] < cases else f"all {cases} cases free"]
     if p["posted_to_portal"] != "yes":
         reasons.append("not on the portal, partners cannot see it")
+    if p["category"] == READY_MADE:
+        reasons.append("ready-made food, about 48 hours: move first")
     if p["location"] == "DOCK":
         reasons.append("still on the dock, not put away")
     p["reasons"], p["traps"], p["matches"] = reasons, [], []
@@ -267,7 +270,7 @@ def morning_list(data, day, horizon=HORIZON):
     add_traps(food)
     staff_check = sorted((p for p in food if p["days_left"] < 0), key=lambda p: (p["days_left"], p["pallet_id"]))
     move = sorted((p for p in food if 0 <= p["days_left"] <= horizon),
-                  key=lambda p: (p["days_left"], -p["free_lbs"], p["pallet_id"]))
+                  key=lambda p: (p["days_left"], p["category"] != READY_MADE, -p["free_lbs"], p["pallet_id"]))
     load, given = {}, {}
     for p in move:
         if not p["free_cases"]:

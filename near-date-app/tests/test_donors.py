@@ -1,5 +1,6 @@
 """Same Day Saver additions: labels, opt-out from the claim page, staff-added food, donor posts with photos."""
 import base64, os, sys, tempfile, unittest
+from unittest import mock
 from helpers import DAY, DATA, partner, dist, data
 import app
 import nearfood
@@ -116,3 +117,24 @@ class Comment(unittest.TestCase):
         lot = app.handle(s, "GET", "/api/saver", {})[1]["lots"][0]
         app.handle(s, "POST", "/api/claim", dict(FORM, c=lot["code"], comment="  Back door,\n ring bell "))
         self.assertEqual(app.handle(s, "GET", "/api/saver", {})[1]["lots"][0]["claim"]["comment"], "Back door, ring bell")
+
+
+class Checkout(unittest.TestCase):
+    def test_partner_accepted_counts_as_saved_once_and_resets(self):
+        s = app.State(DATA, DAY, replies_path=os.path.join(tempfile.mkdtemp(), "r.json"))
+        lst = app.handle(s, "GET", "/api/list", {})[1]
+        p = next(p for p in lst["move"] if p["matches"])
+        ap = [{"pallet_id": p["pallet_id"], "partner_id": p["matches"][0]["partner_id"]}]
+        no_claude = mock.patch.object(app, "draft_one", lambda g, day, state=None: {"partner_id": g["partner_id"]})
+        no_claude.start(); self.addCleanup(no_claude.stop)
+        app.handle(s, "POST", "/api/drafts", {"approvals": ap})
+        self.assertEqual(app.handle(s, "GET", "/api/list", {})[1]["kpi"]["saved_lbs"], 0)  # plain draft: not saved
+        self.assertEqual(app.handle(s, "POST", "/api/accept", {"offer_id": "nope"})[0], 404)
+        oid = s.register_offer(ap[0]["partner_id"], [p["pallet_id"]])
+        self.assertEqual(app.handle(s, "POST", "/api/accept", {"offer_id": oid})[0], 200)
+        after = app.handle(s, "GET", "/api/list", {})[1]
+        self.assertEqual(after["kpi"]["saved_lbs"], p["free_lbs"])
+        self.assertEqual(after["tally"]["claimed_lbs"], p["free_lbs"])
+        self.assertEqual(next(x for x in after["move"] if x["pallet_id"] == p["pallet_id"])["checked_out"], ap[0]["partner_id"])
+        app.handle(s, "POST", "/api/reset", {})
+        self.assertEqual(app.handle(s, "GET", "/api/list", {})[1]["kpi"]["saved_lbs"], 0)

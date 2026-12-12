@@ -76,6 +76,14 @@
   dialog::backdrop { background: rgba(0,0,0,.3); }
   #sendList label { display: block; margin: 3px 0; font-size: 15px; }
   .claimed { background: #E3EEDC; padding: 8px 12px; border-radius: 8px; }
+  /* morning list color code: left edge = days left, green row = a partner has it */
+  #move tr.d0 td:first-child { border-left: 8px solid #C0392B; } #move tr.d1 td:first-child { border-left: 8px solid #E67E22; }
+  #move tr.d2 td:first-child { border-left: 8px solid #F1C40F; } #move tr.d3 td:first-child { border-left: 8px solid #7F8C8D; }
+  #move tr.taken td { background: #E3EEDC; }
+  #move.hide-out tr.out { display: none; }
+  #kpi { gap: 10px; } #kpi > div { flex: 1 1 150px; padding: 8px 12px; font-size: 14px; }
+  .pie { float: right; width: 40px; height: 40px; margin: 2px 0 0 12px; border-radius: 50%; background: conic-gradient(var(--c) var(--p), var(--g300) 0); }
+  .key span { display: inline-block; padding: 2px 10px; margin: 2px 6px 2px 0; border-radius: 6px; border-left: 8px solid; background: var(--paper); font-size: 14px; }
   .tag { display: inline-block; background: var(--oat); color: var(--slate); border-radius: 999px; padding: 0 8px; font-size: 12px; margin: 0 2px; white-space: nowrap; }
   .tag.out { background: #F6DED4; }
   .count { display: inline-block; min-width: 1.4em; background: var(--clay-d); color: #fff; border-radius: 999px; font-size: 13px; padding: 0 6px; margin-left: 4px; }
@@ -88,8 +96,26 @@
 </head>
 <body>
 <button class="restart" onclick="resetAll()">Restart Demo</button>
-<details class="version"><summary>Version 12/12/2026 2:30 PM</summary>
+<details class="version"><summary>Version 12/12/2026 3:05 PM</summary>
   <div class="log">
+    <b>12/12/2026 3:05 PM</b>
+    <ul><li>Removed the explaining paragraphs and the date banner from the staff page. Labels, buttons and messages stay.</li></ul>
+    <b>12/12/2026 3:00 PM</b>
+    <ul><li>Offered / said yes is now Claimed / offered: claimed counts a partner's YES or Partner accepted, with a mini pie of the claimed share.</li></ul>
+    <b>12/12/2026 2:55 PM</b>
+    <ul><li>All the number boxes now sit in one row at the top. Mini pie charts on Dumpster (at risk) % (share with no taker yet) and Offered / said yes (share accepted).</li></ul>
+    <b>12/12/2026 2:50 PM</b>
+    <ul><li>Cart button is now Draft Message: it drafts the offers and scrolls down to them. Nothing is checked out yet.</li>
+      <li>Each draft has a Partner accepted button next to Copy. Pressing it checks the pallets out to that partner and counts them in Food saved today.</li>
+      <li>Drafting no longer counts as a partner YES.</li></ul>
+    <b>12/12/2026 2:45 PM</b>
+    <ul><li>Checked-out pallets leave the Must move list. Tick "Show checked-out pallets" to see them again.</li></ul>
+    <b>12/12/2026 2:40 PM</b>
+    <ul><li>Morning list color code: a colored left edge shows days left (red today, orange 1 day, yellow 2, gray 3), and the row turns green once a partner said yes or it is checked out. Key above the list.</li>
+      <li>Ready-made food (deli, prepared) goes first within the same day, with a Ready-made tag and the reason "about 48 hours: move first".</li>
+      <li>Demo: every drafted offer counts as a partner YES.</li></ul>
+    <b>12/12/2026 2:35 PM</b>
+    <ul><li>Cart Check out: drafts the offers and checks the pallets out to their partners. They show "Checked out to" on the list and count in Food saved today (each pallet once, even if the partner also says yes). Restart Demo clears it.</li></ul>
     <b>12/12/2026 2:30 PM</b>
     <ul><li>Claim page: filled in with made-up demo details (Burgers R US, Moses) and a Comments box (optional, starts empty). Staff see the comment under the claim.</li></ul>
     <b>12/12/2026 2:25 PM</b>
@@ -135,15 +161,12 @@
   </div>
 </details>
 <h1>Near-date food: morning list</h1>
-<div class="sub">Sample data from the food bank (all invented). Primarius pallet export from 6:30 AM, <span id="day"></span>. Nothing here is sent to partners or written into Primarius.</div>
-<div class="banner" id="banner" style="padding:8px 16px"></div>
 <div id="error"></div>
 <div class="totals" id="kpi"></div>
 <div class="tabs"><button id="tabBtnMorning" class="on" onclick="tab('Morning')">Morning list</button>
 <button id="tabBtnSaver" onclick="tab('Saver')">Same Day Saver <span class="count zero pendingCount" title="Donor offers waiting">0</span></button></div>
 <div id="tabSaver" hidden>
 <h2>Same Day Saver: prepared food that goes out today</h2>
-<p class="sub">Salads, sandwiches and lunch boxes from stores. They skip the warehouse: our driver picks them up at the store and drives them straight to the partner who claims them. Send each item's text to the partners listed (hover an ID to see why). The first partner to claim gets it and tells us where to deliver.</p>
 <div class="tabs"><button id="subBtnItems" class="on" onclick="sub('Items')">Food to send out</button>
 <button id="subBtnDonors" onclick="sub('Donors')">Donor offers <span class="count zero pendingCount">0</span></button>
 <button onclick="openAdd()">+ Add new food to send out</button>
@@ -151,7 +174,7 @@
 <div id="subItems"><div id="saver"></div><div id="optouts"></div></div>
 <div id="subDonors" hidden><p>Donor page: <a id="donateUrl" target="_blank"></a> <button onclick="navigator.clipboard.writeText($('donateUrl').href)">Copy</button>
 <a href="/donor-flyer.pdf" target="_blank"><button>Donor flyer (PDF with QR code)</button></a></p>
-<p class="sub">Food that donors posted on the donor page. Check it, call the donor if needed, then move it to Same Day Saver to text it to partners.</p><div id="donors"></div></div>
+<div id="donors"></div></div>
 <dialog id="addDlg">
   <h3>Add new food to send out today</h3>
   <form id="addForm" onsubmit="event.preventDefault(); doAdd()">
@@ -169,23 +192,19 @@
 </dialog>
 <dialog id="sendDlg">
   <h3 id="sendTitle"></h3>
-  <p class="sub" style="font-size:14px">Every partner who can take it is ticked to start. You choose who gets it: untick anyone you want to leave out. Partners who opted out are not listed.</p>
   <label><input type="checkbox" id="sendAll" checked onchange="$('sendErr').textContent = ''; document.querySelectorAll('#sendList input').forEach(b => b.checked = this.checked)"> <b>Check all</b></label>
   <div id="sendList" class="scroll" style="max-height:220px;padding:6px 10px;margin:6px 0"></div>
   <label>Message<br><textarea id="sendText" class="draft" rows="6"></textarea></label>
   <p id="sendErr" class="flag"></p>
   <p><button id="sendGo" onclick="doSend()" style="font-weight:bold">Send</button> <button onclick="$('sendDlg').close()">Cancel</button></p>
-  <p class="sub">Sample data: the send is logged on this page. No real text or email goes out.</p>
 </dialog>
 </div>
 <dialog id="profDlg">
   <h3 id="profTitle"></h3>
   <table id="profBody"></table>
-  <p class="sub">Sample data. Facility, delivery days and hours, most pounds per delivery and how to reach them are invented by the team, not from the food bank.</p>
   <p><button onclick="$('profDlg').close()">Close</button></p>
 </dialog>
 <div id="tabMorning">
-<div class="totals" id="totals"></div>
 <p><a href="/sheet" target="_blank"><button>Warehouse sheet (print)</button></a>
 <a href="/list.csv"><button>Download list (CSV)</button></a>
 <button onclick="refresh()">Refresh partner answers</button></p>
@@ -194,8 +213,9 @@
 <table id="check"></table></details>
 
 <h2>Must move in the next 3 days, soonest first</h2>
-<p class="sub">Tick one partner per pallet, or leave it on "Not yet". You decide where it goes.</p>
-<table id="move"></table>
+<p class="key"><span style="border-color:#C0392B">Use today</span><span style="border-color:#E67E22">1 day left</span><span style="border-color:#F1C40F">2 days left</span><span style="border-color:#7F8C8D">3 days left</span><span style="border-color:#788C5D;background:#E3EEDC">A partner said yes or it is checked out</span><span style="border-color:var(--oat)">Ready-made</span> goes first on its day</p>
+<p><label><input type="checkbox" id="showOut" onchange="$('move').classList.toggle('hide-out', !this.checked)"> Show checked-out pallets (<span id="outCount">0</span>)</label></p>
+<table id="move" class="hide-out"></table>
 <p><button onclick="draft()" style="font-weight:bold">Draft offers for ticked partners</button> <span id="drafting"></span></p>
 <div id="warnings"></div>
 <div id="drafts"></div>
@@ -235,24 +255,25 @@ function profile(pid) {
 function show(t) {
   const sel = {};
   document.querySelectorAll("#move input[type=radio]:checked").forEach(r => { if (r.value) sel[r.name] = r.value; });
-  if (t.error) { ["check", "move", "totals"].forEach(id => $(id).innerHTML = ""); return; }
+  if (t.error) { ["check", "move", "kpi"].forEach(id => $(id).innerHTML = ""); return; }
   profiles = t.profiles || {}; appDay = t.day;
-  $("day").textContent = t.day_label;
-  $("banner").textContent = `Today in this app: ${t.day_label} (set with --today, never read from the clock). Past-date pallets are never offered.`;
   const traps = t.move.concat(t.staff_check).filter(p => p.traps.length).length;
-  $("totals").innerHTML = `<div>Pallets to move<b>${t.move.length}</b>${lb(t.move.reduce((a, p) => a + p.free_lbs, 0))} free</div>
+  // mini pie: the colored slice is part of whole
+  const pie = (part, whole, color, label) => `<span class="pie" role="img" aria-label="${esc(label)}" title="${esc(label)}" style="--p:${whole ? Math.round(100 * part / whole) : 0}%;--c:${color}"></span>`;
+  $("kpi").innerHTML = `<div>Food saved today<b>${lb(t.kpi.saved_lbs)}</b>checked out, said yes or claimed</div>
+    <div>${pie(t.kpi.at_risk_lbs - t.kpi.saved_lbs, t.kpi.at_risk_lbs, "var(--clay)", t.kpi.dumpster_pct + "% has no taker yet")}Dumpster (at risk) %<b>${t.kpi.dumpster_pct}%</b>of ${lb(t.kpi.at_risk_lbs)} at risk has no taker yet</div>
+    <div>Pallets to move<b>${t.move.length}</b>${lb(t.move.reduce((a, p) => a + p.free_lbs, 0))} free</div>
     <div>Staff check first<b>${t.staff_check.length}</b>past their date</div><div>Date warnings<b>${traps}</b>sorted boxes, oldest first</div>
-    <div>Offered / said yes<b>${t.tally.offered_lbs.toLocaleString()} / ${t.tally.yes_lbs.toLocaleString()}</b>pounds, from partner replies</div>`;
-  $("kpi").innerHTML = `<div>Food saved today<b>${lb(t.kpi.saved_lbs)}</b>partner said yes or claimed it</div>
-    <div>Dumpster %<b>${t.kpi.dumpster_pct}%</b>of ${lb(t.kpi.at_risk_lbs)} at risk has no taker yet</div>`;
+    <div>${pie(t.tally.claimed_lbs, t.tally.offered_lbs, "var(--olive)", "share of offered pounds a partner claimed")}Claimed / offered<b>${t.tally.claimed_lbs.toLocaleString()} / ${t.tally.offered_lbs.toLocaleString()}</b>pounds: partner said yes or accepted</div>`;
   $("checkCount").textContent = t.staff_check.length;
   $("check").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why</th></tr>" +
     t.staff_check.map(p => `<tr><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}</td><td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td></tr>`).join("");
   $("move").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why it must move</th><th>Who could take it</th></tr>" +
-    t.move.map(p => `<tr class="${p.days_left <= 1 ? "urgent" + p.days_left : ""}"><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}<br><small>${p.free_cases} cases, ${lb(p.free_lbs)} free</small></td>
+    t.move.map(p => `<tr class="${p.days_left <= 1 ? "urgent" + p.days_left : ""} d${p.days_left}${p.said_yes || p.checked_out ? " taken" : ""}${p.checked_out ? " out" : ""}"><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}${p.category === "Deli / prepared" ? ' <span class="tag">Ready-made</span>' : ""}<br><small>${p.free_cases} cases, ${lb(p.free_lbs)} free</small></td>
       <td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td><td>
       <label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="" checked> Not yet</label>` +
       (p.said_yes ? `<span class="match"><b>${esc(p.said_yes)} said YES</b></span>` : "") +
+      (p.checked_out ? `<span class="match claimed"><b>Checked out to ${esc(p.checked_out)}</b></span>` : "") +
       (p.said_no.length ? `<span class="match flag">Said no: ${esc(p.said_no.join(", "))}. ${p.offer_next ? "Offer to next: " + esc(p.offer_next) : "No other suggested partner left."}</span>` : "") +
       (p.matches.length ? p.matches.map(m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> <b>${esc(m.partner_id)}</b> ${esc(m.type)} <button type="button" onclick="event.preventDefault(); profile('${esc(m.partner_id)}')">Profile</button>: ${esc(m.reasons.join("; "))}</label>`).join("")
         : `<span class="none">${esc(p.no_match || "No partner found.")}</span>`) + "</td></tr>").join("");
@@ -262,6 +283,7 @@ function show(t) {
     if (r) r.checked = true;
   });
   pallets = Object.fromEntries(t.move.map(p => [p.pallet_id, p]));
+  $("outCount").textContent = t.move.filter(p => p.checked_out).length;
   cart();
 }
 // Floating cart: what is ticked so far, by partner. Reads the radios on screen, nothing is saved or sent.
@@ -281,7 +303,7 @@ function cart() {
       return `<div><b>${esc(i)}</b>: ${by[i].length} pallet${by[i].length === 1 ? "" : "s"}, ${sum(by[i], "free_cases")} cases, ${lb(lbs)}` +
         (max && lbs > max ? `<br><span class="flag">More than its most per delivery (${lb(max)})</span>` : "") +
         `<ul>${by[i].map(p => `<li>${esc(p.pallet_id)} ${esc(p.item_description)}</li>`).join("")}</ul></div>`;
-    }).join("") + '<button onclick="draft()" style="font-weight:bold">Check out: draft offers</button>';
+    }).join("") + '<button onclick="draft()" style="font-weight:bold">Draft Message</button>';
 }
 document.addEventListener("change", e => { if (e.target.closest("#move")) cart(); });
 
@@ -381,7 +403,7 @@ async function saver() {
     : "<p>No donor offers yet today.</p>";
   const opt = (o, i) => `<select onchange="matchOptout(${i}, this.value)"><option value="">Not matched yet</option>` +
     t.all_partners.map(a => `<option value="${esc(a.partner_id)}"${o.partner_id === a.partner_id ? " selected" : ""}>${esc(a.partner_id)} ${esc(a.type)}, ${esc(a.town)}</option>`).join("") + "</select>";
-  $("optouts").innerHTML = t.optouts.length ? "<h3>Asked to stop getting Same Day Saver offers</h3><p class=\"sub\">Match each one to our partner. Matched partners get the same-day-optout label and are left out of every list above.</p><table><tr><th>Agency they typed</th><th>Contact</th><th>Our partner</th></tr>" +
+  $("optouts").innerHTML = t.optouts.length ? "<h3>Asked to stop getting Same Day Saver offers</h3><table><tr><th>Agency they typed</th><th>Contact</th><th>Our partner</th></tr>" +
     t.optouts.map((o, i) => `<tr><td>${esc(o.agency)}</td><td>${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.email)}</td><td>${opt(o, i)} ${o.partner_id ? tags(["same-day-optout"]) : ""}</td></tr>`).join("") + "</table>" : "";
 }
 
@@ -392,6 +414,7 @@ async function draft() {
   if (!approvals.length) { $("drafts").innerHTML = '<p class="flag">Tick a partner on at least one pallet first.</p>'; return; }
   $("drafting").textContent = "Claude is writing the offers (a few seconds per partner)...";
   $("drafts").innerHTML = ""; $("warnings").innerHTML = "";
+  $("drafting").scrollIntoView({behavior: "smooth", block: "center"});
   const r = await api("/api/drafts", {approvals});
   $("drafting").textContent = "";
   if (r.error) return;
@@ -399,8 +422,18 @@ async function draft() {
   $("drafts").innerHTML = "<h2>Offer drafts: read, edit, then send from your own email or phone</h2>" + r.drafts.map((d, i) => `<details open><summary><b>${esc(d.partner_id)}</b>, ${esc(d.kind)}, ${d.pallets.length} pallet(s)
       <small>${d.source === "claude" ? "Written by Claude from the list" : "Standard wording" + (d.note ? " (" + esc(d.note) + ")" : "")}</small></summary>
       <textarea class="draft" id="d${i}" rows="${Math.min(16, d.text.split("\n").length + 2)}">${esc(d.text)}</textarea>
-      <button onclick="navigator.clipboard.writeText($('d${i}').value)">Copy</button></details>`).join("") +
+      <button onclick="navigator.clipboard.writeText($('d${i}').value)">Copy</button>
+      <button onclick="accept(this, '${esc(d.offer_id)}')" style="font-weight:bold">Partner accepted</button></details>`).join("") +
     '<p><a href="/sheet" target="_blank"><button style="font-weight:bold">Warehouse sheet for these pallets (print)</button></a></p>';
+  $("drafts").scrollIntoView({behavior: "smooth"});
+}
+
+// Staff press this once the partner says yes: the pallets are checked out to them and count in Food saved today.
+async function accept(btn, offerId) {
+  const r = await api("/api/accept", {offer_id: offerId});
+  if (r.error) return;
+  btn.outerHTML = '<span class="match claimed"><b>Accepted. Checked out.</b></span>';
+  refresh();
 }
 
 async function resetAll() { show(await api("/api/reset", {})); ["drafts", "warnings"].forEach(id => $(id).innerHTML = ""); if (!$("tabSaver").hidden) saver(); }
