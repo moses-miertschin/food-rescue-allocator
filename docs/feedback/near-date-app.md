@@ -29,6 +29,8 @@ The team still has to confirm this choice. Until then, change only files inside 
 - [ ] Add one line: drafts use `claude -p` with the Claude login of whoever runs the app; without it, the template is used.
 - **Done when:** a teammate on Windows can follow the README from a fresh clone and see the page.
 
+> **12:55 — John, your commit 4851d82 added `LBS_PER_HOUSEHOLD_CAP = 60` as a hard rule (`nearfood.py:9`, `:161`). That followed the earlier version of this file; staff have since told us MCFB has no per-household number. Turn it into the warning-only rule in 2b below: keep the ranking change if you like, but say in the reason that it's our placeholder, and don't present it as an MCFB rule.** Your one-tap Yes/No reply links are great. They're the "flash sale" claim flow staff described, so make them a demo moment.
+
 ### 2. Apply what MCFB staff told us (45 min) — see `docs/STAFF-INTERVIEW.md` on `main`
 Updated ~12:15 after talking to food bank staff. **There's no pounds-per-household number to cap with** (each agency knows its own traffic), so don't add the 60 lb cap from the earlier version of this file. Do these instead:
 
