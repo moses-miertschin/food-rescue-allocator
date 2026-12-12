@@ -224,3 +224,9 @@ __marimo__/
 
 # Claude Code: personal settings, not shared
 .claude/settings.local.json
+
+# Team setup: personal files, keys, scratch work
+CLAUDE.local.md
+*.key
+node_modules/
+/scratch/
