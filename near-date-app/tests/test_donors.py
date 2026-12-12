@@ -50,6 +50,11 @@ class Flow(unittest.TestCase):
         self.assertIn("1 Sample Cafe, Conroe", new["text"])
         self.assertTrue(new["partners"])
 
+    def test_donate_page_starts_best_by_at_today(self):
+        page = app.handle(self.s, "GET", "/donate", {})[1]
+        self.assertIn(f"f.use_by.value='{self.s.day}'", page)
+        self.assertIn("Ready for pickup by", page)
+
     def test_donor_post_counts_as_pending_until_moved(self):
         self.assertEqual(app.handle(self.s, "POST", "/api/donate", dict(DONOR, photos=["data:image/png;base64,AAAA"]))[0], 400)
         self.assertEqual(app.handle(self.s, "POST", "/api/donate", dict(DONOR, email="nope"))[0], 400)

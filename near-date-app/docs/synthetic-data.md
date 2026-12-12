@@ -13,10 +13,10 @@ Everything below was added by our team. All of it is invented. None of it is a f
 
 | File | What it holds | How it was made |
 |---|---|---|
-| `sample-data/partner_profiles.csv` | One row per partner (95): facility, days and hours it takes deliveries, most pounds per delivery, how to reach it (text, email, phone) | A simple rule from the partner list: delivery days = hand-out days plus the day before; most pounds ≈ 600 lb per pallet of storage room |
+| `sample-data/partner_profiles.csv` | One row per partner (95): facility, days and hours it takes deliveries, most pounds per delivery, how to reach it (text, email, phone), and contact details: phone, address, email, website | A simple rule from the partner list: delivery days = hand-out days plus the day before; most pounds ≈ 600 lb per pallet of storage room. Contacts added 12/12/2026 by script: phone (936) 555-01NN (555-0100 to 0199 are reserved fake numbers), address = invented street (Sample St, Example Ave, ...) with the partner's town and ZIP from the official partner list, email partnerNNN@example.org, website https://partnerNNN.example.org (example.org is reserved, never a real site) |
 | `sample-data/same_day_saver.csv` | 3 prepared-food lots for Fri 12/11/2026: SD-01 salads and wraps (60 lb), SD-02 sandwiches (55 lb), SD-03 lunch boxes (70 lb), with ready time and use-by date | Hand-written. Store IDs and ZIP codes match the official store pickup log (`p1_store_pickups_week.csv`) |
 
-Shown on the site as: the Profile window, the cart's "over its most food per delivery" flag, and the whole Same Day Saver tab.
+Shown on the site as: the partner profile window (click a partner's name), the cart's "over its most food per delivery" flag, and the whole Same Day Saver tab.
 
 ## 2. Values written into the code
 

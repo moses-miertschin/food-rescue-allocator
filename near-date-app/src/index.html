@@ -23,6 +23,8 @@
   .scroll { max-height: 420px; overflow: auto; border: 1px solid #ddd; }
   ul.why { margin: 2px 0; padding-left: 18px; font-size: 15px; }
   .match { display: block; font-size: 15px; margin: 3px 0; }
+  .pfilter { display: block; width: 100%; box-sizing: border-box; margin: 4px 0; padding: 6px 8px; font: inherit; font-size: 14px; }
+  .topn { display: block; color: #6b6b6b; cursor: help; } details.more summary { cursor: pointer; font-size: 14px; margin: 4px 0; }
   .none { color: #777; font-size: 15px; }
   textarea.draft { width: 100%; font-size: 15px; }
   td:nth-child(4) { white-space: nowrap; }
@@ -104,8 +106,23 @@
 <body>
 <button class="restart" onclick="resetAll()">Restart Demo</button>
 <a href="https://github.com/moses-miertschin/food-rescue-allocator" target="_blank" rel="noopener"><button class="repo">Get Repo</button></a>
-<details class="version"><summary>Version 12/12/2026 3:40 PM</summary>
+<details class="version"><summary>Version 12/12/2026 4:15 PM</summary>
   <div class="log">
+    <b>12/12/2026 4:15 PM</b>
+    <ul><li>Morning list: a checked-out pallet, or one a partner said yes to, has a "Put back on the list" button. It undoes the check-out and the offer for that pallet only, so it can be offered again.</li></ul>
+    <b>12/12/2026 4:10 PM</b>
+    <ul><li>Morning list: the partner in "Checked out to" and "said YES" is a link to its profile.</li></ul>
+    <b>12/12/2026 4:05 PM</b>
+    <ul><li>Search box in "Show all N partners" on the Morning list and in the Same Day Saver Text / Email window: type an ID, type or a word from the reasons (for example "cooler") to narrow the list. Ticks stay as they are.</li></ul>
+    <b>12/12/2026 4:00 PM</b>
+    <ul><li>Partner profile shows phone, address, email and website. All invented sample contacts (555 phone numbers, example.org).</li></ul>
+    <b>12/12/2026 3:55 PM</b>
+    <ul><li>Morning list: each pallet still shows the top 3 partners, with "Top 3 of N" (hover for why). "Show all N partners" opens everyone who qualifies, ranked the same way, and any of them can be ticked.</li></ul>
+    <b>12/12/2026 3:50 PM</b>
+    <ul><li>Give food today page: pickup time starts at the time now and Best by starts at today; the donor can change both. "Ready for pickup at" is now "Ready for pickup by".</li></ul>
+    <b>12/12/2026 3:45 PM</b>
+    <ul><li>Cart has a Clear cart button: every pallet goes back to "Not yet". Checked-out pallets and partner answers stay.</li>
+      <li>No more Profile button: click a partner's name (for example "P-016 Church pantry") to see its profile, on the Morning list and on Same Day Saver.</li></ul>
     <b>12/12/2026 3:40 PM</b>
     <ul><li>Same Day Saver: the tick box is now "Show only claimed food". Ticked, the list shows just claimed food; unticked, it hides it.</li></ul>
     <b>12/12/2026 3:35 PM</b>
@@ -205,7 +222,7 @@
     <label>About how many pounds<br><input name="lbs" type="number" min="1" required></label><br>
     <label>Pickup address<br><input name="where" required style="width:100%"></label><br>
     <label>Pickup ZIP code<br><input name="zip" required pattern="[0-9]{5}"></label><br>
-    <label>Ready for pickup at<br><input name="ready_at" type="time" required></label><br>
+    <label>Ready for pickup by<br><input name="ready_at" type="time" required></label><br>
     <label>Best by<br><input name="use_by" type="date" required></label><br>
     <label><input type="checkbox" id="addCold" checked> Needs refrigeration (only partners with a cooler are listed)</label>
     <p id="addErr" class="flag"></p>
@@ -215,6 +232,7 @@
 <dialog id="sendDlg">
   <h3 id="sendTitle"></h3>
   <label><input type="checkbox" id="sendAll" checked onchange="$('sendErr').textContent = ''; document.querySelectorAll('#sendList input').forEach(b => b.checked = this.checked)"> <b>Check all</b></label>
+  <input type="search" id="sendFilter" class="pfilter" placeholder="Search: ID, type, label..." oninput="filt(this, $('sendList'))">
   <div id="sendList" class="scroll" style="max-height:220px;padding:6px 10px;margin:6px 0"></div>
   <label>Message<br><textarea id="sendText" class="draft" rows="6"></textarea></label>
   <p id="sendErr" class="flag"></p>
@@ -235,7 +253,7 @@
 <table id="check"></table></details>
 
 <h2>Must move in the next 3 days, soonest first</h2>
-<p class="key"><span style="border-color:#C0392B">Use today</span><span style="border-color:#E67E22">1 day left</span><span style="border-color:#F1C40F">2 days left</span><span style="border-color:#7F8C8D">3 days left</span><span style="border-color:#788C5D;background:#E3EEDC">A partner said yes or it is checked out</span><span style="border-color:var(--oat)">Ready-made</span> goes first on its day</p>
+<p class="key"><span style="border-color:#C0392B">Use today</span><span style="border-color:#E67E22">1 day left</span><span style="border-color:#F1C40F">2 days left</span><span style="border-color:#7F8C8D">3 days left</span><span style="border-color:#788C5D;background:#E3EEDC">A partner said yes</span><span style="border-color:var(--oat)">Ready-made</span> goes first on its day</p>
 <p><label><input type="checkbox" id="showOut" onchange="$('move').classList.toggle('hide-out', !this.checked); $('move').classList.toggle('only-out', this.checked)"> Show only checked-out pallets (<span id="outCount">0</span>)</label></p>
 <table id="move" class="hide-out"></table>
 <p><button onclick="draft()" style="font-weight:bold">Draft offers for ticked partners</button> <span id="drafting"></span></p>
@@ -268,14 +286,26 @@ function profile(pid) {
     ["Takes deliveries", a.receiving_days ? `${a.receiving_days}, ${a.receiving_hours}` : ""],
     ["Most food per delivery", a.max_lbs_per_delivery ? lb(a.max_lbs_per_delivery) : ""],
     ["Cooler / freezer", `${a.has_cooler} / ${a.has_freezer}`], ["Room (pallets)", `cold ${a.cold_storage_pallets}, dry ${a.dry_storage_pallets}`],
-    ["Same-day offers", a.can_take_same_day_offer || "not known yet"], ["Reach them by", a.contact_by]];
+    ["Same-day offers", a.can_take_same_day_offer || "not known yet"], ["Reach them by", a.contact_by],
+    ["Phone", a.phone], ["Address", a.address], ["Email", a.email], ["Website", a.website]];
   $("profTitle").textContent = `Partner profile: ${pid}`;
-  $("profBody").innerHTML = rows.filter(r => r[1] !== undefined && r[1] !== "").map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  const link = {Phone: v => `tel:${v.replace(/[^0-9]/g, "")}`, Email: v => `mailto:${v}`, Website: v => v};  // invented sample contacts
+  $("profBody").innerHTML = rows.filter(r => r[1] !== undefined && r[1] !== "").map(([k, v]) => `<tr><th>${esc(k)}</th><td>${link[k] ? `<a href="${esc(link[k](v))}" target="_blank">${esc(v)}</a>` : esc(v)}</td></tr>`).join("");
   $("profDlg").showModal();
 }
+// partner name that opens its profile; preventDefault so a click inside a label does not tick its box
+const plink = (pid, type, title = "") => `<a href="#" title="${esc(title || "Open profile")}" onclick="event.preventDefault(); profile('${esc(pid)}')"><b>${esc(pid)}</b> ${esc(type || "")}</a>`;
 
+// hide partner rows next to a search box that do not contain every typed word (ID, type, reasons)
+function filt(box, scope = box.parentElement) {
+  const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+  scope.querySelectorAll("label").forEach(l => l.style.display = words.every(w => l.textContent.toLowerCase().includes(w)) ? "" : "none");
+}
+const pick = p => m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> ${plink(m.partner_id, m.type)}: ${esc(m.reasons.join("; "))}</label>`;
 function show(t) {
   const sel = {};
+  const open = [...document.querySelectorAll("#move details.more[open]")].map(d => d.dataset.pid);  // stay open across the 10 s refresh
+  const typed = Object.fromEntries([...document.querySelectorAll("#move details.more")].map(d => [d.dataset.pid, d.querySelector(".pfilter").value]));
   document.querySelectorAll("#move input[type=radio]:checked").forEach(r => { if (r.value) sel[r.name] = r.value; });
   if (t.error) { ["check", "move", "kpi"].forEach(id => $(id).innerHTML = ""); return; }
   profiles = t.profiles || {}; appDay = t.day;
@@ -294,11 +324,16 @@ function show(t) {
     t.move.map(p => `<tr class="${p.days_left <= 1 ? "urgent" + p.days_left : ""} d${p.days_left}${p.said_yes || p.checked_out ? " taken" : ""}${p.checked_out ? " out" : ""}"><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}${p.category === "Deli / prepared" ? ' <span class="tag">Ready-made</span>' : ""}<br><small>${p.free_cases} cases, ${lb(p.free_lbs)} free</small></td>
       <td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td><td>
       <label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="" checked> Not yet</label>` +
-      (p.said_yes ? `<span class="match"><b>${esc(p.said_yes)} said YES</b></span>` : "") +
-      (p.checked_out ? `<span class="match claimed"><b>Checked out to ${esc(p.checked_out)}</b></span>` : "") +
+      (p.said_yes ? `<span class="match"><b>${plink(p.said_yes, (profiles[p.said_yes] || {}).type)} said YES</b></span>` : "") +
+      (p.checked_out ? `<span class="match claimed"><b>Checked out to ${plink(p.checked_out, (profiles[p.checked_out] || {}).type)}</b></span>` : "") +
+      (p.said_yes || p.checked_out ? `<button type="button" onclick="putBack('${esc(p.pallet_id)}')">Put back on the list</button>` : "") +
       (p.said_no.length ? `<span class="match flag">Said no: ${esc(p.said_no.join(", "))}. ${p.offer_next ? "Offer to next: " + esc(p.offer_next) : "No other suggested partner left."}</span>` : "") +
-      (p.matches.length ? p.matches.map(m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> <b>${esc(m.partner_id)}</b> ${esc(m.type)} <button type="button" onclick="event.preventDefault(); profile('${esc(m.partner_id)}')">Profile</button>: ${esc(m.reasons.join("; "))}</label>`).join("")
+      (p.matches.length ? `<small class="topn" title="Only the top ${p.matches.length} are shown. ${p.matches.length + p.more.length} partners qualify (right storage, have not said no to same-day offers, hand out food in time). Show all lists the rest, ranked the same way.">Top ${p.matches.length} of ${p.matches.length + p.more.length} ⓘ</small>` +
+        p.matches.map(pick(p)).join("") +
+        (p.more.length ? `<details class="more" data-pid="${esc(p.pallet_id)}"><summary title="Only the top ${p.matches.length} are shown above">Show all ${p.matches.length + p.more.length} partners</summary><input type="search" class="pfilter" placeholder="Search: ID, type or a word like cooler" oninput="filt(this)">${p.more.map(pick(p)).join("")}</details>` : "")
         : `<span class="none">${esc(p.no_match || "No partner found.")}</span>`) + "</td></tr>").join("");
+  open.forEach(id => { const d = document.querySelector(`#move details.more[data-pid="${CSS.escape(id)}"]`); if (d) d.open = true; });
+  document.querySelectorAll("#move details.more").forEach(d => { const f = d.querySelector(".pfilter"); f.value = typed[d.dataset.pid] || ""; filt(f); });
   // keep what is ticked: the server's saved ticks (survive a reload), then anything ticked on screen
   Object.entries({...t.approved, ...sel}).forEach(([pid, partner]) => {
     const r = [...document.querySelectorAll("#move input[type=radio]")].find(x => x.name === pid && x.value === partner);
@@ -325,12 +360,12 @@ function cart() {
       return `<div><b>${esc(i)}</b>: ${by[i].length} pallet${by[i].length === 1 ? "" : "s"}, ${sum(by[i], "free_cases")} cases, ${lb(lbs)}` +
         (max && lbs > max ? `<br><span class="flag">More than its most per delivery (${lb(max)})</span>` : "") +
         `<ul>${by[i].map(p => `<li>${esc(p.pallet_id)} ${esc(p.item_description)}</li>`).join("")}</ul></div>`;
-    }).join("") + '<button onclick="draft()" style="font-weight:bold">Draft Message</button>';
+    }).join("") + '<button onclick="draft()" style="font-weight:bold">Draft Message</button> <button onclick="clearCart()">Clear cart</button>';
 }
 document.addEventListener("change", e => { if (e.target.closest("#move")) cart(); });
 
 async function refresh() { show(await api("/api/list")); }
-setInterval(() => { if (!$("tabSaver").hidden) { if (!document.activeElement.matches("#tabSaver select")) saver(); } else if (!$("drafting").textContent) refresh(); }, 10000);
+setInterval(() => { if (!$("tabSaver").hidden) { if (!document.activeElement.matches("#tabSaver select")) saver(); } else if (!$("drafting").textContent && !document.activeElement.matches(".pfilter")) refresh(); }, 10000);
 
 function tab(name) {
   ["Morning", "Saver"].forEach(n => { $("tab" + n).hidden = n !== name; $("tabBtn" + n).classList.toggle("on", n === name); });
@@ -373,9 +408,10 @@ function openSend(lot_id, how) {
   sending = {lot_id, how};
   $("sendTitle").textContent = `${how === "text" ? "Text" : "Email"}: ${l.items}`;
   $("sendAll").checked = true;
+  $("sendFilter").value = "";  // the list below is rebuilt, so nothing is hidden
   $("sendList").innerHTML = l.partners.map(m => `<label><input type="checkbox" value="${esc(m.partner_id)}" checked
       onchange="$('sendErr').textContent = ''; $('sendAll').checked = [...document.querySelectorAll('#sendList input')].every(b => b.checked)">
-      <b>${esc(m.partner_id)}</b> ${tags(m.labels)} ${esc(m.type)}: <small>${esc(m.reasons.join("; "))}</small></label>`).join("");
+      ${plink(m.partner_id, m.type)} ${tags(m.labels)}: <small>${esc(m.reasons.join("; "))}</small></label>`).join("");
   $("sendText").value = l.text;
   $("sendErr").textContent = "";
   $("sendDlg").showModal();
@@ -413,7 +449,7 @@ async function saver() {
     t.lots.map(l => {
       saverTexts[l.lot_id] = l.text; saverLots[l.lot_id] = l;
       return `<tr${l.claim ? ' class="urgent1 out"' : ""}><td><b>${esc(l.items)}</b><br><small>${esc(l.count)}, about ${esc(l.lbs)} lb. ${l.where ? esc(l.where) : "Store " + esc(l.store_id)}, ready ${esc(l.ready_at)}. ${l.cold === "no" ? "No fridge needed." : "Keep cold."}${l.donor ? "<br>Donor: " + esc(l.donor) : ""}</small></td>
-        <td>${l.partners.length ? `<b>${l.partners.length}</b><br><small>${l.partners.map(m => `<span title="${esc(m.reasons.join("; "))}">${esc(m.partner_id)}</span> ${tags(m.labels)}`).join("<br>")}</small>`
+        <td>${l.partners.length ? `<b>${l.partners.length}</b><br><small>${l.partners.map(m => `${plink(m.partner_id, m.type, m.reasons.join("; "))} ${tags(m.labels)}`).join("<br>")}</small>`
           : '<span class="none">None can take it in time</span>'}</td>
         <td><small>${esc(l.text).replace(/https?:\/\/\S+/g, u => `<a href="${u}" target="_blank">${u}</a>`)}</small>${l.claim ? "" : send(l)}${sent(l)}</td>
         <td>${who(l.claim, l)}${l.claim ? `<br><small>Driver: pick up at ${l.where ? esc(l.where) : "store " + esc(l.store_id)} at ${esc(l.ready_at)}, drive straight there.</small>` : ""}</td></tr>`;
@@ -463,6 +499,16 @@ async function accept(btn, offerId) {
   refresh();
 }
 
+// undo a check-out or YES: the pallet is back on the list, not offered to anyone
+async function putBack(pid) {
+  if (!confirm(`Put ${pid} back on the list? It will no longer be checked out or offered to anyone.`)) return;
+  show(await api("/api/put_back", {pallet_id: pid}));
+}
+// untick every pallet back to "Not yet", here and in the ticks the server saved at drafting
+async function clearCart() {
+  document.querySelectorAll('#move input[type=radio][value=""]').forEach(r => r.checked = true);
+  show(await api("/api/clear_cart", {}));
+}
 async function resetAll() { show(await api("/api/reset", {})); ["drafts", "warnings"].forEach(id => $(id).innerHTML = ""); if (!$("tabSaver").hidden) saver(); }
 api("/api/list").then(show);
 { const h = location.hash; if (h === "#Saver" || h === "#Donors") tab("Saver"); if (h === "#Donors") sub("Donors"); }
