@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Near-date food: morning list</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEW0lEQVRYw62Xf2hbVRTHP+8l/ZWmbTrr26ihrYuzU4zOFFqm2LmKoszqpn9sCjqyifgDmYoiqEMzUCfCBMEOxyB/aHWTWUXdcBNWkcIQazZ8SnHynD8eY3t0s9audm2S5x+euGvM7/b8k/vOvbnne+8553vO1ahAXji82gPcDiwDvo31DR/6z4KB/lqgE+gGmkTrgnu8tTZ95OSmA+OZpV4qEw+wEVgH7AIOieFq4HogCtwELP5nrUudDssbklNXNSafeBt2zxfA/2Wgvwl4DHgcuCijrtFdLqtPuZHAnNZWl5r26hxV/+ZdIONe4FFgK1ANUKW5dNSn6A7M0e5LaVU6LvARYC48AFgKPAhUV2kuHb4UXc1zdPhS1Oj/rvkOeD3WNzy7kABc+TW8mtvSVpfi2kCSZf6kahjgF+AZ4IfsDSoFkAJ2Ah8Dls/j/tQVmBtcuWi2t87D0owbgCQwAsSAL2N9w272Rlo5VuORUDXQCrQBP0cT1q9OMNwOBKcW6b8NPd+k/9ni6QXuBWrE53sAJ5fxkm8gHgk1S1qtA1YCLcBDwLvAzcAO/9n0yfuf/H0E2PfVXb6No2t908BUPsMlAYhHQh7gBvHfjUCtTKWBjJd1oEGIpxNY3zM0vb9naPoVwIxdiJOcohcwXgNsBgaBWxXjmRhIKeO0MucH1gN7gTVOMOwpG0A8EvKK8dfE5xmxgbjMHRbdZ8AjwPvAGWVtJzAA3OYEw3kPquUwrom/3xEqBZgFPhBAZjRhJbP/5wTDNRIfzwGrha6R1Ntg2OaxUgEsltP0iuo88CawLZqw/igWsE4wvATYBmxSQOwFNhu2ea6gC+T0dwLXKUQzCMRKMQ5g2OYpoeSDinqN3ErRGGgANijZcRzYHk1Yk+XwhWGbp4GXgHE1MJ1guKoYgMuBa5TvDwGrQrYcBQ4o3z3AkmIArgQCMj4HHIwmrHQl1g3bnAU+V9K1VYpWQQB+RXdWish85ATwl4x9wKV5AVRpGkCzMjcLzM0TwAQwrWRcdV4ASdcFmMyiac88AfizGDSdF4B7we8Z7g7kCpoy5RKgTsYzuVyaHQM/AlMybgRWCTeULVIDeoFM6jkSEwUBjCldiwbcrdBxudIppJaRY1JLCgI4A+xTfNUFPCyNSDmn90t33K4E9JBhmzMFAUQTlisAxpT+fwvwQKkgnGC4Xtrz+5RaMwJ8WmpDcgJ4VUqpX142LwMXxyOhXcApAZptWJc8f0oeLZnoPw1sF14pXg2lKNVKRdui5G4K+AZ4DzgCfB9NWFNOMNwIrABWAfcAy5V9J4FngbcM20yW3JBEE9aMFJM3lKzwyFtvh3D8LaLvB/YL4CsU4+NSFXfnM16wJZPyu1WCaUzhB004wiff9eIqtV0bla5pp2Gb5yvqCZWbiAN3AC8CX8uNuDkeKBMSbE8Da4FPDNssSuUlk0w8EtKlHV8BXA18EU1Yo04w3C2t2FF5900YtumWuu/falVGfqRatA8AAAAASUVORK5CYII=">
+<style>
+  body { font: 17px/1.4 system-ui, sans-serif; margin: 0 24px 40px; color: #222; }
+  h1 { margin: 16px 0 4px; } h2 { margin-top: 28px; }
+  .sub { color: #555; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #f3f3f3; position: sticky; top: 0; }
+  tr.urgent0 td { background: #fde2e2; } tr.urgent1 td { background: #fff1d6; }
+  .flag { color: #b00; font-weight: bold; }
+  .error { background: #fde2e2; border: 2px solid #b00; padding: 12px; font-weight: bold; }
+  .totals { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
+  .totals div { background: #f3f3f3; padding: 8px 14px; border-radius: 6px; }
+  .totals b { display: block; font-size: 24px; }
+  button { font-size: 17px; padding: 8px 16px; margin: 4px 4px 4px 0; cursor: pointer; }
+  .badge { padding: 1px 6px; border-radius: 4px; color: #fff; font-size: 14px; }
+  .badge.Refrigerated { background: #1d6fb8; } .badge.Frozen { background: #4b3fa8; } .badge.Dry { background: #8a7a5a; }
+  .scroll { max-height: 420px; overflow: auto; border: 1px solid #ddd; }
+  ul.why { margin: 2px 0; padding-left: 18px; font-size: 15px; }
+  .match { display: block; font-size: 15px; margin: 3px 0; }
+  .none { color: #777; font-size: 15px; }
+  textarea.draft { width: 100%; font-size: 15px; }
+  td:nth-child(4) { white-space: nowrap; }
+
+  /* THEME START (warm theme, overrides the plain styles above) */
+  :root { --ivory:#FAF9F5; --paper:#FFFFFF; --slate:#141413; --clay:#D97757; --clay-d:#B85C3E; --oat:#E3DACC; --olive:#788C5D;
+    --g100:#F0EEE6; --g200:#E6E3DA; --g300:#D1CFC5; --g500:#87867F; --g700:#3D3D3A;
+    --serif:ui-serif, Georgia, "Times New Roman", serif; --sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace; --border:1.5px solid var(--g300); }
+  body { font-family: var(--sans); background: var(--ivory); color: var(--g700); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--slate); letter-spacing: -0.012em; }
+  h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.018em; }
+  a { color: var(--clay-d); text-underline-offset: 3px; } a:hover { color: var(--clay); }
+  button { font-family: inherit; background: var(--paper); color: var(--slate); border: var(--border); border-radius: 999px; transition: background .15s, border-color .15s; }
+  button:hover { background: var(--oat); border-color: var(--g500); }
+  button:disabled { opacity: .5; cursor: default; }
+  input, select, textarea { font-family: inherit; background: var(--paper); color: var(--slate); border: var(--border); border-radius: 8px; padding: 6px 10px; box-sizing: border-box; }
+  input[type=checkbox] { padding: 0; accent-color: var(--clay); }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--clay); outline-offset: 1px; }
+  table { background: var(--paper); border: var(--border); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+  th { background: var(--g100); font-family: var(--mono); font-size: .72em; letter-spacing: .06em; text-transform: uppercase; color: var(--g500); font-weight: 600; }
+  th, td { border-bottom: 1px solid var(--g200); }
+  tr:last-child td { border-bottom: none; }
+  details { background: var(--paper); border: var(--border); border-radius: 12px; padding: 8px 14px; margin: 10px 0; }
+  details summary { cursor: pointer; color: var(--slate); }
+  pre { background: var(--g100) !important; border-radius: 8px; }
+  .banner { background: var(--oat) !important; color: var(--slate); border: none !important; border-radius: 0 0 12px 12px; font-family: var(--mono); font-size: 13px !important; letter-spacing: .04em; }
+  /* THEME END */
+  /* THEME PAGE START */
+  body { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+  h1 { margin-top: 28px; } h2 { font-size: 26px; margin-top: 40px; } h3 { font-size: 19px; }
+  .sub { color: var(--g500); font-family: var(--mono); font-size: 13px; letter-spacing: .03em; }
+  button[style*="bold"] { background: var(--clay); border-color: var(--clay); color: #fff; }
+  button[style*="bold"]:hover { background: var(--clay-d); }
+  .totals div { background: var(--paper); border: var(--border); border-radius: 12px; padding: 10px 16px; }
+  .totals b { font-family: var(--serif); font-weight: 500; color: var(--slate); }
+  .scroll { border: var(--border); border-radius: 10px; background: var(--paper); }
+  .scroll table { border: none; border-radius: 0; }
+  tr.urgent0 td { background: #F6DED4; } tr.urgent1 td { background: #F5EDDF; }
+  .flag { color: var(--clay-d); }
+  .error { background: #F6DED4; border: none; border-left: 4px solid var(--clay); border-radius: 0 10px 10px 0; color: var(--slate); }
+  #watch li { margin: 4px 0; }
+  /* THEME PAGE END */
+  /* BRAND: Montgomery County Food Bank colors and logo, from mcfoodbank.org (red, dark red, green) */
+  :root { --clay:#EA3644; --clay-d:#9F121D; --olive:#009927; }
+  .brand { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .brand img { height: 64px; width: auto; }
+  .brand h1 { margin: 0; }
+  .restart { position: absolute; top: 8px; right: 16px; font-size: 14px; padding: 4px 12px; }
+  .repo { position: absolute; top: 44px; right: 16px; font-size: 14px; padding: 4px 12px; }
+  .version { position: absolute; top: 8px; right: 150px; color: #666; font-size: 12px; text-align: right; }
+  .version summary { cursor: pointer; }
+  .version .log { text-align: left; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 8px 12px; margin-top: 4px; width: 320px; max-width: 80vw; max-height: 70vh; overflow: auto; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .version ul { margin: 4px 0 8px; padding-left: 18px; }
+  .tabs { margin: 12px 0; } .tabs button.on { background: var(--clay); border-color: var(--clay); color: #fff; }
+  .lot { border: 1px solid #ccc; border-radius: 10px; padding: 8px 16px; margin: 12px 0; background: #fff; }
+  dialog { border: var(--border); border-radius: 12px; width: min(560px, 90vw); }
+  dialog::backdrop { background: rgba(0,0,0,.3); }
+  #sendList label { display: block; margin: 3px 0; font-size: 15px; }
+  .claimed { background: #E3EEDC; padding: 8px 12px; border-radius: 8px; }
+  /* morning list color code: left edge = days left, green row = a partner has it */
+  #move tr.d0 td:first-child { border-left: 8px solid #C0392B; } #move tr.d1 td:first-child { border-left: 8px solid #E67E22; }
+  #move tr.d2 td:first-child { border-left: 8px solid #F1C40F; } #move tr.d3 td:first-child { border-left: 8px solid #7F8C8D; }
+  #move tr.taken td { background: #E3EEDC; }
+  #move.hide-out tr.out, #saver.hide-out tr.out, #move.only-out tr:not(.out):not(:first-child), #saver.only-out tr:not(.out):not(:first-child) { display: none; }
+  #kpi { gap: 10px; } #kpi > div { flex: 1 1 150px; padding: 8px 12px; font-size: 14px; }
+  .pie { float: right; width: 40px; height: 40px; margin: 2px 0 0 12px; border-radius: 50%; background: conic-gradient(var(--c) var(--p), var(--g300) 0); }
+  .key span { display: inline-block; padding: 2px 10px; margin: 2px 6px 2px 0; border-radius: 6px; border-left: 8px solid; background: var(--paper); font-size: 14px; }
+  .tag { display: inline-block; background: var(--oat); color: var(--slate); border-radius: 999px; padding: 0 8px; font-size: 12px; margin: 0 2px; white-space: nowrap; }
+  .tag.out { background: #F6DED4; }
+  .count { display: inline-block; min-width: 1.4em; background: var(--clay-d); color: #fff; border-radius: 999px; font-size: 13px; padding: 0 6px; margin-left: 4px; }
+  .count.zero { background: var(--g300); }
+  #cart { position: fixed; right: 16px; bottom: 16px; width: 300px; max-height: 60vh; overflow: auto; background: var(--paper);
+    border: var(--border); border-radius: 12px; padding: 10px 14px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font-size: 15px; z-index: 5; }
+  #cart h3 { margin: 0 0 6px; font-size: 17px; } #cart ul { margin: 2px 0 6px; padding-left: 18px; font-size: 13px; }
+  .donor img { height: 90px; border-radius: 6px; margin: 4px 4px 0 0; }
+</style>
+</head>
+<body>
+<button class="restart" onclick="resetAll()">Restart Demo</button>
+<a href="https://github.com/moses-miertschin/food-rescue-allocator" target="_blank" rel="noopener"><button class="repo">Get Repo</button></a>
+<details class="version"><summary>Version 12/12/2026 3:40 PM</summary>
+  <div class="log">
+    <b>12/12/2026 3:40 PM</b>
+    <ul><li>Same Day Saver: the tick box is now "Show only claimed food". Ticked, the list shows just claimed food; unticked, it hides it.</li></ul>
+    <b>12/12/2026 3:35 PM</b>
+    <ul><li>Morning list: the tick box is now "Show only checked-out pallets". Ticked, the list shows just the checked-out pallets; unticked, it hides them.</li></ul>
+    <b>12/12/2026 3:30 PM</b>
+    <ul><li>Same Day Saver: claimed food leaves the list. Tick "Show claimed food" to see it again.</li></ul>
+    <b>12/12/2026 3:25 PM</b>
+    <ul><li>Refresh button next to the Same Day Saver heading updates the lists without leaving the page. A browser refresh now stays on the tab you were on.</li></ul>
+    <b>12/12/2026 3:20 PM</b>
+    <ul><li>Removed the Donor page button from the Same Day Saver row; the donor page link is on the Donor offers tab.</li></ul>
+    <b>12/12/2026 3:15 PM</b>
+    <ul><li>Montgomery County Food Bank logo, tab icon and brand colors (red and green from mcfoodbank.org).</li></ul>
+    <b>12/12/2026 3:10 PM</b>
+    <ul><li>Get Repo button under Restart Demo opens the team's GitHub repo.</li></ul>
+    <b>12/12/2026 3:05 PM</b>
+    <ul><li>Removed the explaining paragraphs and the date banner from the staff page. Labels, buttons and messages stay.</li></ul>
+    <b>12/12/2026 3:00 PM</b>
+    <ul><li>Offered / said yes is now Claimed / offered: claimed counts a partner's YES or Partner accepted, with a mini pie of the claimed share.</li></ul>
+    <b>12/12/2026 2:55 PM</b>
+    <ul><li>All the number boxes now sit in one row at the top. Mini pie charts on Dumpster (at risk) % (share with no taker yet) and Offered / said yes (share accepted).</li></ul>
+    <b>12/12/2026 2:50 PM</b>
+    <ul><li>Cart button is now Draft Message: it drafts the offers and scrolls down to them. Nothing is checked out yet.</li>
+      <li>Each draft has a Partner accepted button next to Copy. Pressing it checks the pallets out to that partner and counts them in Food saved today.</li>
+      <li>Drafting no longer counts as a partner YES.</li></ul>
+    <b>12/12/2026 2:45 PM</b>
+    <ul><li>Checked-out pallets leave the Must move list. Tick "Show checked-out pallets" to see them again.</li></ul>
+    <b>12/12/2026 2:40 PM</b>
+    <ul><li>Morning list color code: a colored left edge shows days left (red today, orange 1 day, yellow 2, gray 3), and the row turns green once a partner said yes or it is checked out. Key above the list.</li>
+      <li>Ready-made food (deli, prepared) goes first within the same day, with a Ready-made tag and the reason "about 48 hours: move first".</li>
+      <li>Demo: every drafted offer counts as a partner YES.</li></ul>
+    <b>12/12/2026 2:35 PM</b>
+    <ul><li>Cart Check out: drafts the offers and checks the pallets out to their partners. They show "Checked out to" on the list and count in Food saved today (each pallet once, even if the partner also says yes). Restart Demo clears it.</li></ul>
+    <b>12/12/2026 2:30 PM</b>
+    <ul><li>Claim page: filled in with made-up demo details (Burgers R US, Moses) and a Comments box (optional, starts empty). Staff see the comment under the claim.</li></ul>
+    <b>12/12/2026 2:25 PM</b>
+    <ul><li>Add new food: pickup time starts at the current time and best by at today's date, and a Needs refrigeration box (ticked to start). Unticked, partners without a cooler can take it and the text says no fridge needed.</li></ul>
+    <b>12/12/2026 2:20 PM</b>
+    <ul><li>Donor offers tab shows the donor page address with Copy, and a Donor flyer PDF: QR code to the donor page plus Text it and Email it buttons so people can pass it on.</li></ul>
+    <b>12/12/2026 2:15 PM</b>
+    <ul><li>Top of the page: Food saved today (pounds a partner said yes to or claimed in Same Day Saver) and Dumpster % (share of today's at-risk pounds with no taker yet; past-date pallets left out, staff decide those).</li></ul>
+    <b>12/12/2026 2:10 PM</b>
+    <ul><li>Morning list: a floating cart shows, by partner, the pallets, cases and pounds ticked so far, flags a partner over its most food per delivery, and has Check out to draft the offers.</li></ul>
+    <b>12/12/2026 2:05 PM</b>
+    <ul><li>Same Day Saver: the send window says staff choose who gets it. Partners show labels (Hands out today, Near the store, Says yes to same-day), most labels first, then by ID.</li>
+      <li>Claim page: "Stop sending us these offers". Staff match it to a partner, who gets the same-day-optout label and is left out of the lists.</li>
+      <li>Add new food to send out: staff type in new food and text it to partners.</li>
+      <li>Donor page (/donate): donors post food with photos and contact details. It shows on the Donor offers tab with a live count, and staff move it to Same Day Saver to text partners.</li></ul>
+    <b>12/12/2026 1:35 PM</b>
+    <ul><li>Partners who hand out food most often this week are suggested first, with the count in the reason.</li><li>Each suggested partner has a Profile button: facility, delivery days and hours, most food per delivery, how to reach them (invented sample).</li></ul>
+    <b>12/12/2026 12:53 PM</b>
+    <ul><li>Same Day Saver: Text and Email open a window with every partner ticked (Check all is on), the message ready to edit, and Send. Each send is noted under the message with text or email and the time; open it to see who it went to. Restart Demo clears today's sends.</li></ul>
+    <b>12/12/2026 12:52 PM</b>
+    <ul><li>Claim page: the partner types their agency name (no list of our partners is shown), and gives phone and email for follow-up, with boxes for updates by phone and by email (both ticked to start).</li><li>Same Day Saver: staff match the typed agency to a partner from our list in the Claimed by column.</li></ul>
+    <b>12/12/2026 12:43 PM</b>
+    <ul><li>Start over is now Restart Demo, at the top right. It also clears today's Same Day Saver claims.</li><li>The claim link in each text message can be clicked.</li></ul>
+    <b>12/12/2026 12:55 PM</b>
+    <ul><li>Same Day Saver is one line per item: item, partners, text message (copy, text or email it) and who claimed it.</li><li>The claim link asks for the agency, a name, a phone or email, and the delivery address.</li></ul>
+    <b>12/12/2026 12:40 PM</b>
+    <ul><li>New Same Day Saver tab: prepared food (salads, sandwiches, lunch boxes) texted to every partner who can take it today, with a claim link. First to claim gets it, and the driver takes it straight from the store to them.</li></ul>
+    <b>12/12/2026 12:10 PM</b>
+    <ul><li>This version log.</li></ul>
+    <b>12/12/2026 12:06 PM</b>
+    <ul><li>Version shown at the top right.</li></ul>
+    <b>12/12/2026 12:01 PM</b>
+    <ul>
+      <li>A partner stops being the first suggestion once it has about 60 lb per household for its distribution (60 is a placeholder until the food bank gives a number).</li>
+      <li>Each browser keeps its own ticks, so teammates do not reset each other.</li>
+      <li>Offers have Yes and No links. After a No, the page names the next partner to offer.</li>
+      <li>Pounds tally: offered and said yes.</li>
+      <li>Claude's drafts fall back to standard wording less often.</li>
+      <li>Run steps for Windows, and a written bread and fruit routine.</li>
+    </ul>
+    <b>12/12/2026 11:39 AM</b>
+    <ul><li>First version: morning list, date warnings, partner suggestions, Claude offer drafts, warehouse sheet, CSV download.</li></ul>
+  </div>
+</details>
+<div class="brand"><a href="https://mcfoodbank.org/" target="_blank" rel="noopener"><img alt="Montgomery County Food Bank" src="data:image/png;base64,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"></a><h1>Near-date food: morning list</h1></div>
+<div id="error"></div>
+<div class="totals" id="kpi"></div>
+<div class="tabs"><button id="tabBtnMorning" class="on" onclick="tab('Morning')">Morning list</button>
+<button id="tabBtnSaver" onclick="tab('Saver')">Same Day Saver <span class="count zero pendingCount" title="Donor offers waiting">0</span></button></div>
+<div id="tabSaver" hidden>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><h2>Same Day Saver: prepared food that goes out today</h2>
+<button onclick="saver(); refresh()">Refresh</button></div>
+<div class="tabs"><button id="subBtnItems" class="on" onclick="sub('Items')">Food to send out</button>
+<button id="subBtnDonors" onclick="sub('Donors')">Donor offers <span class="count zero pendingCount">0</span></button>
+<button onclick="openAdd()">+ Add new food to send out</button></div>
+<div id="subItems"><p><label><input type="checkbox" onchange="$('saver').classList.toggle('hide-out', !this.checked); $('saver').classList.toggle('only-out', this.checked)"> Show only claimed food (<span id="claimedCount">0</span>)</label></p><div id="saver" class="hide-out"></div><div id="optouts"></div></div>
+<div id="subDonors" hidden><p>Donor page: <a id="donateUrl" target="_blank"></a> <button onclick="navigator.clipboard.writeText($('donateUrl').href)">Copy</button>
+<a href="/donor-flyer.pdf" target="_blank"><button>Donor flyer (PDF with QR code)</button></a></p>
+<div id="donors"></div></div>
+<dialog id="addDlg">
+  <h3>Add new food to send out today</h3>
+  <form id="addForm" onsubmit="event.preventDefault(); doAdd()">
+    <label>What food<br><input name="items" required style="width:100%"></label><br>
+    <label>How much<br><input name="count" required placeholder="40 sandwiches" style="width:100%"></label><br>
+    <label>About how many pounds<br><input name="lbs" type="number" min="1" required></label><br>
+    <label>Pickup address<br><input name="where" required style="width:100%"></label><br>
+    <label>Pickup ZIP code<br><input name="zip" required pattern="[0-9]{5}"></label><br>
+    <label>Ready for pickup at<br><input name="ready_at" type="time" required></label><br>
+    <label>Best by<br><input name="use_by" type="date" required></label><br>
+    <label><input type="checkbox" id="addCold" checked> Needs refrigeration (only partners with a cooler are listed)</label>
+    <p id="addErr" class="flag"></p>
+    <p><button style="font-weight:bold">Add</button> <button type="button" onclick="$('addDlg').close()">Cancel</button></p>
+  </form>
+</dialog>
+<dialog id="sendDlg">
+  <h3 id="sendTitle"></h3>
+  <label><input type="checkbox" id="sendAll" checked onchange="$('sendErr').textContent = ''; document.querySelectorAll('#sendList input').forEach(b => b.checked = this.checked)"> <b>Check all</b></label>
+  <div id="sendList" class="scroll" style="max-height:220px;padding:6px 10px;margin:6px 0"></div>
+  <label>Message<br><textarea id="sendText" class="draft" rows="6"></textarea></label>
+  <p id="sendErr" class="flag"></p>
+  <p><button id="sendGo" onclick="doSend()" style="font-weight:bold">Send</button> <button onclick="$('sendDlg').close()">Cancel</button></p>
+</dialog>
+</div>
+<dialog id="profDlg">
+  <h3 id="profTitle"></h3>
+  <table id="profBody"></table>
+  <p><button onclick="$('profDlg').close()">Close</button></p>
+</dialog>
+<div id="tabMorning">
+<p><a href="/sheet" target="_blank"><button>Warehouse sheet (print)</button></a>
+<a href="/list.csv"><button>Download list (CSV)</button></a>
+<button onclick="refresh()">Refresh partner answers</button></p>
+
+<details><summary><b>Staff check first: <span id="checkCount"></span> pallets past their date</b> (not offered to anyone; a staff member makes the food safety call)</summary>
+<table id="check"></table></details>
+
+<h2>Must move in the next 3 days, soonest first</h2>
+<p class="key"><span style="border-color:#C0392B">Use today</span><span style="border-color:#E67E22">1 day left</span><span style="border-color:#F1C40F">2 days left</span><span style="border-color:#7F8C8D">3 days left</span><span style="border-color:#788C5D;background:#E3EEDC">A partner said yes or it is checked out</span><span style="border-color:var(--oat)">Ready-made</span> goes first on its day</p>
+<p><label><input type="checkbox" id="showOut" onchange="$('move').classList.toggle('hide-out', !this.checked); $('move').classList.toggle('only-out', this.checked)"> Show only checked-out pallets (<span id="outCount">0</span>)</label></p>
+<table id="move" class="hide-out"></table>
+<p><button onclick="draft()" style="font-weight:bold">Draft offers for ticked partners</button> <span id="drafting"></span></p>
+<div id="warnings"></div>
+<div id="drafts"></div>
+<div id="cart" hidden></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lb = n => Number(n).toLocaleString() + " lb";
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  $("error").innerHTML = j.error ? `<div class="error">${esc(j.error)}</div>` : "";
+  return j;
+}
+
+const why = p => `<ul class="why">${p.reasons.concat(p.traps).map(r => `<li>${esc(r)}</li>`).join("")}</ul>`;
+const badge = s => `<span class="badge ${esc(s)}">${esc(s)}</span>`;
+
+let profiles = {}, appDay = "";
+function profile(pid) {
+  const a = profiles[pid];
+  if (!a) return;
+  const rows = [["Type", a.type], ["Town", `${a.town} ${a.zip}`], ["Facility", a.facility], ["Hands out food", a.distribution_days],
+    ["Times this week", a.this_week], ["Families a week", a.families_per_week], ["Gets food by", a.gets_food_by],
+    ["Takes deliveries", a.receiving_days ? `${a.receiving_days}, ${a.receiving_hours}` : ""],
+    ["Most food per delivery", a.max_lbs_per_delivery ? lb(a.max_lbs_per_delivery) : ""],
+    ["Cooler / freezer", `${a.has_cooler} / ${a.has_freezer}`], ["Room (pallets)", `cold ${a.cold_storage_pallets}, dry ${a.dry_storage_pallets}`],
+    ["Same-day offers", a.can_take_same_day_offer || "not known yet"], ["Reach them by", a.contact_by]];
+  $("profTitle").textContent = `Partner profile: ${pid}`;
+  $("profBody").innerHTML = rows.filter(r => r[1] !== undefined && r[1] !== "").map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  $("profDlg").showModal();
+}
+
+function show(t) {
+  const sel = {};
+  document.querySelectorAll("#move input[type=radio]:checked").forEach(r => { if (r.value) sel[r.name] = r.value; });
+  if (t.error) { ["check", "move", "kpi"].forEach(id => $(id).innerHTML = ""); return; }
+  profiles = t.profiles || {}; appDay = t.day;
+  const traps = t.move.concat(t.staff_check).filter(p => p.traps.length).length;
+  // mini pie: the colored slice is part of whole
+  const pie = (part, whole, color, label) => `<span class="pie" role="img" aria-label="${esc(label)}" title="${esc(label)}" style="--p:${whole ? Math.round(100 * part / whole) : 0}%;--c:${color}"></span>`;
+  $("kpi").innerHTML = `<div>Food saved today<b>${lb(t.kpi.saved_lbs)}</b>checked out, said yes or claimed</div>
+    <div>${pie(t.kpi.at_risk_lbs - t.kpi.saved_lbs, t.kpi.at_risk_lbs, "var(--clay)", t.kpi.dumpster_pct + "% has no taker yet")}Dumpster (at risk) %<b>${t.kpi.dumpster_pct}%</b>of ${lb(t.kpi.at_risk_lbs)} at risk has no taker yet</div>
+    <div>Pallets to move<b>${t.move.length}</b>${lb(t.move.reduce((a, p) => a + p.free_lbs, 0))} free</div>
+    <div>Staff check first<b>${t.staff_check.length}</b>past their date</div><div>Date warnings<b>${traps}</b>sorted boxes, oldest first</div>
+    <div>${pie(t.tally.claimed_lbs, t.tally.offered_lbs, "var(--olive)", "share of offered pounds a partner claimed")}Claimed / offered<b>${t.tally.claimed_lbs.toLocaleString()} / ${t.tally.offered_lbs.toLocaleString()}</b>pounds: partner said yes or accepted</div>`;
+  $("checkCount").textContent = t.staff_check.length;
+  $("check").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why</th></tr>" +
+    t.staff_check.map(p => `<tr><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}</td><td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td></tr>`).join("");
+  $("move").innerHTML = "<tr><th>Pallet ID</th><th>Item</th><th>Keep</th><th>Rack</th><th>Why it must move</th><th>Who could take it</th></tr>" +
+    t.move.map(p => `<tr class="${p.days_left <= 1 ? "urgent" + p.days_left : ""} d${p.days_left}${p.said_yes || p.checked_out ? " taken" : ""}${p.checked_out ? " out" : ""}"><td>${esc(p.pallet_id)}</td><td>${esc(p.item_description)}${p.category === "Deli / prepared" ? ' <span class="tag">Ready-made</span>' : ""}<br><small>${p.free_cases} cases, ${lb(p.free_lbs)} free</small></td>
+      <td>${badge(p.storage)}</td><td>${esc(p.location)}</td><td>${why(p)}</td><td>
+      <label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="" checked> Not yet</label>` +
+      (p.said_yes ? `<span class="match"><b>${esc(p.said_yes)} said YES</b></span>` : "") +
+      (p.checked_out ? `<span class="match claimed"><b>Checked out to ${esc(p.checked_out)}</b></span>` : "") +
+      (p.said_no.length ? `<span class="match flag">Said no: ${esc(p.said_no.join(", "))}. ${p.offer_next ? "Offer to next: " + esc(p.offer_next) : "No other suggested partner left."}</span>` : "") +
+      (p.matches.length ? p.matches.map(m => `<label class="match"><input type="radio" name="${esc(p.pallet_id)}" value="${esc(m.partner_id)}"> <b>${esc(m.partner_id)}</b> ${esc(m.type)} <button type="button" onclick="event.preventDefault(); profile('${esc(m.partner_id)}')">Profile</button>: ${esc(m.reasons.join("; "))}</label>`).join("")
+        : `<span class="none">${esc(p.no_match || "No partner found.")}</span>`) + "</td></tr>").join("");
+  // keep what is ticked: the server's saved ticks (survive a reload), then anything ticked on screen
+  Object.entries({...t.approved, ...sel}).forEach(([pid, partner]) => {
+    const r = [...document.querySelectorAll("#move input[type=radio]")].find(x => x.name === pid && x.value === partner);
+    if (r) r.checked = true;
+  });
+  pallets = Object.fromEntries(t.move.map(p => [p.pallet_id, p]));
+  $("outCount").textContent = t.move.filter(p => p.checked_out).length;
+  cart();
+}
+// Floating cart: what is ticked so far, by partner. Reads the radios on screen, nothing is saved or sent.
+let pallets = {};
+function cart() {
+  const by = {};
+  document.querySelectorAll("#move input[type=radio]:checked").forEach(r => {
+    const p = pallets[r.name];
+    if (r.value && p) (by[r.value] ||= []).push(p);
+  });
+  const ids = Object.keys(by).sort();
+  $("cart").hidden = !ids.length;
+  const sum = (ps, k) => ps.reduce((a, p) => a + p[k], 0);
+  $("cart").innerHTML = `<h3>Cart: ${ids.length} partner${ids.length === 1 ? "" : "s"}, ${lb(ids.reduce((a, i) => a + sum(by[i], "free_lbs"), 0))}</h3>` +
+    ids.map(i => {
+      const lbs = sum(by[i], "free_lbs"), max = Number((profiles[i] || {}).max_lbs_per_delivery || 0);
+      return `<div><b>${esc(i)}</b>: ${by[i].length} pallet${by[i].length === 1 ? "" : "s"}, ${sum(by[i], "free_cases")} cases, ${lb(lbs)}` +
+        (max && lbs > max ? `<br><span class="flag">More than its most per delivery (${lb(max)})</span>` : "") +
+        `<ul>${by[i].map(p => `<li>${esc(p.pallet_id)} ${esc(p.item_description)}</li>`).join("")}</ul></div>`;
+    }).join("") + '<button onclick="draft()" style="font-weight:bold">Draft Message</button>';
+}
+document.addEventListener("change", e => { if (e.target.closest("#move")) cart(); });
+
+async function refresh() { show(await api("/api/list")); }
+setInterval(() => { if (!$("tabSaver").hidden) { if (!document.activeElement.matches("#tabSaver select")) saver(); } else if (!$("drafting").textContent) refresh(); }, 10000);
+
+function tab(name) {
+  ["Morning", "Saver"].forEach(n => { $("tab" + n).hidden = n !== name; $("tabBtn" + n).classList.toggle("on", n === name); });
+  if (name === "Saver") saver();
+  history.replaceState(null, "", "#" + name);  // a browser refresh comes back to this tab
+}
+let saverTexts = {}, saverLots = {}, sending = null;
+const tags = ls => (ls || []).map(t => `<span class="tag${t === "same-day-optout" ? " out" : ""}">${esc(t)}</span>`).join("");
+function sub(name) {
+  ["Items", "Donors"].forEach(n => { $("sub" + n).hidden = n !== name; $("subBtn" + n).classList.toggle("on", n === name); });
+  history.replaceState(null, "", name === "Donors" ? "#Donors" : "#Saver");
+}
+function openAdd() {
+  $("addForm").reset(); $("addErr").textContent = "";
+  const now = new Date(), two = n => String(n).padStart(2, "0");
+  $("addForm").ready_at.value = `${two(now.getHours())}:${two(now.getMinutes())}`;  // local clock time
+  $("addForm").use_by.value = appDay;  // the app's today (set with --today), not the clock
+  $("addDlg").showModal();
+}
+async function doAdd() {
+  const r = await api("/api/add_lot", {...Object.fromEntries(new FormData($("addForm"))), cold: $("addCold").checked ? "yes" : "no"});
+  if (r.error) { $("addErr").textContent = r.error; return; }
+  $("addDlg").close(); sub("Items"); saver();
+}
+async function moveDonor(id) { if (!(await api("/api/move", {id})).error) { sub("Items"); saver(); } }
+async function matchOptout(i, partner_id) { if (!(await api("/api/optout_match", {i, partner_id})).error) saver(); }
+function setPending(n) { document.querySelectorAll(".pendingCount").forEach(e => { e.textContent = n; e.classList.toggle("zero", !n); }); }
+// the donor offers count updates every 3 seconds on every tab
+let lastPending = 0;
+setInterval(async () => {
+  try {
+    const n = (await (await fetch("/api/pending")).json()).pending || 0;
+    setPending(n);
+    if (n > lastPending && !$("tabSaver").hidden && !document.activeElement.matches("#tabSaver select")) saver();  // a new donor post: show it now
+    lastPending = n;
+  } catch (e) {}
+}, 3000);
+function openSend(lot_id, how) {
+  const l = saverLots[lot_id];
+  sending = {lot_id, how};
+  $("sendTitle").textContent = `${how === "text" ? "Text" : "Email"}: ${l.items}`;
+  $("sendAll").checked = true;
+  $("sendList").innerHTML = l.partners.map(m => `<label><input type="checkbox" value="${esc(m.partner_id)}" checked
+      onchange="$('sendErr').textContent = ''; $('sendAll').checked = [...document.querySelectorAll('#sendList input')].every(b => b.checked)">
+      <b>${esc(m.partner_id)}</b> ${tags(m.labels)} ${esc(m.type)}: <small>${esc(m.reasons.join("; "))}</small></label>`).join("");
+  $("sendText").value = l.text;
+  $("sendErr").textContent = "";
+  $("sendDlg").showModal();
+}
+async function doSend() {
+  const partners = [...document.querySelectorAll("#sendList input:checked")].map(b => b.value);
+  if (!partners.length) { $("sendErr").textContent = "Tick at least one partner."; return; }
+  $("sendGo").disabled = true;
+  const r = await api("/api/send", {...sending, partners, text: $("sendText").value});
+  $("sendGo").disabled = false;
+  if (r.error) { $("sendErr").textContent = r.error; return; }
+  $("sendDlg").close(); saver();
+}
+async function saver() {
+  const t = await api("/api/saver");
+  if (t.error) return;
+  saverTexts = {};
+  $("claimedCount").textContent = t.lots.filter(l => l.claim).length;
+  const send = l => `<p><button onclick="navigator.clipboard.writeText(saverTexts['${esc(l.lot_id)}'])">Copy</button>
+      <button onclick="openSend('${esc(l.lot_id)}', 'text')">Text</button>
+      <button onclick="openSend('${esc(l.lot_id)}', 'email')">Email</button></p>`;
+  const sent = l => l.sends.map(x => `<details><summary><small><b>Sent by ${esc(x.how)}</b> at ${esc(x.at)} to ${x.partners.length} partner${x.partners.length === 1 ? "" : "s"}</small></summary>
+      <small>${esc(x.partners.join(", "))}</small></details>`).join("");
+  // the claim page has a typed agency name; staff match it to a partner from our list here
+  const eligible = l => new Set(l.partners.map(m => m.partner_id));
+  const assign = l => `<label>Our partner: <select onchange="assignAgency('${esc(l.lot_id)}', this.value)">
+      <option value="">Not matched yet</option>` +
+    [["Texted today", true], ["Other partners", false]].map(([g, on]) => `<optgroup label="${g}">` +
+      t.all_partners.filter(a => eligible(l).has(a.partner_id) === on).map(a => `<option value="${esc(a.partner_id)}"${l.claim.partner_id === a.partner_id ? " selected" : ""}>${esc(a.partner_id)} ${esc(a.type)}, ${esc(a.town)}</option>`).join("") + "</optgroup>").join("") + "</select></label>";
+  const updates = c => [c.by_phone && "phone", c.by_email && "email"].filter(Boolean).join(" and ");
+  const who = (c, l) => c ? `<b>${esc(c.agency || c.partner_id)}</b><br>${esc(c.name)}<br>${esc(c.phone)}${c.email ? "<br>" + esc(c.email) : ""}<br>${esc(c.address)}` +
+      (c.agency !== undefined ? `<br><small>Updates by: ${esc(updates(c) || "none")}</small>${c.comment ? `<br><small>Comment: ${esc(c.comment)}</small>` : ""}<br>${assign(l)}` : "")
+    : '<span class="flag">Not claimed yet</span>';
+  $("saver").innerHTML = t.lots.length ? `<table><tr><th>Item</th><th>Partners</th><th>Text message</th><th>Claimed by</th></tr>` +
+    t.lots.map(l => {
+      saverTexts[l.lot_id] = l.text; saverLots[l.lot_id] = l;
+      return `<tr${l.claim ? ' class="urgent1 out"' : ""}><td><b>${esc(l.items)}</b><br><small>${esc(l.count)}, about ${esc(l.lbs)} lb. ${l.where ? esc(l.where) : "Store " + esc(l.store_id)}, ready ${esc(l.ready_at)}. ${l.cold === "no" ? "No fridge needed." : "Keep cold."}${l.donor ? "<br>Donor: " + esc(l.donor) : ""}</small></td>
+        <td>${l.partners.length ? `<b>${l.partners.length}</b><br><small>${l.partners.map(m => `<span title="${esc(m.reasons.join("; "))}">${esc(m.partner_id)}</span> ${tags(m.labels)}`).join("<br>")}</small>`
+          : '<span class="none">None can take it in time</span>'}</td>
+        <td><small>${esc(l.text).replace(/https?:\/\/\S+/g, u => `<a href="${u}" target="_blank">${u}</a>`)}</small>${l.claim ? "" : send(l)}${sent(l)}</td>
+        <td>${who(l.claim, l)}${l.claim ? `<br><small>Driver: pick up at ${l.where ? esc(l.where) : "store " + esc(l.store_id)} at ${esc(l.ready_at)}, drive straight there.</small>` : ""}</td></tr>`;
+    }).join("") + "</table>" : "<p>No prepared food lots today.</p>";
+  setPending(t.pending);
+  $("donateUrl").href = $("donateUrl").textContent = t.donate_url;
+  refresh();  // the KPIs at the top count Same Day Saver claims too
+  $("donors").innerHTML = t.donations.length ? t.donations.slice().reverse().map(d => `<div class="lot donor"><b>${esc(d.items)}</b>, ${esc(d.count)}, about ${esc(d.lbs)} lb.
+      Ready ${esc(d.ready_at)} at ${esc(d.where)} (${esc(d.store_zip)}), best by ${esc(d.use_by)}.<br>
+      <small>Posted ${esc(d.at)} by ${esc(d.name)}, ${esc(d.phone)}, ${esc(d.email)}</small><br>
+      ${Array.from({length: d.photos}, (_, n) => `<a href="/photo?id=${esc(d.id)}&n=${n}" target="_blank"><img src="/photo?id=${esc(d.id)}&n=${n}" alt="Photo of the food"></a>`).join("")}
+      <p>${d.status === "new" ? `<button style="font-weight:bold" onclick="moveDonor('${esc(d.id)}')">Move to Same Day Saver</button>`
+        : `<span class="claimed">Moved to Same Day Saver as ${esc(d.lot_id)}</span>`}</p></div>`).join("")
+    : "<p>No donor offers yet today.</p>";
+  const opt = (o, i) => `<select onchange="matchOptout(${i}, this.value)"><option value="">Not matched yet</option>` +
+    t.all_partners.map(a => `<option value="${esc(a.partner_id)}"${o.partner_id === a.partner_id ? " selected" : ""}>${esc(a.partner_id)} ${esc(a.type)}, ${esc(a.town)}</option>`).join("") + "</select>";
+  $("optouts").innerHTML = t.optouts.length ? "<h3>Asked to stop getting Same Day Saver offers</h3><table><tr><th>Agency they typed</th><th>Contact</th><th>Our partner</th></tr>" +
+    t.optouts.map((o, i) => `<tr><td>${esc(o.agency)}</td><td>${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.email)}</td><td>${opt(o, i)} ${o.partner_id ? tags(["same-day-optout"]) : ""}</td></tr>`).join("") + "</table>" : "";
+}
+
+async function assignAgency(lot_id, partner_id) { if (!(await api("/api/assign", {lot_id, partner_id})).error) saver(); }
+
+async function draft() {
+  const approvals = [...document.querySelectorAll("#move input[type=radio]:checked")].filter(r => r.value).map(r => ({pallet_id: r.name, partner_id: r.value}));
+  if (!approvals.length) { $("drafts").innerHTML = '<p class="flag">Tick a partner on at least one pallet first.</p>'; return; }
+  $("drafting").textContent = "Claude is writing the offers (a few seconds per partner)...";
+  $("drafts").innerHTML = ""; $("warnings").innerHTML = "";
+  $("drafting").scrollIntoView({behavior: "smooth", block: "center"});
+  const r = await api("/api/drafts", {approvals});
+  $("drafting").textContent = "";
+  if (r.error) return;
+  $("warnings").innerHTML = r.warnings.map(w => `<p class="flag">${esc(w)}</p>`).join("");
+  $("drafts").innerHTML = "<h2>Offer drafts: read, edit, then send from your own email or phone</h2>" + r.drafts.map((d, i) => `<details open><summary><b>${esc(d.partner_id)}</b>, ${esc(d.kind)}, ${d.pallets.length} pallet(s)
+      <small>${d.source === "claude" ? "Written by Claude from the list" : "Standard wording" + (d.note ? " (" + esc(d.note) + ")" : "")}</small></summary>
+      <textarea class="draft" id="d${i}" rows="${Math.min(16, d.text.split("\n").length + 2)}">${esc(d.text)}</textarea>
+      <button onclick="navigator.clipboard.writeText($('d${i}').value)">Copy</button>
+      <button onclick="accept(this, '${esc(d.offer_id)}')" style="font-weight:bold">Partner accepted</button></details>`).join("") +
+    '<p><a href="/sheet" target="_blank"><button style="font-weight:bold">Warehouse sheet for these pallets (print)</button></a></p>';
+  $("drafts").scrollIntoView({behavior: "smooth"});
+}
+
+// Staff press this once the partner says yes: the pallets are checked out to them and count in Food saved today.
+async function accept(btn, offerId) {
+  const r = await api("/api/accept", {offer_id: offerId});
+  if (r.error) return;
+  btn.outerHTML = '<span class="match claimed"><b>Accepted. Checked out.</b></span>';
+  refresh();
+}
+
+async function resetAll() { show(await api("/api/reset", {})); ["drafts", "warnings"].forEach(id => $(id).innerHTML = ""); if (!$("tabSaver").hidden) saver(); }
+api("/api/list").then(show);
+{ const h = location.hash; if (h === "#Saver" || h === "#Donors") tab("Saver"); if (h === "#Donors") sub("Donors"); }
+</script>
+</body>
+</html>

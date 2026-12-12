@@ -1,0 +1,4 @@
+lot_id,date,store_id,store_zip,items,count,lbs,ready_at,use_by
+SD-01,2026-12-11,S-03,77354,Salads and wraps,48 packs,60,11:00,2026-12-11
+SD-02,2026-12-11,S-14,77303,Sandwiches,72 sandwiches,55,12:30,2026-12-12
+SD-03,2026-12-11,S-06,77380,Lunch boxes,40 boxes,70,14:00,2026-12-11

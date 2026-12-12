@@ -1,0 +1,96 @@
+partner_id,facility,receiving_days,receiving_hours,max_lbs_per_delivery,contact_by
+P-001,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,2400,text
+P-002,Walk-in pantry in a church hall,"Mon,Wed,Thu",09:00-12:00,1200,text
+P-003,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,4200,email
+P-004,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",13:00-16:00,1800,phone call
+P-005,Walk-in pantry in a church hall,"Tue,Wed",07:30-10:30,2400,text
+P-006,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",08:00-11:00,1800,text
+P-007,Walk-in pantry in a church hall,"Fri,Sat",09:00-12:00,2400,email
+P-008,Walk-in pantry in a church hall,"Fri,Sat",10:00-14:00,4200,phone call
+P-009,Walk-in pantry in a church hall,"Fri,Sat",13:00-16:00,2100,text
+P-010,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,900,text
+P-011,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,1800,email
+P-012,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,4200,phone call
+P-013,Walk-in pantry in a church hall,"Tue,Wed",10:00-14:00,4800,text
+P-014,Walk-in pantry in a church hall,"Wed,Thu",13:00-16:00,2100,text
+P-015,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,1800,email
+P-016,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",08:00-11:00,1800,phone call
+P-017,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,3600,text
+P-018,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,1800,text
+P-019,Walk-in pantry in a church hall,"Mon,Wed,Thu",13:00-16:00,3000,email
+P-020,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",07:30-10:30,7800,phone call
+P-021,Walk-in pantry in a church hall,"Mon,Wed,Thu",08:00-11:00,900,text
+P-022,Walk-in pantry in a church hall,"Mon,Tue",09:00-12:00,4200,text
+P-023,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",10:00-14:00,3600,email
+P-024,Walk-in pantry in a church hall,"Mon,Tue,Fri,Sat",13:00-16:00,4200,phone call
+P-025,Walk-in pantry in a church hall,"Mon,Tue",07:30-10:30,3600,text
+P-026,Walk-in pantry in a church hall,"Mon,Tue",08:00-11:00,3000,text
+P-027,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,2400,email
+P-028,Walk-in pantry in a church hall,"Wed,Thu",10:00-14:00,4200,phone call
+P-029,Walk-in pantry in a church hall,"Mon,Tue",13:00-16:00,2100,text
+P-030,Walk-in pantry in a church hall,"Wed,Thu",07:30-10:30,3000,text
+P-031,Walk-in pantry in a church hall,"Wed,Thu",08:00-11:00,2400,email
+P-032,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",09:00-12:00,2700,phone call
+P-033,Walk-in pantry in a church hall,"Tue,Wed,Fri,Sat",10:00-14:00,2400,text
+P-034,Walk-in pantry in a church hall,"Mon,Wed,Thu",13:00-16:00,4200,text
+P-035,Walk-in pantry in a church hall,"Mon,Wed,Thu",07:30-10:30,3600,email
+P-036,Walk-in pantry in a church hall,"Fri,Sat",08:00-11:00,2100,phone call
+P-037,Walk-in pantry in a church hall,"Wed,Thu",09:00-12:00,2400,text
+P-038,Walk-in pantry in a church hall,"Mon,Wed,Thu",10:00-14:00,4500,text
+P-039,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,3000,email
+P-040,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",07:30-10:30,3000,phone call
+P-041,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",08:00-11:00,2700,text
+P-042,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",09:00-12:00,600,text
+P-043,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",10:00-14:00,1200,email
+P-044,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,1800,phone call
+P-045,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",07:30-10:30,3000,text
+P-046,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,2400,text
+P-047,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu",09:00-12:00,2400,email
+P-048,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",10:00-14:00,2400,phone call
+P-049,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",13:00-16:00,3000,text
+P-050,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",07:30-10:30,4200,text
+P-051,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,2100,email
+P-052,"Community center with a walk-in pantry, open most weekdays","Mon,Tue,Wed,Thu,Fri",09:00-12:00,3000,phone call
+P-053,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,1200,text
+P-054,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,600,text
+P-055,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,900,email
+P-056,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,2400,phone call
+P-057,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,3600,text
+P-058,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,3000,text
+P-059,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,1200,email
+P-060,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,1500,phone call
+P-061,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,1800,text
+P-062,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,1200,text
+P-063,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,1800,email
+P-064,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,1800,phone call
+P-065,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,1800,text
+P-066,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,1800,text
+P-067,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,3000,email
+P-068,"Pantry inside a school, families of students","Thu,Fri",10:00-14:00,3000,phone call
+P-069,"Pantry inside a school, families of students","Thu,Fri",13:00-16:00,2400,text
+P-070,"Pantry inside a school, families of students","Thu,Fri",07:30-10:30,2400,text
+P-071,"Pantry inside a school, families of students","Thu,Fri",08:00-11:00,3000,email
+P-072,"Pantry inside a school, families of students","Thu,Fri",09:00-12:00,4800,phone call
+P-073,"Community room, residents only","Mon,Tue",10:00-14:00,2400,text
+P-074,"Community room, residents only","Tue,Wed",13:00-16:00,3000,text
+P-075,"Community room, residents only","Wed,Thu",07:30-10:30,3600,email
+P-076,"Community room, residents only","Wed,Thu",08:00-11:00,1200,phone call
+P-077,"Community room, residents only","Wed,Thu",09:00-12:00,3600,text
+P-078,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",10:00-14:00,1800,text
+P-079,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",13:00-16:00,4200,email
+P-080,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",07:30-10:30,1800,phone call
+P-081,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",08:00-11:00,6000,text
+P-082,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",09:00-12:00,2400,text
+P-083,"Kitchen and dining room, meals every day","Mon,Tue,Wed,Thu,Fri,Sat",10:00-14:00,1200,email
+P-084,Kitchen that serves hot meals,"Mon,Tue,Wed,Thu,Fri",13:00-16:00,1800,phone call
+P-085,Kitchen that serves hot meals,"Fri,Sat",07:30-10:30,1200,text
+P-086,Kitchen that serves hot meals,"Fri,Sat",08:00-11:00,4800,text
+P-087,Kitchen that serves hot meals,"Mon,Tue,Wed,Thu,Fri",09:00-12:00,1800,email
+P-088,Kitchen that serves hot meals,"Fri,Sat",10:00-14:00,1500,phone call
+P-089,Drive-through in a parking lot,"Tue,Wed",13:00-16:00,300,text
+P-090,Drive-through in a parking lot,"Tue,Wed",07:30-10:30,300,text
+P-091,Drive-through in a parking lot,"Tue,Wed",08:00-11:00,300,email
+P-092,Drive-through in a parking lot,"Tue,Wed",09:00-12:00,300,phone call
+P-093,Drive-through in a parking lot,"Tue,Wed",10:00-14:00,300,text
+P-094,Drive-through in a parking lot,"Tue,Wed",13:00-16:00,300,text
+P-095,Drive-through in a parking lot,"Tue,Wed",07:30-10:30,300,email
