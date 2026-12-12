@@ -2,6 +2,8 @@
 
 Updated Dec 12, ~12:45. Read these in order. Some older docs are partly out of date; the **Status** column says what still holds.
 
+**Presenting? Read [PRESENTER.md](PRESENTER.md):** pitch, app tour, how matching works, safe numbers and quotes, the 90-second script, and Q&A.
+
 ## Read first (current)
 | # | Doc | What it is | Status |
 |---|---|---|---|
