@@ -29,19 +29,34 @@ The team still has to confirm this choice. Until then, change only files inside 
 - [ ] Add one line: drafts use `claude -p` with the Claude login of whoever runs the app; without it, the template is used.
 - **Done when:** a teammate on Windows can follow the README from a fresh clone and see the page.
 
-### 2. Add a pounds-per-household cap (30 min) — the most visible logic gap
-Today a partner is limited only by pallet slots (`nearfood.py:155`, `full = load.get(pid, 0) >= room`). On `main`, the same rule gave one partner 2,039 lb for a distribution expecting 6 households (340 lb per household). A food bank judge will spot that.
-- [ ] Add a constant in `nearfood.py` next to `HORIZON`: `LBS_PER_HOUSEHOLD_CAP = 60  # PLACEHOLDER: not a food bank number; Moses is asking MCFB staff`.
-- [ ] In `morning_list`, track the free pounds already given to each partner as top pick, alongside `load`.
-- [ ] In `match_partners`, treat a partner as full when (pounds already given + this pallet's `free_lbs`) > `LBS_PER_HOUSEHOLD_CAP` × that distribution's `expected_households`, the same way the slot rule works: it drops below partners with room, it isn't removed.
-- [ ] Add a reason line when it applies, for example: "already offered about 1,200 lb for about 15 households today".
-- [ ] Test: two pallets, one partner with few households and one with many; the second pallet goes to the bigger distribution.
-- **Done when:** no top pick exceeds the cap on the sample data. Show the before and after for P-039.
+### 2. Apply what MCFB staff told us (45 min) — see `docs/STAFF-INTERVIEW.md` on `main`
+Updated ~12:15 after talking to food bank staff. **There's no pounds-per-household number to cap with** (each agency knows its own traffic), so don't add the 60 lb cap from the earlier version of this file. Do these instead:
+
+**2a. Rank "quick-flip" partners first.** This is the staff's own words and their own mental model: "only certain agencies have the capacity to flip it quick"; "who are the 10" of 95. In the sample data, 12 partners distribute 3+ times in the next 7 days, 19 twice and 51 once.
+- [ ] In `match_partners`, count each partner's non-cancelled distributions from `today` to `today + 6` days in the calendar (`flips`).
+- [ ] Add `-flips` to the sort key right after `full`: `(full, -flips, not truck, rank, date, -households, pid)`.
+- [ ] Reason line: "hands out food 3 times this week, so it can move short-life food fast".
+- [ ] Test: two eligible partners, same date; the one with more distributions this week ranks first.
+
+**2b. Show meals per household instead of capping pounds.** MCFB counts 1 meal = 1.2 lb.
+- [ ] In the reason, add "about N meals per expected household", where N = pounds already offered to that partner (including this pallet) ÷ 1.2 ÷ `expected_households`.
+- [ ] If N is above 10, add a warning for staff: "large for this distribution, check with the partner". **10 is our placeholder, not an MCFB number.** Label it in the code and the README. Warn only; don't block.
+
+**2c. Ready-made food goes first.** Staff: a deli sandwich has about 48 hours, and "3 days would be a crazy cutoff" for ready-made food. Bread has more wiggle room.
+- [ ] Add `category` to the pallet columns read in `nearfood.py` (`FILES["pallets"]`). It exists in `p1_inventory_on_hand.csv`.
+- [ ] In `morning_list`, sort `move` by `(days_left, category != "Deli / prepared", -free_lbs, pallet_id)`, so deli and prepared food comes first within the same day.
+- [ ] Reason line for those pallets: "ready-made food: about 48 hours, move first".
+
+**2d. Drafts read like a text.** Staff: "email is our default, but text is rapid fire"; their ideal is "first to claim gets it."
+- [ ] Tell Claude in `OFFER_PROMPT` to keep the message under about 320 characters, plain words, ending "Reply YES + pallet IDs. First yes gets it." Keep the call script as is.
+
+- **Done when:** the top suggestion for each pallet is a quick-flip partner where one is eligible, deli is at the top of the list, and the tests pass.
 
 ### 3. Honest README lines (5 min) — required by the submission form
 - [ ] "Today" is fixed at 12/11/2026 (`src/app.py:27`) and must change for a new export.
 - [ ] The store pickup log is not used.
-- [ ] The pound cap value is a placeholder until the food bank gives a number.
+- [ ] The 10-meals-per-household warning is our placeholder; MCFB has no fixed number (each agency knows its own traffic).
+- [ ] Add one line under "Who it's for" or "How it works": "Rules shaped by MCFB staff at the event: quick-flip partners first, ready-made food first, text-style offers."
 - [ ] Fill in the team name and members, or leave them for Moses, but don't leave `[team name]`.
 
 ### 4. Demo safety (10 min)
@@ -59,7 +74,7 @@ Today a partner is limited only by pallet slots (`nearfood.py:155`, `full = load
 - Don't merge into `main` yourself. Moses will merge once the team agrees.
 
 ## Open questions for food bank staff (Moses is asking; don't guess)
-- Pounds per household that's sensible for one distribution (replaces the placeholder in task 2).
-- Is a 3-day window and a 2-day hand-out limit (`HORIZON`, `HANDOUT_DAYS` in `nearfood.py:7-8`) right?
-- Cut-off time to make today's truck. Email or text for offers?
+Answered ~noon (see `docs/STAFF-INTERVIEW.md`): no fixed pounds per household; ready-made food is about 48 hours, so 3 days is too long for it; text preferred for speed.
+Still open:
 - Name of the staff member who will own this. It goes in the README.
+- Cut-off time to make today's truck.
