@@ -65,11 +65,32 @@
   .error { background: #F6DED4; border: none; border-left: 4px solid var(--clay); border-radius: 0 10px 10px 0; color: var(--slate); }
   #watch li { margin: 4px 0; }
   /* THEME PAGE END */
-  .version { position: absolute; top: 10px; right: 16px; color: #666; font-size: 12px; }
+  .version { position: absolute; top: 10px; right: 16px; color: #666; font-size: 12px; text-align: right; }
+  .version summary { cursor: pointer; }
+  .version .log { text-align: left; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 8px 12px; margin-top: 4px; width: 320px; max-width: 80vw; max-height: 70vh; overflow: auto; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .version ul { margin: 4px 0 8px; padding-left: 18px; }
 </style>
 </head>
 <body>
-<div class="version">Version 12/12/2026 12:06 PM</div>
+<details class="version"><summary>Version 12/12/2026 12:10 PM</summary>
+  <div class="log">
+    <b>12/12/2026 12:10 PM</b>
+    <ul><li>This version log.</li></ul>
+    <b>12/12/2026 12:06 PM</b>
+    <ul><li>Version shown at the top right.</li></ul>
+    <b>12/12/2026 12:01 PM</b>
+    <ul>
+      <li>A partner stops being the first suggestion once it has about 60 lb per household for its distribution (60 is a placeholder until the food bank gives a number).</li>
+      <li>Each browser keeps its own ticks, so teammates do not reset each other.</li>
+      <li>Offers have Yes and No links. After a No, the page names the next partner to offer.</li>
+      <li>Pounds tally: offered and said yes.</li>
+      <li>Claude's drafts fall back to standard wording less often.</li>
+      <li>Run steps for Windows, and a written bread and fruit routine.</li>
+    </ul>
+    <b>12/12/2026 11:39 AM</b>
+    <ul><li>First version: morning list, date warnings, partner suggestions, Claude offer drafts, warehouse sheet, CSV download.</li></ul>
+  </div>
+</details>
 <h1>Near-date food: morning list</h1>
 <div class="sub">Sample data from the food bank (all invented). Primarius pallet export from 6:30 AM, <span id="day"></span>. Nothing here is sent to partners or written into Primarius.</div>
 <div class="banner" id="banner" style="padding:8px 16px"></div>
